@@ -1,0 +1,20 @@
+{$FORGEN_API_HOST} {
+	@standard {
+		not path /api/projects/*/generate /api/projects/*/edit /api/projects/*/runs/*
+	}
+	encode @standard zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+	reverse_proxy localhost:8787 {
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 16m
+			read_timeout 16m
+			write_timeout 60s
+		}
+	}
+}
