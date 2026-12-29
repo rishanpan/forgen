@@ -1,0 +1,15 @@
+{
+  "name": "@forgen/engine",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime": "./src/runtime.ts"
+  },
+  "dependencies": {
+    "sculta-3d": "0.6.0",
+    "diff": "^8.0.2",
+    "@forgen/shared": "workspace:*"
+  }
+}

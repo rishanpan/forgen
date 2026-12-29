@@ -1,0 +1,5 @@
+# Slabs end at zero. Walls, columns and stair runs start at zero.
+def ground_slab(w,d,t) = box(w,d,t,z0=-t) | bevel(all,t*0.12,2)
+def open_wall(w,t,h,gap,rise,sill=0) = box(w,t,h,z0=0) | cut(box(gap,t*2,rise+t*0.1,z0=sill-t*0.1))
+def stairs(n,width,run,rise) = box(width,run,rise,at=[(0,i*run,(i+0.5)*rise) for i in range(n)]) | bevel(all,rise*0.045)
+def column(r,h) = revolve([(0,0),(1.3*r,0),(1.3*r,h*0.06),(r,h*0.09),(r,h*0.91),(1.3*r,h*0.94),(1.3*r,h),(0,h)])

@@ -1,0 +1,7 @@
+# Use bolt_circle as a through-hole cutter from z=0 to t.
+def bolt_circle(n,pitch_r,hole_r,t) = cyl(hole_r,t*1.4,at=[(pitch_r*cos(2*pi*i/n),pitch_r*sin(2*pi*i/n),t/2) for i in range(n)])
+def mounting_plate(w,d,t,margin,bore) = box(w,d,t,z0=0) | bevel(vertical,margin*0.48,4) | cut(cyl(bore,t*1.4,at=[(i*(w/2-margin),j*(d/2-margin),t/2) for i in [-1,1] for j in [-1,1]]))
+def standoff(outer,bore,h) = pipe(outer,bore,h,z0=0) | bevel(top_rim,min(outer-bore,h)*0.12)
+# Stepped internal rebate seats a matching cover.
+def enclosure(w,d,h,t) = box(w,d,h,z0=0) | bevel(vertical,t,3) | cut(box(w-2*t,d-2*t,h,z0=t)) | cut(box(w-t,d-t,t*2,z0=h-t))
+def lid(w,d,t,clearance=0.2) = box(w-t-clearance,d-t-clearance,t,z0=0) | bevel(top_rim,t*0.15,2)
