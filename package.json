@@ -1,0 +1,52 @@
+{
+  "name": "forgen",
+  "version": "0.1.1",
+  "packageManager": "pnpm@10.34.10",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "pnpm build && node --env-file-if-exists=.env dist/index.js",
+    "build": "node scripts/build.mjs",
+    "test": "pnpm build && vitest run tests/*.test.ts --no-file-parallelism --testTimeout=60000 && pnpm --filter @forgen/web test",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.base.json && pnpm --filter @forgen/web typecheck",
+    "verify": "pnpm build && node dist/library.js verify",
+    "promote": "pnpm build && node --env-file-if-exists=.env dist/library.js promote",
+    "build:web": "pnpm --filter @forgen/web build",
+    "dev:web": "pnpm --filter @forgen/web dev",
+    "test:e2e": "pnpm build && pnpm --filter @forgen/web e2e",
+    "eval:live": "pnpm build && node --env-file-if-exists=.env scripts/evaluate.mjs --live",
+    "evaluate": "pnpm build && node --env-file-if-exists=.env scripts/evaluate.mjs",
+    "measure": "pnpm build && node scripts/measure.mjs",
+    "release": "node scripts/release.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.50.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0",
+    "@types/node": "^22",
+    "@types/better-sqlite3": "^7",
+    "prettier": "^3.6.0"
+  },
+  "dependencies": {
+    "@mastra/core": "1.91.0",
+    "@mastra/libsql": "1.35.1",
+    "fastify": "^5.6",
+    "@fastify/cookie": "^11",
+    "@fastify/helmet": "^13",
+    "@fastify/cors": "^11",
+    "better-sqlite3": "^12.4",
+    "argon2": "^0.44",
+    "nodemailer": "11.4.1",
+    "zod": "^4.1",
+    "diff": "^8.0.2",
+    "sculta-3d": "0.6.0"
+  }
+}
