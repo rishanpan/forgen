@@ -1,0 +1,39 @@
+{
+  "id": "compound-gear",
+  "title": "Compound gear",
+  "prompt": "Stack a small pinion on a large driven wheel.",
+  "category": "gear-mechanism",
+  "tags": [
+    "gear",
+    "compound",
+    "reduction",
+    "gearbox"
+  ],
+  "notes": "Keep the shaft bores coaxial while changing the reduction ratio.",
+  "script": "teeth = 38  # @param teeth count 30..50 \"Teeth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlarge = gear(teeth,m=2,h=6,bore=5)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"compound-gear/iron\")\nsmall = gear(16,m=2,h=9,bore=5) | move(0,0,7.5)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"compound-gear/brass\")\ncollar = standoff(9,5,3) | move(0,0,12)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"compound-gear/steel\")\n",
+  "parameters": [
+    {
+      "name": "teeth",
+      "value": 38,
+      "unit": "count",
+      "min": 30,
+      "max": 50,
+      "step": 1,
+      "label": "Teeth",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/compound-gear.png",
+  "stats": {
+    "faces": 2360,
+    "tris": 3168,
+    "watertight": true,
+    "size": [
+      80,
+      79.83207649476074,
+      18
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

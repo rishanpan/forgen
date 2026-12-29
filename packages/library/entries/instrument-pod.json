@@ -1,0 +1,39 @@
+{
+  "id": "instrument-pod",
+  "title": "Instrument pod",
+  "prompt": "Make a handheld instrument housing with a screen and three keys.",
+  "category": "enclosure",
+  "tags": [
+    "panel",
+    "screen",
+    "case",
+    "handheld"
+  ],
+  "notes": "Layer a dark bezel and inset display on a rebated cover.",
+  "script": "height = 19  # @param height mm 12..32 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncasebody = enclosure(70,116,height,3)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"instrument-pod/clay\")\nface = lid(70,116,3) | move(0,0,height-3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"instrument-pod/ivory\")\nbezel = box(54,48,2,at=(0,20,height+1)) | bevel(vertical,4,4)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"instrument-pod/rubber\")\nscreen = box(46,39,1,at=(0,20,height+2.5)) | bevel(vertical,2)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"instrument-pod/glass\")\nkeys = cyl(6,3,at=[(i*18,-27,height+1.5) for i in [-1,0,1]]) | bevel(top_rim,1)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"instrument-pod/iron\")\n",
+  "parameters": [
+    {
+      "name": "height",
+      "value": 19,
+      "unit": "mm",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "label": "Height",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/instrument-pod.png",
+  "stats": {
+    "faces": 336,
+    "tris": 788,
+    "watertight": true,
+    "size": [
+      70,
+      116,
+      22
+    ],
+    "parts": 5
+  },
+  "units": "mm"
+}

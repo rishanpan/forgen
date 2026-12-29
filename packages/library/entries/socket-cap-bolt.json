@@ -1,0 +1,39 @@
+{
+  "id": "socket-cap-bolt",
+  "title": "Socket cap bolt",
+  "prompt": "Model a short machine screw with a hex socket and captive washer.",
+  "category": "mechanical",
+  "tags": [
+    "bolt",
+    "screw",
+    "socket",
+    "hardware"
+  ],
+  "notes": "Sink a six-sided cutter into the cap and turn the shank separately.",
+  "script": "length = 28  # @param length mm 15..60 \"Length\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nshank = cyl(5,length,z0=-length) | bevel(bottom_rim,0.7)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"socket-cap-bolt/steel\")\nhead = cyl(8,9,z0=0) | bevel(top_rim,0.8,3) | cut(cyl(4.1,6,segs=6,z0=4))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"socket-cap-bolt/iron\")\nwasher = pipe(10,5.2,1.6,z0=-1.6)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"socket-cap-bolt/brass\")\n",
+  "parameters": [
+    {
+      "name": "length",
+      "value": 28,
+      "unit": "mm",
+      "min": 15,
+      "max": 60,
+      "step": 1,
+      "label": "Length",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/socket-cap-bolt.png",
+  "stats": {
+    "faces": 409,
+    "tris": 784,
+    "watertight": true,
+    "size": [
+      20,
+      20,
+      37
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

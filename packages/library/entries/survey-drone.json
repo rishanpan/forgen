@@ -1,0 +1,39 @@
+{
+  "id": "survey-drone",
+  "title": "Survey drone",
+  "prompt": "Make a four rotor drone with guard rings and a camera pod.",
+  "category": "vehicle",
+  "tags": [
+    "drone",
+    "quadcopter",
+    "flight",
+    "rotor"
+  ],
+  "notes": "Mirror the four rotor assemblies about the fuselage.",
+  "script": "span = 1.4  # @param span m 1.2..1.8 \"Span\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nbody = box(0.6,0.44,0.24) | bevel(all,0.09,3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"survey-drone/ivory\")\narmone = box(span*1.41,0.08,0.06) | rot(0,0,45)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-drone/iron\")\narmtwo = box(span*1.41,0.08,0.06) | rot(0,0,-45)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-drone/iron\")\nguards = torus(0.35,0.024,at=[(i*span/2,j*span/2,0.08) for i in [-1,1] for j in [-1,1]])\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"survey-drone/clay\")\nmotors = cyl(0.07,0.16,at=[(i*span/2,j*span/2,0.05) for i in [-1,1] for j in [-1,1]])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"survey-drone/steel\")\nblades = box(0.62,0.055,0.014,at=[(i*span/2,j*span/2,0.14) for i in [-1,1] for j in [-1,1]]) | bevel(vertical,0.02)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"survey-drone/rubber\")\ncamera = sphere(0.13,at=(0.14,0,-0.15))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-drone/iron\")\n",
+  "parameters": [
+    {
+      "name": "span",
+      "value": 1.4,
+      "unit": "m",
+      "min": 1.2,
+      "max": 1.8,
+      "step": 0.1,
+      "label": "Span",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/survey-drone.png",
+  "stats": {
+    "faces": 2862,
+    "tris": 5844,
+    "watertight": true,
+    "size": [
+      2.1479999999999997,
+      2.1479999999999997,
+      0.42700000000000005
+    ],
+    "parts": 7
+  },
+  "units": "m"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@forgen/library",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "better-sqlite3": "^12.4",
+    "@forgen/shared": "workspace:*",
+    "@forgen/engine": "workspace:*"
+  }
+}

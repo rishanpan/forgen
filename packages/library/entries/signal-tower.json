@@ -1,0 +1,39 @@
+{
+  "id": "signal-tower",
+  "title": "Signal tower",
+  "prompt": "Make a striped lighthouse with a gallery deck and lantern.",
+  "category": "architecture",
+  "tags": [
+    "lighthouse",
+    "tower",
+    "seaside",
+    "architecture"
+  ],
+  "notes": "Continue the taper through two contrasting courses.",
+  "script": "height = 10  # @param height m 7..14 \"Height\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nlower = cone(3,2.4,height*0.5,z0=0)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"signal-tower/ivory\")\nstripe = cone(2.4,2.1,height*0.25,z0=height/2)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"signal-tower/red\")\nupper = cone(2.1,1.8,height*0.25,z0=height*0.75)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"signal-tower/ivory\")\ndeck = cyl(2.6,0.42,z0=height)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"signal-tower/iron\")\nlamp = cyl(1.45,2,z0=height+0.42,segs=12)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"signal-tower/glass\")\nroof = cone(1.95,0.22,1,z0=height+2.42)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"signal-tower/red\")\n",
+  "parameters": [
+    {
+      "name": "height",
+      "value": 10,
+      "unit": "m",
+      "min": 7,
+      "max": 14,
+      "step": 0.1,
+      "label": "Height",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/signal-tower.png",
+  "stats": {
+    "faces": 184,
+    "tris": 664,
+    "watertight": true,
+    "size": [
+      6,
+      6,
+      13.42
+    ],
+    "parts": 6
+  },
+  "units": "m"
+}

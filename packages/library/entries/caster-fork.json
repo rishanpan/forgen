@@ -1,0 +1,39 @@
+{
+  "id": "caster-fork",
+  "title": "Caster fork",
+  "prompt": "Model a swivel caster with a red wheel and exposed axle.",
+  "category": "assembly",
+  "tags": [
+    "assembly",
+    "caster",
+    "wheel",
+    "trolley"
+  ],
+  "notes": "Center the tread and spacers between parallel fork plates.",
+  "script": "radius = 38  # @param radius mm 28..44 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nwheel = pipe(radius,20,26) | rot(90,0,0) | move(0,0,radius)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"caster-fork/red\")\nhub = pipe(20,6,28) | rot(90,0,0) | move(0,0,radius)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"caster-fork/iron\")\naxle = cyl(6,52,axis=y,at=(0,0,radius))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"caster-fork/steel\")\nfork = box(32,5,radius+21,at=[(0,i*19,1.5*radius+1.5) for i in [-1,1]]) | bevel(vertical,2)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"caster-fork/steel\")\ncrown = box(32,43,6,z0=2*radius+12)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"caster-fork/iron\")\npivot = cyl(14,12,z0=2*radius+18)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"caster-fork/brass\")\nplate = mounting_plate(64,54,5,7,3) | move(0,0,2*radius+30)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"caster-fork/steel\")\n",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 38,
+      "unit": "mm",
+      "min": 28,
+      "max": 44,
+      "step": 1,
+      "label": "Radius",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/caster-fork.png",
+  "stats": {
+    "faces": 954,
+    "tris": 1432,
+    "watertight": true,
+    "size": [
+      76,
+      54,
+      111
+    ],
+    "parts": 7
+  },
+  "units": "mm"
+}

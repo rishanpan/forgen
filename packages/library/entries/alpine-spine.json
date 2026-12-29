@@ -1,0 +1,39 @@
+{
+  "id": "alpine-spine",
+  "title": "Alpine spine",
+  "prompt": "A rocky mountain ridge and a forest at the foot of the slopes.",
+  "category": "landscape",
+  "tags": [
+    "mountain",
+    "hills",
+    "forest",
+    "terrain"
+  ],
+  "notes": "Perturb the ridge center along Y and plant a conifer belt on the shelf.",
+  "script": "seed = 21  # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n\nrangebody = mountain_ridge(30,56,10,seed)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"alpine-spine/stone\")\nforest = pine_row(13,1.8,seed) | rot(0,0,90) | move(13,0,0.96)\n  | mat(\"pine\",color=(0.09,0.29,0.19),metallic=0,roughness=0.38) | group(\"alpine-spine/pine\")\nmeadow = box(3.94,29.94,1.38,at=(13,0,0.62))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"alpine-spine/moss\")\n",
+  "parameters": [
+    {
+      "name": "seed",
+      "value": 21,
+      "unit": "count",
+      "min": 1,
+      "max": 999,
+      "step": 1,
+      "label": "Seed",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/alpine-spine.png",
+  "stats": {
+    "faces": 12443,
+    "tris": 12734,
+    "watertight": true,
+    "size": [
+      29.999999999999996,
+      29.999999999999996,
+      13.361996929746322
+    ],
+    "parts": 3
+  },
+  "units": "m"
+}

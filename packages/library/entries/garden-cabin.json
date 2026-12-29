@@ -1,0 +1,39 @@
+{
+  "id": "garden-cabin",
+  "title": "Garden cabin",
+  "prompt": "A timber cabin with a gable roof, entry and chimney.",
+  "category": "architecture",
+  "tags": [
+    "house",
+    "cabin",
+    "timber",
+    "building"
+  ],
+  "notes": "Split gable and facade geometry to keep the entrance editable.",
+  "script": "depth = 5  # @param depth m 4..7 \"Depth\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nfloor = ground_slab(6.6,depth+1,0.2)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"garden-cabin/stone\")\nfront = open_wall(6,0.2,3,1.25,2.25) | move(0,-depth/2,0)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"garden-cabin/oak\")\nsides = box(0.2,depth,3,at=[(i*2.9,0,1.5) for i in [-1,1]])\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"garden-cabin/oak\")\nback = box(6,0.2,3,at=(0,depth/2,1.5))\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"garden-cabin/oak\")\nroof = extrude2d([(-3.4,3),(3.4,3),(0,4.8)],-depth/2-0.4,depth/2+0.4,plane=\"xz\")\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"garden-cabin/iron\")\nchimney = box(0.6,0.6,2,at=(1.6,0.8,4.2))\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"garden-cabin/clay\")\nstep = box(2,0.6,0.17,at=(0,-depth/2-0.3,0.085))\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"garden-cabin/stone\")\n",
+  "parameters": [
+    {
+      "name": "depth",
+      "value": 5,
+      "unit": "m",
+      "min": 4,
+      "max": 7,
+      "step": 0.1,
+      "label": "Depth",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/garden-cabin.png",
+  "stats": {
+    "faces": 115,
+    "tris": 204,
+    "watertight": true,
+    "size": [
+      6.8,
+      6.1,
+      5.4
+    ],
+    "parts": 7
+  },
+  "units": "m"
+}

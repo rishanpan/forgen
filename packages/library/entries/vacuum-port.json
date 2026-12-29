@@ -1,0 +1,39 @@
+{
+  "id": "vacuum-port",
+  "title": "Vacuum port",
+  "prompt": "A barbed hose adapter on a hex wrench base.",
+  "category": "mechanical",
+  "tags": [
+    "hose",
+    "pipe",
+    "pneumatic",
+    "barb"
+  ],
+  "notes": "Build three hose retention ramps into a hollow radial profile.",
+  "script": "bore = 4  # @param bore mm 2..5 \"Bore\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nhex = cyl(13,7,segs=6,z0=0) | bevel(all,0.6) | cut(cyl(bore,16))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"vacuum-port/brass\")\ntube = revolve([(bore,7),(8,7),(8,12),(6,17),(8,17),(6,22),(8,22),(6,27),(bore,27)])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"vacuum-port/steel\")\n",
+  "parameters": [
+    {
+      "name": "bore",
+      "value": 4,
+      "unit": "mm",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Bore",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/vacuum-port.png",
+  "stats": {
+    "faces": 520,
+    "tris": 776,
+    "watertight": true,
+    "size": [
+      25.399999999999995,
+      22.516660498395403,
+      27
+    ],
+    "parts": 2
+  },
+  "units": "mm"
+}

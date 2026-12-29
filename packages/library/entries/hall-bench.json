@@ -1,0 +1,38 @@
+{
+  "id": "hall-bench",
+  "title": "Hall bench",
+  "prompt": "An oak slat bench with square metal legs.",
+  "category": "furniture",
+  "tags": [
+    "bench",
+    "seat",
+    "oak"
+  ],
+  "notes": "Array slats over a pair of transverse bearers.",
+  "script": "h = 420  # @param h mm 320..490 \"H\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlegs = box(36,36,h,at=[(i*280,j*165,h/2) for i in [-1,1] for j in [-1,1]]) | bevel(vertical,4)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"hall-bench/iron\")\nrails = box(44,395,28,at=[(i*280,0,h+14) for i in [-1,1]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"hall-bench/iron\")\nseat = box(805,72,32,at=[(0,i*81,h+44) for i in range(5)]) | bevel(all,5,2) | move(0,-162,0)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"hall-bench/oak\")\n",
+  "parameters": [
+    {
+      "name": "h",
+      "value": 420,
+      "unit": "mm",
+      "min": 320,
+      "max": 490,
+      "step": 1,
+      "label": "H",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/hall-bench.png",
+  "stats": {
+    "faces": 362,
+    "tris": 596,
+    "watertight": true,
+    "size": [
+      805,
+      396,
+      480
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

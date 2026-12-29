@@ -1,0 +1,38 @@
+{
+  "id": "vacuum-flask",
+  "title": "Vacuum flask",
+  "prompt": "A matte water bottle with a brushed metal cap.",
+  "category": "product",
+  "tags": [
+    "flask",
+    "bottle",
+    "insulated"
+  ],
+  "notes": "Revolve the shoulder and leave a contrasting gasket line.",
+  "script": "height = 178  # @param height mm 135..240 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbottle = revolve([(0,0),(31,0),(35,5),(35,height),(31,height+8),(21,height+16),(21,height+24),(0,height+24)],segs=64)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"vacuum-flask/moss\")\nseal = cyl(23,3,z0=height+24)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"vacuum-flask/rubber\")\ncap = cyl(25,22,z0=height+27) | bevel(top_rim,3,3)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"vacuum-flask/steel\")\n",
+  "parameters": [
+    {
+      "name": "height",
+      "value": 178,
+      "unit": "mm",
+      "min": 135,
+      "max": 240,
+      "step": 1,
+      "label": "Height",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/vacuum-flask.png",
+  "stats": {
+    "faces": 612,
+    "tris": 1208,
+    "watertight": true,
+    "size": [
+      70,
+      70,
+      227
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "brake-rotor",
+  "title": "Brake rotor",
+  "prompt": "Build a ventilated brake disc with two concentric bolt patterns.",
+  "category": "mechanical",
+  "tags": [
+    "disc",
+    "rotor",
+    "brake",
+    "hub"
+  ],
+  "notes": "Separate the wheel stud pattern from the cooling perforations.",
+  "script": "count = 20  # @param count count 12..32 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ndisc = pipe(66,22,5,z0=0,segs=80) | cut(bolt_circle(count,58,3,5)) | cut(bolt_circle(5,31,3.5,5))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"brake-rotor/steel\")\nhat = pipe(40,22,7,z0=5) | cut(bolt_circle(5,31,3.5,7) | move(0,0,5))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"brake-rotor/iron\")\nring = pipe(25,22,2,z0=12)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"brake-rotor/clay\")\n",
+  "parameters": [
+    {
+      "name": "count",
+      "value": 20,
+      "unit": "count",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "label": "Count",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/brake-rotor.png",
+  "stats": {
+    "faces": 5256,
+    "tris": 5384,
+    "watertight": true,
+    "size": [
+      132,
+      132,
+      14
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

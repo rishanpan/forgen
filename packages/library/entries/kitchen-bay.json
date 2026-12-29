@@ -1,0 +1,39 @@
+{
+  "id": "kitchen-bay",
+  "title": "Kitchen bay",
+  "prompt": "An L-shaped kitchen with an island and hanging lights.",
+  "category": "interior",
+  "tags": [
+    "kitchen",
+    "island",
+    "counter",
+    "room"
+  ],
+  "notes": "Align the island worktop and pendants on a common centerline.",
+  "script": "width = 2.8  # @param width m 2..3.6 \"Width\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nfloor = ground_slab(6,5,0.16)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"kitchen-bay/oak\")\nrear = open_wall(6,0.2,3,2.8,1.5,0.95) | move(0,2.4,0)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"kitchen-bay/ivory\")\nside = box(0.2,4.8,3,at=(-2.9,-0.1,1.5))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"kitchen-bay/moss\")\ncounter = box(5.6,0.8,0.9,at=(0,1.9,0.45))\n  | mat(\"pine\",color=(0.09,0.29,0.19),metallic=0,roughness=0.38) | group(\"kitchen-bay/pine\")\nreturnunit = box(0.8,3.4,0.9,at=(-2.4,-0.2,0.45))\n  | mat(\"pine\",color=(0.09,0.29,0.19),metallic=0,roughness=0.38) | group(\"kitchen-bay/pine\")\nislandbase = box(width,1,0.94,at=(0.5,-0.6,0.47))\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"kitchen-bay/oak\")\nstonework = box(width+0.2,1.2,0.09,at=(0.5,-0.6,0.985)) | bevel(all,0.03)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"kitchen-bay/ivory\")\ncords = cyl(0.02,0.8,at=[(0.5+i*0.8,-0.6,2.6) for i in [-1,0,1]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"kitchen-bay/iron\")\nlamps = cone(0.23,0.05,0.28,at=[(0.5+i*0.8,-0.6,2.06) for i in [-1,0,1]])\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"kitchen-bay/brass\")\n",
+  "parameters": [
+    {
+      "name": "width",
+      "value": 2.8,
+      "unit": "m",
+      "min": 2,
+      "max": 3.6,
+      "step": 0.1,
+      "label": "Width",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/kitchen-bay.png",
+  "stats": {
+    "faces": 340,
+    "tris": 992,
+    "watertight": true,
+    "size": [
+      6,
+      5,
+      3.16
+    ],
+    "parts": 9
+  },
+  "units": "m"
+}

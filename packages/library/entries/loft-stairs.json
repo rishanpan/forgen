@@ -1,0 +1,39 @@
+{
+  "id": "loft-stairs",
+  "title": "Loft stairs",
+  "prompt": "A wood stair run to a mezzanine against a colored wall.",
+  "category": "interior",
+  "tags": [
+    "loft",
+    "staircase",
+    "room",
+    "landing"
+  ],
+  "notes": "Calculate stair pitch from the available floor run.",
+  "script": "steps = 12  # @param steps count 10..16 \"Steps\" step=1 group=\"Shape\"\nunits(\"m\")\n\nfloor = ground_slab(6,5,0.16)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"loft-stairs/oak\")\nside = box(0.2,4.8,3,at=(-2.9,-0.1,1.5))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"loft-stairs/moss\")\nflight = stairs(steps,1.25,3.4/steps,2.35/steps) | move(-1.95,-1.8,0)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"loft-stairs/oak\")\nlanding = box(5.6,1.1,0.18,at=(0,1.95,2.26))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"loft-stairs/steel\")\nsupports = cyl(0.09,2.17,at=[(i*2.5,2,1.085) for i in [-1,1]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"loft-stairs/iron\")\nrail = box(4,0.08,0.08,at=(0.76,1.45,3.18))\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"loft-stairs/clay\")\nposts = cyl(0.032,0.83,at=[(-1.2+i*0.49,1.45,2.765) for i in range(9)])\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"loft-stairs/clay\")\n",
+  "parameters": [
+    {
+      "name": "steps",
+      "value": 12,
+      "unit": "count",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "label": "Steps",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/loft-stairs.png",
+  "stats": {
+    "faces": 871,
+    "tris": 2064,
+    "watertight": true,
+    "size": [
+      6,
+      5,
+      3.3800000000000003
+    ],
+    "parts": 7
+  },
+  "units": "m"
+}

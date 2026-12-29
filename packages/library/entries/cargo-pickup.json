@@ -1,0 +1,39 @@
+{
+  "id": "cargo-pickup",
+  "title": "Cargo pickup",
+  "prompt": "A toy pickup truck with an open load bed and chunky wheels.",
+  "category": "vehicle",
+  "tags": [
+    "truck",
+    "car",
+    "vehicle",
+    "pickup"
+  ],
+  "notes": "Set wheel centers from wheelbase and place a hollow cargo tub aft.",
+  "script": "wheelbase = 3  # @param wheelbase m 2.8..3.4 \"Wheelbase\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\ntires = cyl(0.43,0.31,axis=y,at=[(i*wheelbase/2,j*0.91,0.43) for i in [-1,1] for j in [-1,1]])\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"cargo-pickup/rubber\")\nhubs = cyl(0.23,0.33,axis=y,at=[(i*wheelbase/2,j*0.91,0.43) for i in [-1,1] for j in [-1,1]])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"cargo-pickup/steel\")\nbody = box(4.6,1.65,0.56,z0=0.54) | bevel(all,0.12,3)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"cargo-pickup/clay\")\ncab = box(1.58,1.6,0.85,at=(0.56,0,1.52)) | bevel(top_rim,0.2,3)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"cargo-pickup/glass\")\nroof = box(1.42,1.48,0.1,at=(0.56,0,1.96)) | bevel(all,0.04)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"cargo-pickup/clay\")\nbed = enclosure(2.24,1.62,0.58,0.1) | move(-1.14,0,1.08)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"cargo-pickup/clay\")\nlights = box(0.09,0.38,0.19,at=[(2.3,i*0.52,0.86) for i in [-1,1]])\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"cargo-pickup/ivory\")\n",
+  "parameters": [
+    {
+      "name": "wheelbase",
+      "value": 3,
+      "unit": "m",
+      "min": 2.8,
+      "max": 3.4,
+      "step": 0.1,
+      "label": "Wheelbase",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/cargo-pickup.png",
+  "stats": {
+    "faces": 534,
+    "tris": 1344,
+    "watertight": true,
+    "size": [
+      4.645,
+      2.1500000000000004,
+      2.01
+    ],
+    "parts": 7
+  },
+  "units": "m"
+}

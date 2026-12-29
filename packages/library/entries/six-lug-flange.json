@@ -1,0 +1,39 @@
+{
+  "id": "six-lug-flange",
+  "title": "Six lug flange",
+  "prompt": "Make a round pipe flange with six bolt holes and a raised neck.",
+  "category": "mechanical",
+  "tags": [
+    "pipe",
+    "flange",
+    "fastener",
+    "bore"
+  ],
+  "notes": "Cut all holes through a chamfered annulus in a single batch.",
+  "script": "neck = 12  # @param neck mm 5..25 \"Neck\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nplate = pipe(40,15,7,z0=0) | bevel(top_rim,0.7,2) | cut(bolt_circle(6,31,3.5,7))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"six-lug-flange/steel\")\nhub = standoff(21,15,neck) | move(0,0,7)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"six-lug-flange/iron\")\nseat = pipe(23,21,1.3,z0=7)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"six-lug-flange/brass\")\n",
+  "parameters": [
+    {
+      "name": "neck",
+      "value": 12,
+      "unit": "mm",
+      "min": 5,
+      "max": 25,
+      "step": 1,
+      "label": "Neck",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/six-lug-flange.png",
+  "stats": {
+    "faces": 1597,
+    "tris": 1904,
+    "watertight": true,
+    "size": [
+      80,
+      80,
+      19
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "travel-trunk",
+  "title": "Travel trunk",
+  "prompt": "Model a leather travel chest with bands and a brass clasp.",
+  "category": "prop",
+  "tags": [
+    "trunk",
+    "luggage",
+    "chest"
+  ],
+  "notes": "Pair strap positions about the center and soften the lid.",
+  "script": "width = 140  # @param width mm 110..180 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nboxbody = box(width,78,60,z0=0) | bevel(all,4,3)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"travel-trunk/oak\")\ncover = box(width,78,20,z0=60) | bevel(top_rim,8,4)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"travel-trunk/clay\")\nstraps = box(8,80,82,at=[(i*width*0.31,0,40) for i in [-1,1]]) | bevel(all,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"travel-trunk/iron\")\nclasp = box(18,5,21,at=(0,-41,59)) | bevel(all,1)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"travel-trunk/brass\")\npin = cyl(3,2,axis=y,at=(0,-44,56))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"travel-trunk/iron\")\n",
+  "parameters": [
+    {
+      "name": "width",
+      "value": 140,
+      "unit": "mm",
+      "min": 110,
+      "max": 180,
+      "step": 1,
+      "label": "Width",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/travel-trunk.png",
+  "stats": {
+    "faces": 248,
+    "tris": 456,
+    "watertight": true,
+    "size": [
+      140,
+      85,
+      82
+    ],
+    "parts": 5
+  },
+  "units": "mm"
+}

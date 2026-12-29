@@ -1,0 +1,38 @@
+{
+  "id": "pedestal-table",
+  "title": "Pedestal table",
+  "prompt": "A circular cafe table with a flared foot.",
+  "category": "furniture",
+  "tags": [
+    "table",
+    "cafe",
+    "pedestal"
+  ],
+  "notes": "Taper the support and match the edge band to the top radius.",
+  "script": "radius = 390  # @param radius mm 260..540 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbase = cone(245,69,60,z0=0)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"pedestal-table/iron\")\nstem = cyl(48,620,z0=60)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"pedestal-table/iron\")\ntop = cyl(radius,39,z0=680,segs=64) | bevel(all,8,3)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"pedestal-table/oak\")\nband = pipe(radius+1,radius,8,z0=694,segs=64)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"pedestal-table/brass\")\n",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 390,
+      "unit": "mm",
+      "min": 260,
+      "max": 540,
+      "step": 1,
+      "label": "Radius",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/pedestal-table.png",
+  "stats": {
+    "faces": 2118,
+    "tris": 3316,
+    "watertight": true,
+    "size": [
+      782,
+      782,
+      719
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

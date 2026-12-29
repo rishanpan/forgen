@@ -1,0 +1,38 @@
+{
+  "id": "field-camera",
+  "title": "Field camera",
+  "prompt": "A compact retro camera with a stepped lens and shutter release.",
+  "category": "product",
+  "tags": [
+    "camera",
+    "photography",
+    "lens"
+  ],
+  "notes": "Build the lens barrel from cylinders on the Y axis.",
+  "script": "width = 132  # @param width mm 115..164 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbody = box(width,41,77,z0=0) | bevel(all,5,3)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"field-camera/rubber\")\ntopplate = box(width,41,12,z0=76) | bevel(vertical,5,3)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"field-camera/steel\")\nlens = cyl(32,32,axis=y,at=(0,-36,39))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"field-camera/iron\")\nring = pipe(33,28,6) | rot(90,0,0) | move(0,-52,39)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"field-camera/brass\")\noptic = cyl(26,4,axis=y,at=(0,-53,39))\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"field-camera/glass\")\nshutter = cyl(8,5,at=(width/3,0,90.5))\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"field-camera/clay\")\nfinder = box(26,22,12,z0=88) | bevel(all,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"field-camera/iron\")\n",
+  "parameters": [
+    {
+      "name": "width",
+      "value": 132,
+      "unit": "mm",
+      "min": 115,
+      "max": 164,
+      "step": 1,
+      "label": "Width",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/field-camera.png",
+  "stats": {
+    "faces": 388,
+    "tris": 888,
+    "watertight": true,
+    "size": [
+      132,
+      75.5,
+      100
+    ],
+    "parts": 7
+  },
+  "units": "mm"
+}

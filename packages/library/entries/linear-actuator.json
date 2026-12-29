@@ -1,0 +1,39 @@
+{
+  "id": "linear-actuator",
+  "title": "Linear actuator",
+  "prompt": "A hydraulic cylinder assembly with a clevis eye.",
+  "category": "assembly",
+  "tags": [
+    "assembly",
+    "actuator",
+    "cylinder",
+    "piston"
+  ],
+  "notes": "Drive the extension and rod eye from a single stroke parameter.",
+  "script": "stroke = 56  # @param stroke mm 24..120 \"Stroke\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbarrel = pipe(22,12,100,z0=0)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"linear-actuator/clay\")\nends = pipe(25,12,10,at=[(0,0,i) for i in [5,95]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"linear-actuator/iron\")\nrod = cyl(11.9,stroke+20,z0=80)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"linear-actuator/steel\")\neye = pipe(16,7,18) | rot(90,0,0) | move(0,0,stroke+112)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"linear-actuator/brass\")\nbase = mounting_plate(74,74,8,9,3) | move(0,0,-8)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"linear-actuator/iron\")\n",
+  "parameters": [
+    {
+      "name": "stroke",
+      "value": 56,
+      "unit": "mm",
+      "min": 24,
+      "max": 120,
+      "step": 1,
+      "label": "Stroke",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/linear-actuator.png",
+  "stats": {
+    "faces": 1150,
+    "tris": 1752,
+    "watertight": true,
+    "size": [
+      74,
+      74,
+      192
+    ],
+    "parts": 5
+  },
+  "units": "mm"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "ball-race",
+  "title": "Ball race",
+  "prompt": "Show an open ball bearing with polished balls between two races.",
+  "category": "mechanical",
+  "tags": [
+    "bearing",
+    "balls",
+    "rolling",
+    "race"
+  ],
+  "notes": "Locate spheres on a constant pitch radius using radians.",
+  "script": "count = 12  # @param count count 6..14 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nouter = standoff(30,24,10)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"ball-race/iron\")\ninner = standoff(16,10,10)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"ball-race/steel\")\nballs = sphere(4,at=[(20*cos(2*pi*i/count),20*sin(2*pi*i/count),5) for i in range(count)])\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"ball-race/brass\")\n",
+  "parameters": [
+    {
+      "name": "count",
+      "value": 12,
+      "unit": "count",
+      "min": 6,
+      "max": 14,
+      "step": 1,
+      "label": "Count",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/ball-race.png",
+  "stats": {
+    "faces": 7488,
+    "tris": 12160,
+    "watertight": true,
+    "size": [
+      60,
+      60,
+      10
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

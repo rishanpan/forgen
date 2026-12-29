@@ -1,0 +1,38 @@
+{
+  "id": "desk-clock",
+  "title": "Desk clock",
+  "prompt": "A round analog clock on a small rectangular stand.",
+  "category": "product",
+  "tags": [
+    "clock",
+    "time",
+    "dial"
+  ],
+  "notes": "Use radial tick positions and rotate the face toward the viewer.",
+  "script": "radius = 65  # @param radius mm 55..86 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nshellbody = cyl(radius,30,axis=y,at=(0,0,radius+6))\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"desk-clock/clay\")\nface = cyl(radius-5,3,axis=y,at=(0,-16,radius+6))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"desk-clock/ivory\")\nticks = cyl(1.7,2,axis=y,at=[((radius-12)*cos(i*pi/6),-18,radius+6+(radius-12)*sin(i*pi/6)) for i in range(12)])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"desk-clock/iron\")\nminute = box(3,2,42,at=(0,-20,radius+26))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"desk-clock/iron\")\nhour = box(30,2,4,at=(14,-22,radius+6))\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"desk-clock/red\")\nbase = box(76,38,9,z0=0) | bevel(all,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"desk-clock/iron\")\n",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 65,
+      "unit": "mm",
+      "min": 55,
+      "max": 86,
+      "step": 1,
+      "label": "Radius",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/desk-clock.png",
+  "stats": {
+    "faces": 514,
+    "tris": 1804,
+    "watertight": true,
+    "size": [
+      130,
+      42,
+      136
+    ],
+    "parts": 6
+  },
+  "units": "mm"
+}

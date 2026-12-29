@@ -1,0 +1,39 @@
+{
+  "id": "sensor-tray",
+  "title": "Sensor tray",
+  "prompt": "An open electronics case with a recessed rim and four board supports.",
+  "category": "enclosure",
+  "tags": [
+    "sensor",
+    "tray",
+    "pcb",
+    "box"
+  ],
+  "notes": "Leave a half-wall ledge at the mouth and place bored supports inside.",
+  "script": "depth = 54  # @param depth mm 48..80 \"Depth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncasebody = enclosure(84,depth,24,3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"sensor-tray/ivory\")\nposts = pipe(4,1.6,10,at=[(i*32,j*(depth/2-10),8) for i in [-1,1] for j in [-1,1]])\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"sensor-tray/brass\")\nport = box(18,3,9,at=(0,-depth/2-1.5,12)) | bevel(all,1)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"sensor-tray/iron\")\n",
+  "parameters": [
+    {
+      "name": "depth",
+      "value": 54,
+      "unit": "mm",
+      "min": 48,
+      "max": 80,
+      "step": 1,
+      "label": "Depth",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/sensor-tray.png",
+  "stats": {
+    "faces": 630,
+    "tris": 1160,
+    "watertight": true,
+    "size": [
+      84,
+      56.99999999999999,
+      23.999999999999996
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

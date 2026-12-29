@@ -1,0 +1,39 @@
+{
+  "id": "city-shuttle",
+  "title": "City shuttle",
+  "prompt": "Model a small electric bus with a long window band.",
+  "category": "vehicle",
+  "tags": [
+    "bus",
+    "vehicle",
+    "shuttle",
+    "van"
+  ],
+  "notes": "Wrap the cabin with a dark belt and rhythmically spaced mullions.",
+  "script": "wheelbase = 3.8  # @param wheelbase m 3.1..4.1 \"Wheelbase\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\ntires = cyl(0.43,0.31,axis=y,at=[(i*wheelbase/2,j*0.91,0.43) for i in [-1,1] for j in [-1,1]])\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"city-shuttle/rubber\")\nhubs = cyl(0.23,0.33,axis=y,at=[(i*wheelbase/2,j*0.91,0.43) for i in [-1,1] for j in [-1,1]])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"city-shuttle/steel\")\nbody = box(5.6,1.78,0.94,z0=0.45) | bevel(all,0.14,3)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"city-shuttle/moss\")\nwindows = box(5.54,1.75,1,z0=1.39) | bevel(vertical,0.19,4)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"city-shuttle/iron\")\npillars = box(0.07,1.77,1,at=[(i*0.82,0,1.89) for i in range(6)]) | move(-2.05,0,0)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"city-shuttle/ivory\")\nroof = box(5.6,1.78,0.22,z0=2.39) | bevel(all,0.09,3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"city-shuttle/ivory\")\nvent = box(2,1.2,0.18,z0=2.61) | bevel(all,0.06)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"city-shuttle/steel\")\n",
+  "parameters": [
+    {
+      "name": "wheelbase",
+      "value": 3.8,
+      "unit": "m",
+      "min": 3.1,
+      "max": 4.1,
+      "step": 0.1,
+      "label": "Wheelbase",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/city-shuttle.png",
+  "stats": {
+    "faces": 584,
+    "tris": 1496,
+    "watertight": true,
+    "size": [
+      5.6,
+      2.1500000000000004,
+      2.7899999999999996
+    ],
+    "parts": 7
+  },
+  "units": "m"
+}

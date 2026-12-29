@@ -1,0 +1,39 @@
+{
+  "id": "shoulder-spacer",
+  "title": "Shoulder spacer",
+  "prompt": "A bored stepped standoff with a black insulating foot.",
+  "category": "mechanical",
+  "tags": [
+    "spacer",
+    "standoff",
+    "pillar",
+    "pcb"
+  ],
+  "notes": "Use concentric pipes with the same inner diameter.",
+  "script": "rise = 20  # @param rise mm 10..36 \"Rise\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = standoff(12,3,4)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"shoulder-spacer/rubber\")\nshaft = standoff(7,3,rise) | move(0,0,4)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"shoulder-spacer/brass\")\nneck = pipe(5,3,4,z0=rise+4)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"shoulder-spacer/steel\")\n",
+  "parameters": [
+    {
+      "name": "rise",
+      "value": 20,
+      "unit": "mm",
+      "min": 10,
+      "max": 36,
+      "step": 1,
+      "label": "Rise",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/shoulder-spacer.png",
+  "stats": {
+    "faces": 576,
+    "tris": 896,
+    "watertight": true,
+    "size": [
+      24,
+      24,
+      28
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

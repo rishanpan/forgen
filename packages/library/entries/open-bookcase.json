@@ -1,0 +1,38 @@
+{
+  "id": "open-bookcase",
+  "title": "Open bookcase",
+  "prompt": "A tall open shelf with adjustable shelf count.",
+  "category": "furniture",
+  "tags": [
+    "shelf",
+    "storage",
+    "bookcase"
+  ],
+  "notes": "Compute shelf spacing from the number of bays.",
+  "script": "count = 5  # @param count count 3..8 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nsides = box(32,300,1800,at=[(i*384,0,900) for i in [-1,1]]) | bevel(vertical,4)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"open-bookcase/oak\")\nshelves = box(736,295,28,at=[(0,0,64+i*1710/(count-1)) for i in range(count)])\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"open-bookcase/ivory\")\nback = box(740,12,1730,at=(0,153,915))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"open-bookcase/moss\")\n",
+  "parameters": [
+    {
+      "name": "count",
+      "value": 5,
+      "unit": "count",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "label": "Count",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/open-bookcase.png",
+  "stats": {
+    "faces": 56,
+    "tris": 128,
+    "watertight": true,
+    "size": [
+      800,
+      309,
+      1800
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

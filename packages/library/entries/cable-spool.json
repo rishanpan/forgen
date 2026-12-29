@@ -1,0 +1,39 @@
+{
+  "id": "cable-spool",
+  "title": "Cable spool",
+  "prompt": "A bobbin with perforated end plates and a tubular core.",
+  "category": "mechanical",
+  "tags": [
+    "spool",
+    "winding",
+    "reel",
+    "cable"
+  ],
+  "notes": "Offset a repeated flange cut along the height of the barrel.",
+  "script": "length = 45  # @param length mm 25..80 \"Length\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlower = pipe(32,6,3,z0=0) | cut(bolt_circle(8,23,5,3))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"cable-spool/moss\")\ndrum = pipe(15,6,length,z0=3)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"cable-spool/steel\")\nupper = pipe(32,6,3,z0=0) | cut(bolt_circle(8,23,5,3)) | move(0,0,length+3)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"cable-spool/moss\")\nboss = standoff(10,6,3) | move(0,0,length+6)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"cable-spool/brass\")\n",
+  "parameters": [
+    {
+      "name": "length",
+      "value": 45,
+      "unit": "mm",
+      "min": 25,
+      "max": 80,
+      "step": 1,
+      "label": "Length",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/cable-spool.png",
+  "stats": {
+    "faces": 3232,
+    "tris": 3456,
+    "watertight": true,
+    "size": [
+      64,
+      64,
+      54
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "hinge-pair",
+  "title": "Hinge pair",
+  "prompt": "Build two hinge leaves with interlocking knuckles and a pin.",
+  "category": "assembly",
+  "tags": [
+    "assembly",
+    "hinge",
+    "pin",
+    "joint"
+  ],
+  "notes": "Alternate knuckles on a shared Z axis with axial gaps.",
+  "script": "length = 72  # @param length mm 55..100 \"Length\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nleft = box(30,4,length,at=(-20,0,length/2)) | cut(cyl(3,9,axis=y,at=[(-24,0,length*i) for i in [0.22,0.78]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"hinge-pair/steel\")\nright = box(30,4,length,at=(20,0,length/2)) | cut(cyl(3,9,axis=y,at=[(24,0,length*i) for i in [0.22,0.78]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"hinge-pair/steel\")\nends = pipe(6,3,length/3-0.5,at=[(0,0,length*i/6) for i in [1,5]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"hinge-pair/iron\")\ncenter = pipe(6,3,length/3-0.5,z0=length/3+0.25)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"hinge-pair/brass\")\npin = cyl(2.9,length+2,z0=-1)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"hinge-pair/steel\")\ncap = cyl(5,2,z0=length+1)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"hinge-pair/brass\")\n",
+  "parameters": [
+    {
+      "name": "length",
+      "value": 72,
+      "unit": "mm",
+      "min": 55,
+      "max": 100,
+      "step": 1,
+      "label": "Length",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/hinge-pair.png",
+  "stats": {
+    "faces": 1012,
+    "tris": 1576,
+    "watertight": true,
+    "size": [
+      70,
+      12,
+      76
+    ],
+    "parts": 6
+  },
+  "units": "mm"
+}

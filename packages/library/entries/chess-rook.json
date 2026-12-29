@@ -1,0 +1,39 @@
+{
+  "id": "chess-rook",
+  "title": "Chess rook",
+  "prompt": "A tournament rook with a heavy foot and crenellated crown.",
+  "category": "prop",
+  "tags": [
+    "chess",
+    "castle",
+    "rook",
+    "game"
+  ],
+  "notes": "Carve battlements with perpendicular slots across a turned blank.",
+  "script": "height = 54  # @param height mm 42..72 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ntower = revolve([(0,0),(19,0),(19,5),(14,9),(12,13),(9,height-12),(15,height-10),(15,height),(0,height)]) | cut(box(6,40,10,z0=height-6)) | cut(box(40,6,10,z0=height-6))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"chess-rook/ivory\")\nband = torus(12,1.5,at=(0,0,13))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"chess-rook/brass\")\nfelt = cyl(17,2,z0=-2)\n  | mat(\"pine\",color=(0.09,0.29,0.19),metallic=0,roughness=0.38) | group(\"chess-rook/pine\")\n",
+  "parameters": [
+    {
+      "name": "height",
+      "value": 54,
+      "unit": "mm",
+      "min": 42,
+      "max": 72,
+      "step": 1,
+      "label": "Height",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/chess-rook.png",
+  "stats": {
+    "faces": 932,
+    "tris": 1680,
+    "watertight": true,
+    "size": [
+      38,
+      38,
+      56
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

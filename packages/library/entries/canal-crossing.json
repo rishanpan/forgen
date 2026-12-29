@@ -1,0 +1,39 @@
+{
+  "id": "canal-crossing",
+  "title": "Canal crossing",
+  "prompt": "A simple road bridge on piers with rails and a blue canal.",
+  "category": "architecture",
+  "tags": [
+    "bridge",
+    "canal",
+    "architecture",
+    "crossing"
+  ],
+  "notes": "Distribute piers along the span while keeping edge setbacks fixed.",
+  "script": "span = 18  # @param span m 12..24 \"Span\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nwater = water_plane(span,0,0.3)\n  | mat(\"water\",color=(0.13,0.47,0.59),metallic=0,roughness=0.38) | group(\"canal-crossing/water\")\npiers = box(0.9,4,3.1,at=[(i*span*0.21,0,1.55) for i in [-2,-1,0,1,2]]) | bevel(vertical,0.32,3)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"canal-crossing/stone\")\nroad = box(span,4.8,0.45,z0=3.1)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"canal-crossing/iron\")\nrails = box(span,0.12,0.15,at=[(0,i*2.3,4.48) for i in [-1,1]])\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"canal-crossing/clay\")\nposts = cyl(0.06,0.92,at=[(span*(j/16-0.5),i*2.3,4) for i in [-1,1] for j in range(17)])\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"canal-crossing/clay\")\n",
+  "parameters": [
+    {
+      "name": "span",
+      "value": 18,
+      "unit": "m",
+      "min": 12,
+      "max": 24,
+      "step": 0.1,
+      "label": "Span",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/canal-crossing.png",
+  "stats": {
+    "faces": 1270,
+    "tris": 4564,
+    "watertight": true,
+    "size": [
+      18.12,
+      18,
+      4.855
+    ],
+    "parts": 5
+  },
+  "units": "m"
+}

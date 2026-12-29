@@ -1,0 +1,38 @@
+{
+  "id": "studio-speaker",
+  "title": "Studio speaker",
+  "prompt": "A compact desktop loudspeaker with two drivers.",
+  "category": "product",
+  "tags": [
+    "speaker",
+    "audio",
+    "woofer"
+  ],
+  "notes": "Rotate driver rings together toward the front panel.",
+  "script": "depth = 90  # @param depth mm 70..135 \"Depth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbody = box(110,depth,166,z0=0) | bevel(all,6,4)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"studio-speaker/oak\")\npanel = box(100,6,154,at=(0,-depth/2,83)) | bevel(all,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"studio-speaker/iron\")\nwoofer = cyl(39,8,axis=y,at=(0,-depth/2-6,55))\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"studio-speaker/rubber\")\nrim = torus(38,2) | rot(90,0,0) | move(0,-depth/2-10,55)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"studio-speaker/steel\")\ndome = sphere(15,at=(0,-depth/2-9,55))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"studio-speaker/iron\")\ntweeter = cyl(19,7,axis=y,at=(0,-depth/2-6,126))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"studio-speaker/brass\")\n",
+  "parameters": [
+    {
+      "name": "depth",
+      "value": 90,
+      "unit": "mm",
+      "min": 70,
+      "max": 135,
+      "step": 1,
+      "label": "Depth",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/studio-speaker.png",
+  "stats": {
+    "faces": 1300,
+    "tris": 2512,
+    "watertight": true,
+    "size": [
+      110,
+      114,
+      166
+    ],
+    "parts": 6
+  },
+  "units": "mm"
+}

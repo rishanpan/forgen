@@ -1,0 +1,39 @@
+{
+  "id": "crank-wheel",
+  "title": "Crank wheel",
+  "prompt": "Make an eccentric crank drive with an offset pin.",
+  "category": "gear-mechanism",
+  "tags": [
+    "crank",
+    "linkage",
+    "eccentric",
+    "wheel"
+  ],
+  "notes": "Position a crankpin and end retainer relative to the throw.",
+  "script": "throw = 22  # @param throw mm 15..27 \"Throw\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nwheel = gear(34,m=2,h=6,bore=5)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"crank-wheel/moss\")\nbush = standoff(9,5,4) | move(0,0,3)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"crank-wheel/steel\")\npin = cyl(4,15,at=(throw,0,10.5))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"crank-wheel/brass\")\nstop = cyl(6,2,at=(throw,0,19)) | bevel(top_rim,0.5)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"crank-wheel/iron\")\n",
+  "parameters": [
+    {
+      "name": "throw",
+      "value": 22,
+      "unit": "mm",
+      "min": 15,
+      "max": 27,
+      "step": 1,
+      "label": "Throw",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/crank-wheel.png",
+  "stats": {
+    "faces": 1644,
+    "tris": 2392,
+    "watertight": true,
+    "size": [
+      72,
+      71.80932047806435,
+      23
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

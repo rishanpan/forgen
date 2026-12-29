@@ -1,0 +1,39 @@
+{
+  "id": "snow-pass",
+  "title": "Snow pass",
+  "prompt": "A snow covered mountain chain with a line of exposed granite.",
+  "category": "landscape",
+  "tags": [
+    "snow",
+    "mountains",
+    "ridge",
+    "winter"
+  ],
+  "notes": "Pair a white noise ridge with a low stone plinth.",
+  "script": "seed = 98  # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n\nsnow = mountain_ridge(22,48,7,seed)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"snow-pass/ivory\")\nbase = ground_slab(22,22,0.75) | move(0,0,-0.84)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"snow-pass/stone\")\nscree = rock_bank(10,1.6,seed) | rot(0,0,90) | move(-9.7,0,0.75)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"snow-pass/stone\")\n",
+  "parameters": [
+    {
+      "name": "seed",
+      "value": 98,
+      "unit": "count",
+      "min": 1,
+      "max": 999,
+      "step": 1,
+      "label": "Seed",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/snow-pass.png",
+  "stats": {
+    "faces": 9886,
+    "tris": 10104,
+    "watertight": true,
+    "size": [
+      22.529817799293696,
+      22,
+      9.316333058888793
+    ],
+    "parts": 3
+  },
+  "units": "m"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "twin-rail-saddle",
+  "title": "Twin rail saddle",
+  "prompt": "Build a sliding saddle plate with parallel bearing sleeves.",
+  "category": "mechanical",
+  "tags": [
+    "linear",
+    "rail",
+    "block",
+    "bearing"
+  ],
+  "notes": "Place both shaft guides on a common datum.",
+  "script": "span = 46  # @param span mm 36..64 \"Span\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbase = mounting_plate(span+30,56,6,6,2.4)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"twin-rail-saddle/clay\")\nguides = pipe(10,6,36) | rot(90,0,0) | move(-span/2,0,16)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"twin-rail-saddle/iron\")\nopposite = pipe(10,6,36) | rot(90,0,0) | move(span/2,0,16)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"twin-rail-saddle/iron\")\nsill = box(span+16,33,5,z0=6) | bevel(vertical,2)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"twin-rail-saddle/steel\")\n",
+  "parameters": [
+    {
+      "name": "span",
+      "value": 46,
+      "unit": "mm",
+      "min": 36,
+      "max": 64,
+      "step": 1,
+      "label": "Span",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/twin-rail-saddle.png",
+  "stats": {
+    "faces": 870,
+    "tris": 1144,
+    "watertight": true,
+    "size": [
+      76,
+      56,
+      26
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

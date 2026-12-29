@@ -1,0 +1,39 @@
+{
+  "id": "heat-sink",
+  "title": "Heat sink",
+  "prompt": "Make a passive heatsink with thin parallel fins and four mounting holes.",
+  "category": "mechanical",
+  "tags": [
+    "thermal",
+    "heatsink",
+    "cooling",
+    "fins"
+  ],
+  "notes": "Space the vertical fins between clear strips reserved for screws.",
+  "script": "fin_height = 22  # @param fin_height mm 8..40 \"Fin height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nplate = mounting_plate(70,60,5,6,2.5)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"heat-sink/steel\")\nfins = box(2.2,56,fin_height,at=[((i-5)*4.6,0,5+fin_height/2) for i in range(11)]) | bevel(top_rim,0.5,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"heat-sink/iron\")\n",
+  "parameters": [
+    {
+      "name": "fin_height",
+      "value": 22,
+      "unit": "mm",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "label": "Fin height",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/heat-sink.png",
+  "stats": {
+    "faces": 758,
+    "tris": 912,
+    "watertight": true,
+    "size": [
+      70,
+      60,
+      27
+    ],
+    "parts": 2
+  },
+  "units": "mm"
+}

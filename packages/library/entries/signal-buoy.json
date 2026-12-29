@@ -1,0 +1,38 @@
+{
+  "id": "signal-buoy",
+  "title": "Signal buoy",
+  "prompt": "A floating channel marker with a lantern on top.",
+  "category": "prop",
+  "tags": [
+    "marine",
+    "buoy",
+    "beacon"
+  ],
+  "notes": "Stack tapered solids and wrap the float with a rubbing strip.",
+  "script": "mast = 65  # @param mast mm 40..90 \"Mast\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfloat = cone(38,31,28,z0=0) | bevel(top_rim,3)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"signal-buoy/red\")\ntrim = torus(36,3,at=(0,0,9))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"signal-buoy/ivory\")\ntower = cone(19,10,mast,z0=28)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"signal-buoy/red\")\ncap = cyl(16,5,z0=28+mast)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"signal-buoy/iron\")\nbeacon = sphere(9,at=(0,0,40+mast))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"signal-buoy/brass\")\n",
+  "parameters": [
+    {
+      "name": "mast",
+      "value": 65,
+      "unit": "mm",
+      "min": 40,
+      "max": 90,
+      "step": 1,
+      "label": "Mast",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/signal-buoy.png",
+  "stats": {
+    "faces": 1126,
+    "tris": 2356,
+    "watertight": true,
+    "size": [
+      78,
+      78,
+      114
+    ],
+    "parts": 5
+  },
+  "units": "mm"
+}

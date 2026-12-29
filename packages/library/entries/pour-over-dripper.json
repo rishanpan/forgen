@@ -1,0 +1,38 @@
+{
+  "id": "pour-over-dripper",
+  "title": "Pour over dripper",
+  "prompt": "Make a ceramic filter cone with a perforated base ring.",
+  "category": "product",
+  "tags": [
+    "coffee",
+    "kitchen",
+    "dripper"
+  ],
+  "notes": "Use a thin revolved wall with an open central drain.",
+  "script": "rise = 86  # @param rise mm 60..110 \"Rise\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfunnel = revolve([(9,0),(14,0),(60,rise),(56,rise),(9,6)])\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"pour-over-dripper/ivory\")\nstand = pipe(51,12,5,z0=0) | bevel(top_rim,1)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"pour-over-dripper/clay\")\nlip = torus(58,2,at=(0,0,rise))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"pour-over-dripper/ivory\")\n",
+  "parameters": [
+    {
+      "name": "rise",
+      "value": 86,
+      "unit": "mm",
+      "min": 60,
+      "max": 110,
+      "step": 1,
+      "label": "Rise",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/pour-over-dripper.png",
+  "stats": {
+    "faces": 928,
+    "tris": 1664,
+    "watertight": true,
+    "size": [
+      120,
+      120,
+      88
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

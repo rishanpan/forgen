@@ -1,0 +1,39 @@
+{
+  "id": "round-junction-box",
+  "title": "Round junction box",
+  "prompt": "A circular junction box with four radial conduit sockets.",
+  "category": "enclosure",
+  "tags": [
+    "junction",
+    "electrical",
+    "cable",
+    "gland"
+  ],
+  "notes": "Turn the inner floor and wall together and rotate socket axes horizontally.",
+  "script": "radius = 40  # @param radius mm 32..52 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncup = revolve([(0,0),(radius,0),(radius,26),(radius-3,26),(radius-3,3),(0,3)])\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"round-junction-box/ivory\")\nrim = pipe(radius+1,radius-3,2,z0=26)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"round-junction-box/clay\")\nends = pipe(7,4,12,at=[(0,0,i*(radius+5)) for i in [-1,1]]) | rot(0,90,0) | move(0,0,13)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"round-junction-box/iron\")\nsides = pipe(7,4,12,at=[(0,0,i*(radius+5)) for i in [-1,1]]) | rot(90,0,0) | move(0,0,13)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"round-junction-box/iron\")\n",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 40,
+      "unit": "mm",
+      "min": 32,
+      "max": 52,
+      "step": 1,
+      "label": "Radius",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/round-junction-box.png",
+  "stats": {
+    "faces": 800,
+    "tris": 1536,
+    "watertight": true,
+    "size": [
+      102,
+      102,
+      28
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

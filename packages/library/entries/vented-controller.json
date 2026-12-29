@@ -1,0 +1,39 @@
+{
+  "id": "vented-controller",
+  "title": "Vented controller",
+  "prompt": "A low controller box with a slotted lid and a status light.",
+  "category": "enclosure",
+  "tags": [
+    "electronics",
+    "case",
+    "ventilation",
+    "slots"
+  ],
+  "notes": "Use a clearance-fit cover and a batch of through cutters.",
+  "script": "count = 9  # @param count count 3..11 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nshellbase = enclosure(94,62,27,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"vented-controller/iron\")\ncover = lid(94,62,3) | cut(box(3,32,7,at=[((i-(count-1)/2)*6,4,1) for i in range(count)])) | move(0,0,24)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"vented-controller/steel\")\nlight = cyl(2,1,z0=27) | move(34,-22,0)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"vented-controller/moss\")\n",
+  "parameters": [
+    {
+      "name": "count",
+      "value": 9,
+      "unit": "count",
+      "min": 3,
+      "max": 11,
+      "step": 1,
+      "label": "Count",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/vented-controller.png",
+  "stats": {
+    "faces": 334,
+    "tris": 424,
+    "watertight": true,
+    "size": [
+      94,
+      61.99999999999999,
+      28
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

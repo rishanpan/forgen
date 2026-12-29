@@ -1,0 +1,62 @@
+{
+  "id": "brass-desk-lamp",
+  "title": "Brass desk lamp",
+  "prompt": "A brass desk lamp with a weighted round base, a two-segment adjustable arm and a conical shade",
+  "category": "product",
+  "tags": [
+    "lamp",
+    "desk",
+    "light",
+    "brass",
+    "adjustable",
+    "tube",
+    "hinge"
+  ],
+  "notes": "Join overlapping base solids with union, leave moving parts separate, and sweep the cable through long segments with clearance for miter joints. Apply materials after geometry.",
+  "script": "base_r = 78  # @param base_r mm 65..100 \"Base radius\" step=1 group=\"Base\"\nreach = 125  # @param reach mm 100..150 \"Reach\" step=1 group=\"Arm\"\nshade_r = 61  # @param shade_r mm 50..72 \"Shade radius\" step=1 group=\"Shade\"\nunits(\"mm\")\n\nbase = union([cyl(base_r,16,z0=0),cyl(base_r-7,9,z0=15)]) | mat(\"brass\",color=(0.78,0.49,0.18),metallic=0.86,roughness=0.33) | group(\"lamp/foot\")\nrim = pipe(base_r+0.6,base_r-1,4,z0=5) | mat(\"bronze\",color=(0.28,0.15,0.06),metallic=0.7) | group(\"lamp/foot\")\nsocket = cyl(18,34,z0=24) | mat(\"brass\",color=(0.78,0.49,0.18),metallic=0.86) | group(\"lamp/foot\")\nlower = tube([(0,0,54),(-84,0,222)],r=7) | mat(\"brass\",color=(0.78,0.49,0.18),metallic=0.86) | group(\"lamp/arm\")\nupper = tube([(-84,0,222),(reach,0,292)],r=7) | mat(\"brass\",color=(0.78,0.49,0.18),metallic=0.86) | group(\"lamp/arm\")\ncable = tube([(0,0,52),(-96,0,225),(reach,0,304),(reach,0,250)],r=2) | mat(\"braid\",color=(0.08,0.07,0.06)) | group(\"lamp/arm\")\nhinge = cyl(15,24,axis=y,at=[(0,0,54),(-84,0,222),(reach,0,292)]) | mat(\"bronze\",color=(0.28,0.15,0.06),metallic=0.7) | group(\"lamp/joints\")\nnut = cyl(8,29,axis=y,at=[(0,0,54),(-84,0,222),(reach,0,292)]) | mat(\"brass\",color=(0.78,0.49,0.18),metallic=0.86) | group(\"lamp/joints\")\nneck = cyl(16,38,at=(reach,0,269)) | mat(\"bronze\",color=(0.28,0.15,0.06),metallic=0.7) | group(\"lamp/head\")\nshade = cone(shade_r,19,73,z0=182) | cut(cone(shade_r-1,17,73,z0=180)) | move(reach,0,0) | mat(\"brass\",color=(0.78,0.49,0.18),metallic=0.86,roughness=0.31) | group(\"lamp/head\")\nbulb = sphere(23,at=(reach,0,201)) | mat(\"opal\",color=(1,0.91,0.71)) | group(\"lamp/head\")\n",
+  "parameters": [
+    {
+      "name": "base_r",
+      "value": 78,
+      "unit": "mm",
+      "min": 65,
+      "max": 100,
+      "step": 1,
+      "label": "Base radius",
+      "group": "Base"
+    },
+    {
+      "name": "reach",
+      "value": 125,
+      "unit": "mm",
+      "min": 100,
+      "max": 150,
+      "step": 1,
+      "label": "Reach",
+      "group": "Arm"
+    },
+    {
+      "name": "shade_r",
+      "value": 61,
+      "unit": "mm",
+      "min": 50,
+      "max": 72,
+      "step": 1,
+      "label": "Shade radius",
+      "group": "Shade"
+    }
+  ],
+  "preview": "previews/brass-desk-lamp.png",
+  "stats": {
+    "faces": 1482,
+    "tris": 2892,
+    "watertight": true,
+    "size": [
+      285,
+      157.2,
+      307
+    ],
+    "parts": 11
+  },
+  "units": "mm"
+}

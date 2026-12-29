@@ -1,0 +1,39 @@
+{
+  "id": "survey-scope",
+  "title": "Survey scope",
+  "prompt": "Make a collapsible brass telescope with dark collars.",
+  "category": "prop",
+  "tags": [
+    "scope",
+    "optical",
+    "spyglass",
+    "lens"
+  ],
+  "notes": "Align concentric tubes on the viewing axis.",
+  "script": "extension = 66  # @param extension mm 32..96 \"Extension\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbody = pipe(25,20,100,z0=0) | rot(0,90,0)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"survey-scope/brass\")\nslide = pipe(20,17,extension,z0=100) | rot(0,90,0)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-scope/iron\")\neye = pipe(23,12,10,z0=100+extension) | rot(0,90,0)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"survey-scope/brass\")\nrim = pipe(29,25,14,z0=0) | rot(0,90,0)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"survey-scope/rubber\")\nlens = cyl(20,3,z0=3) | rot(0,90,0)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"survey-scope/glass\")\n",
+  "parameters": [
+    {
+      "name": "extension",
+      "value": 66,
+      "unit": "mm",
+      "min": 32,
+      "max": 96,
+      "step": 1,
+      "label": "Extension",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/survey-scope.png",
+  "stats": {
+    "faces": 546,
+    "tris": 1148,
+    "watertight": true,
+    "size": [
+      176,
+      58,
+      58
+    ],
+    "parts": 5
+  },
+  "units": "mm"
+}

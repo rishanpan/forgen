@@ -1,0 +1,39 @@
+{
+  "id": "volcanic-cay",
+  "title": "Volcanic cay",
+  "prompt": "A green island rising from shallow teal water with a rocky beach.",
+  "category": "landscape",
+  "tags": [
+    "island",
+    "coast",
+    "ocean",
+    "terrain"
+  ],
+  "notes": "Submerge the base of a radial heightfield to expose an irregular shore.",
+  "script": "seed = 7  # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n\npeak = island(24,48,5,seed)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"volcanic-cay/moss\")\nsea = water_plane(24.06,1.7,2.2)\n  | mat(\"water\",color=(0.13,0.47,0.59),metallic=0,roughness=0.38) | group(\"volcanic-cay/water\")\nrocks = rock_bank(8,1.2,seed) | move(0,-9.9,1.76)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"volcanic-cay/stone\")\n",
+  "parameters": [
+    {
+      "name": "seed",
+      "value": 7,
+      "unit": "count",
+      "min": 1,
+      "max": 999,
+      "step": 1,
+      "label": "Seed",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/volcanic-cay.png",
+  "stats": {
+    "faces": 9670,
+    "tris": 9864,
+    "watertight": true,
+    "size": [
+      24.06,
+      24.06,
+      6.448341303422062
+    ],
+    "parts": 3
+  },
+  "units": "m"
+}

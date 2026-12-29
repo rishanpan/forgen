@@ -1,0 +1,39 @@
+{
+  "id": "basalt-shore",
+  "title": "Basalt shore",
+  "prompt": "Create a steep sea cliff with dark boulders along the shoreline.",
+  "category": "landscape",
+  "tags": [
+    "cliff",
+    "rocks",
+    "sea",
+    "landscape"
+  ],
+  "notes": "Use clamped noise for a sharp escarpment above a tide line.",
+  "script": "seed = 35  # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n\nbluff = cliff(26,52,7,seed)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"basalt-shore/stone\")\nsea = water_plane(26.08,1.61,2.2)\n  | mat(\"water\",color=(0.13,0.47,0.59),metallic=0,roughness=0.38) | group(\"basalt-shore/water\")\nboulders = rock_bank(13,1.8,seed) | move(0,-5,1.65)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"basalt-shore/iron\")\n",
+  "parameters": [
+    {
+      "name": "seed",
+      "value": 35,
+      "unit": "count",
+      "min": 1,
+      "max": 999,
+      "step": 1,
+      "label": "Seed",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/basalt-shore.png",
+  "stats": {
+    "faces": 11654,
+    "tris": 11864,
+    "watertight": true,
+    "size": [
+      26.08,
+      26.08,
+      7.660651396535102
+    ],
+    "parts": 3
+  },
+  "units": "m"
+}

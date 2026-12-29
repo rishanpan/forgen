@@ -1,0 +1,39 @@
+{
+  "id": "lock-nut",
+  "title": "Lock nut",
+  "prompt": "A chamfered hex nut with a nylon insert collar.",
+  "category": "mechanical",
+  "tags": [
+    "nut",
+    "hex",
+    "lock",
+    "fastener"
+  ],
+  "notes": "Bore the across-flats blank after beveling its edges.",
+  "script": "thickness = 9  # @param thickness mm 6..18 \"Thickness\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nnut = cyl(13,thickness,segs=6,z0=0) | bevel(all,0.8) | cut(cyl(5.2,thickness+2,z0=-1))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"lock-nut/steel\")\nlip = standoff(9.7,7.6,3) | move(0,0,thickness)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"lock-nut/steel\")\ninsert = pipe(7.6,5,3.2,z0=thickness)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"lock-nut/moss\")\n",
+  "parameters": [
+    {
+      "name": "thickness",
+      "value": 9,
+      "unit": "mm",
+      "min": 6,
+      "max": 18,
+      "step": 1,
+      "label": "Thickness",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/lock-nut.png",
+  "stats": {
+    "faces": 552,
+    "tris": 776,
+    "watertight": true,
+    "size": [
+      25.199999999999996,
+      22.5166604983954,
+      12.2
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

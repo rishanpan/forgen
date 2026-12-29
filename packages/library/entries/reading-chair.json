@@ -1,0 +1,38 @@
+{
+  "id": "reading-chair",
+  "title": "Reading chair",
+  "prompt": "A wide chair with a moss cushion and oak backrest.",
+  "category": "furniture",
+  "tags": [
+    "chair",
+    "seat",
+    "armchair"
+  ],
+  "notes": "Drive the height of back supports from the seat datum.",
+  "script": "h = 380  # @param h mm 320..460 \"H\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlegs = box(36,36,h,at=[(i*280,j*165,h/2) for i in [-1,1] for j in [-1,1]]) | bevel(vertical,4)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"reading-chair/iron\")\nseat = box(650,440,78,z0=h) | bevel(all,26,4)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"reading-chair/moss\")\nposts = box(42,40,404,at=[(i*280,220,h+202) for i in [-1,1]])\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"reading-chair/oak\")\nback = box(630,36,210,at=(0,200,h+302)) | bevel(all,15,4)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"reading-chair/oak\")\n",
+  "parameters": [
+    {
+      "name": "h",
+      "value": 380,
+      "unit": "mm",
+      "min": 320,
+      "max": 460,
+      "step": 1,
+      "label": "H",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/reading-chair.png",
+  "stats": {
+    "faces": 416,
+    "tris": 608,
+    "watertight": true,
+    "size": [
+      650,
+      460,
+      787
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

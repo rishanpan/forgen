@@ -1,0 +1,38 @@
+{
+  "id": "harbor-lantern",
+  "title": "Harbor lantern",
+  "prompt": "Make a vintage brass lantern with a wire cage and chimney.",
+  "category": "prop",
+  "tags": [
+    "lantern",
+    "lamp",
+    "light"
+  ],
+  "notes": "Repeat the guard rods around the glass chimney.",
+  "script": "height = 94  # @param height mm 60..130 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = cyl(40,12,z0=0) | bevel(top_rim,3,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/iron\")\nlamp = cyl(26,height,z0=12) | bevel(all,4,3)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"harbor-lantern/glass\")\ncage = cyl(1.8,height,at=[(32*cos(i*pi/3),32*sin(i*pi/3),12+height/2) for i in range(6)])\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/brass\")\nhood = cone(41,15,20,z0=height+12)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/iron\")\nflue = pipe(15,12,13,z0=height+32)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/brass\")\n",
+  "parameters": [
+    {
+      "name": "height",
+      "value": 94,
+      "unit": "mm",
+      "min": 60,
+      "max": 130,
+      "step": 1,
+      "label": "Height",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/harbor-lantern.png",
+  "stats": {
+    "faces": 1394,
+    "tris": 2716,
+    "watertight": true,
+    "size": [
+      82,
+      82,
+      139
+    ],
+    "parts": 5
+  },
+  "units": "mm"
+}

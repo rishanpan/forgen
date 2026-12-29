@@ -1,0 +1,39 @@
+{
+  "id": "v-belt-sheave",
+  "title": "V belt sheave",
+  "prompt": "A turned V-groove pulley with a projecting hub.",
+  "category": "mechanical",
+  "tags": [
+    "pulley",
+    "sheave",
+    "belt",
+    "shaft"
+  ],
+  "notes": "The two sloping sides of the groove share a revolved profile.",
+  "script": "radius = 34  # @param radius mm 27..48 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nwheel = revolve([(7,0),(radius,0),(radius,3),(radius-7,7),(radius-7,10),(radius,14),(radius,17),(7,17)],segs=64)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"v-belt-sheave/iron\")\nboss = standoff(14,7,8) | move(0,0,17)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"v-belt-sheave/brass\")\nrim = pipe(radius-2,radius-4,0.7,z0=17)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"v-belt-sheave/steel\")\n",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 34,
+      "unit": "mm",
+      "min": 27,
+      "max": 48,
+      "step": 1,
+      "label": "Radius",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/v-belt-sheave.png",
+  "stats": {
+    "faces": 928,
+    "tris": 1600,
+    "watertight": true,
+    "size": [
+      68,
+      68,
+      25
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

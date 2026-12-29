@@ -1,0 +1,39 @@
+{
+  "id": "spur-pinion",
+  "title": "Spur pinion",
+  "prompt": "An involute spur gear with a hub and lightening holes.",
+  "category": "gear-mechanism",
+  "tags": [
+    "gear",
+    "pinion",
+    "involute",
+    "spur"
+  ],
+  "notes": "Size the web perforations inside the tooth roots.",
+  "script": "teeth = 28  # @param teeth count 26..42 \"Teeth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nwheel = gear(teeth,m=2,h=8,bore=6) | cut(bolt_circle(6,17,4,8) | move(0,0,-4))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"spur-pinion/steel\")\nhub = standoff(11,6,7) | move(0,0,4)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"spur-pinion/brass\")\n",
+  "parameters": [
+    {
+      "name": "teeth",
+      "value": 28,
+      "unit": "count",
+      "min": 26,
+      "max": 42,
+      "step": 1,
+      "label": "Teeth",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/spur-pinion.png",
+  "stats": {
+    "faces": 3263,
+    "tris": 3592,
+    "watertight": true,
+    "size": [
+      60,
+      60,
+      15
+    ],
+    "parts": 2
+  },
+  "units": "mm"
+}

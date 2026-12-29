@@ -1,0 +1,39 @@
+{
+  "id": "motor-foot",
+  "title": "Motor foot",
+  "prompt": "A four bolt rectangular motor mount with a central clearance hole.",
+  "category": "mechanical",
+  "tags": [
+    "mount",
+    "plate",
+    "motor",
+    "bracket"
+  ],
+  "notes": "Keep a constant edge margin when resizing the plate.",
+  "script": "width = 88  # @param width mm 76..120 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = mounting_plate(width,64,7,8,3) | cut(cyl(18,18))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"motor-foot/iron\")\nregister = standoff(22,18,3) | move(0,0,7)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"motor-foot/steel\")\nrails = box(width-24,3,2,at=[(0,i*26,8) for i in [-1,1]]) | bevel(all,0.4)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"motor-foot/brass\")\n",
+  "parameters": [
+    {
+      "name": "width",
+      "value": 88,
+      "unit": "mm",
+      "min": 76,
+      "max": 120,
+      "step": 1,
+      "label": "Width",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/motor-foot.png",
+  "stats": {
+    "faces": 1012,
+    "tris": 1144,
+    "watertight": true,
+    "size": [
+      88,
+      64,
+      10
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "drawer-cabinet",
+  "title": "Drawer cabinet",
+  "prompt": "A low credenza with three oak drawer fronts and brass pulls.",
+  "category": "furniture",
+  "tags": [
+    "cabinet",
+    "drawer",
+    "storage"
+  ],
+  "notes": "Leave reveals around the stacked fronts.",
+  "script": "width = 820  # @param width mm 640..1020 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncasebody = box(width,410,595,z0=80) | bevel(all,10,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"drawer-cabinet/iron\")\nfeet = cone(26,34,80,at=[(i*(width/2-53),j*155,40) for i in [-1,1] for j in [-1,1]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"drawer-cabinet/iron\")\nfronts = box(width-34,24,180,at=[(0,-217,190+i*188) for i in range(3)]) | bevel(all,5)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"drawer-cabinet/oak\")\npulls = box(165,22,14,at=[(0,-240,231+i*188) for i in range(3)]) | bevel(all,5)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"drawer-cabinet/brass\")\n",
+  "parameters": [
+    {
+      "name": "width",
+      "value": 820,
+      "unit": "mm",
+      "min": 640,
+      "max": 1020,
+      "step": 1,
+      "label": "Width",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/drawer-cabinet.png",
+  "stats": {
+    "faces": 406,
+    "tris": 916,
+    "watertight": true,
+    "size": [
+      820,
+      456,
+      675
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

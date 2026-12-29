@@ -1,0 +1,39 @@
+{
+  "id": "bench-press",
+  "title": "Bench press",
+  "prompt": "A miniature two post arbor press with a central ram.",
+  "category": "assembly",
+  "tags": [
+    "assembly",
+    "press",
+    "tool",
+    "workshop"
+  ],
+  "notes": "Locate the crossbar, ram and handle from the column height.",
+  "script": "height = 140  # @param height mm 110..180 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbase = mounting_plate(126,75,12,10,4)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"bench-press/iron\")\nposts = cyl(6,height,at=[(i*47,0,12+height/2) for i in [-1,1]])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"bench-press/steel\")\nbridge = box(116,34,17,z0=height+12) | bevel(vertical,4)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"bench-press/clay\")\nram = cyl(11,85,z0=height-34)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"bench-press/steel\")\nshoe = cyl(20,9,z0=height-43)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"bench-press/iron\")\nbar = cyl(3,72,axis=x,at=(0,0,height+46))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"bench-press/brass\")\nanvil = cyl(27,14,z0=12) | bevel(top_rim,2)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"bench-press/steel\")\n",
+  "parameters": [
+    {
+      "name": "height",
+      "value": 140,
+      "unit": "mm",
+      "min": 110,
+      "max": 180,
+      "step": 1,
+      "label": "Height",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/bench-press.png",
+  "stats": {
+    "faces": 850,
+    "tris": 1440,
+    "watertight": true,
+    "size": [
+      125.99999999999999,
+      75,
+      191
+    ],
+    "parts": 7
+  },
+  "units": "mm"
+}

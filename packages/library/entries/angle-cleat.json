@@ -1,0 +1,38 @@
+{
+  "id": "angle-cleat",
+  "title": "Angle cleat",
+  "prompt": "Give me an L bracket with two holes in each leaf and a web.",
+  "category": "mechanical",
+  "tags": [
+    "brace",
+    "support",
+    "bracket"
+  ],
+  "notes": "Rotate the vertical cutters to follow the screw axes.",
+  "script": "rise = 47  # @param rise mm 40..75 \"Rise\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = box(56,40,5,z0=0) | bevel(vertical,2,3) | cut(cyl(3,10,at=[(i*17,-7,2) for i in [-1,1]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"angle-cleat/steel\")\nback = box(56,5,rise,at=(0,17.5,5+rise/2)) | cut(cyl(3,12,axis=y,at=[(i*17,17,5+rise-9) for i in [-1,1]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"angle-cleat/steel\")\nweb = extrude2d([(-14,5),(15,5),(15,36)],-2,2,plane=\"yz\")\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"angle-cleat/clay\")\n",
+  "parameters": [
+    {
+      "name": "rise",
+      "value": 47,
+      "unit": "mm",
+      "min": 40,
+      "max": 75,
+      "step": 1,
+      "label": "Rise",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/angle-cleat.png",
+  "stats": {
+    "faces": 613,
+    "tris": 616,
+    "watertight": true,
+    "size": [
+      56,
+      40,
+      52
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}

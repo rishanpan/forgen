@@ -1,0 +1,39 @@
+{
+  "id": "control-dial",
+  "title": "Control dial",
+  "prompt": "A fluted rotary knob with an index notch and contrasting center.",
+  "category": "mechanical",
+  "tags": [
+    "knob",
+    "dial",
+    "control",
+    "encoder"
+  ],
+  "notes": "Subtract a ring of shallow finger scallops from the circumference.",
+  "script": "count = 18  # @param count count 10..22 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ngrip = cyl(22,17,z0=0,segs=64) | cut(bolt_circle(count,23,2.6,17))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"control-dial/iron\")\ncap = cyl(18,2,z0=17) | bevel(top_rim,0.6,2)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"control-dial/steel\")\nindex = box(2,9,0.7,at=(0,12,19.35)) | bevel(vertical,0.5)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"control-dial/clay\")\n",
+  "parameters": [
+    {
+      "name": "count",
+      "value": 18,
+      "unit": "count",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "label": "Count",
+      "group": "Shape"
+    }
+  ],
+  "preview": "previews/control-dial.png",
+  "stats": {
+    "faces": 1176,
+    "tris": 1348,
+    "watertight": true,
+    "size": [
+      43.73689054571424,
+      44,
+      19.700000000000003
+    ],
+    "parts": 3
+  },
+  "units": "mm"
+}
