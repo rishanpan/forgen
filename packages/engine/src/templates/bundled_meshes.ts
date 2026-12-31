@@ -25,6 +25,12 @@ export const BUNDLED_MESH_FILES: readonly string[] = [
   "forgen_car_sedan.glb",
   "forgen_car_suv.glb",
   "forgen_fighter_jet.glb",
+  // v0.2.5 Poly Haven CC0 Scanned Nature LODs
+  "forgen_tree_fir.glb",
+  "forgen_tree_pine.glb",
+  "forgen_tree_broadleaf.glb",
+  "forgen_shrub_01.glb",
+  "forgen_grass_01.glb",
   // v0.2.4 HD Cars (CC-BY 4.0)
   "forgen_hd_car_pickup.glb",
   "forgen_hd_car_coupe.glb",

@@ -276,6 +276,71 @@ function nodeMatrix(n: GDoc): Float64Array {
   return m;
 }
 
+interface ForgenSceneExtras {
+  biome?: string;
+  sky?: "winter" | "canyon" | "sunset" | "mountain" | "daylight";
+  camera?: { eye: [number, number, number]; target: [number, number, number]; fov?: number };
+  fog?: { color: [number, number, number]; start: number; end: number };
+  sun?: { dir: [number, number, number]; color: [number, number, number] };
+}
+
+function extractGlbSceneExtras(bytes: Uint8Array): ForgenSceneExtras | undefined {
+  if (bytes.length < 20) return undefined;
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (dv.getUint32(0, true) !== 0x46546c67) return undefined;
+  const jsonLen = dv.getUint32(12, true);
+  try {
+    const doc = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLen)));
+    return doc?.asset?.extras?.forgenScene as ForgenSceneExtras | undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function sampleSkyColor(
+  ry: number,
+  rx: number,
+  rz: number,
+  sky: string,
+  sunDir: [number, number, number],
+): [number, number, number] {
+  const up = Math.max(0, Math.min(1, ry));
+  const h = Math.pow(up, 0.55);
+  let zen: [number, number, number];
+  let hor: [number, number, number];
+  let sunCol: [number, number, number];
+  if (sky === "sunset") {
+    zen = [0.16, 0.22, 0.44];
+    hor = [0.98, 0.54, 0.26];
+    sunCol = [1.8, 0.95, 0.45];
+  } else if (sky === "winter") {
+    zen = [0.30, 0.48, 0.74];
+    hor = [0.78, 0.85, 0.93];
+    sunCol = [1.2, 1.15, 1.05];
+  } else if (sky === "canyon") {
+    zen = [0.18, 0.42, 0.76];
+    hor = [0.88, 0.72, 0.56];
+    sunCol = [1.5, 1.18, 0.82];
+  } else if (sky === "mountain") {
+    zen = [0.16, 0.38, 0.72];
+    hor = [0.72, 0.82, 0.92];
+    sunCol = [1.3, 1.22, 1.08];
+  } else {
+    zen = [0.22, 0.46, 0.78];
+    hor = [0.76, 0.84, 0.92];
+    sunCol = [1.25, 1.18, 1.06];
+  }
+  let r = hor[0] * (1 - h) + zen[0] * h;
+  let g = hor[1] * (1 - h) + zen[1] * h;
+  let b = hor[2] * (1 - h) + zen[2] * h;
+  const sdot = Math.max(0, rx * sunDir[0] + ry * sunDir[1] + rz * sunDir[2]);
+  const halo = Math.pow(sdot, 12) * 0.35 + Math.pow(sdot, 96) * 0.85;
+  r += sunCol[0] * halo;
+  g += sunCol[1] * halo;
+  b += sunCol[2] * halo;
+  return [r, g, b];
+}
+
 function parseGlbScene(bytes: Uint8Array): PrimMesh[] {
   if (bytes.length < 20) return [];
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -443,34 +508,67 @@ function renderSingleView(
   outStride: number,
   offX: number,
   offY: number,
+  sceneExtras?: ForgenSceneExtras,
 ) {
+  const useScene = Boolean(sceneExtras?.camera && (view === "iso" || view === "front"));
   const { dir, up } = viewDir(view);
-  const [dx, dy, dz] = norm3(dir[0], dir[1], dir[2]);
-  const fov = (34 * Math.PI) / 180;
-  const dist = (bounds.radius / Math.sin(fov * 0.5)) * 1.06;
-  const eyeX = bounds.cx + dx * dist;
-  const eyeY = bounds.cy + dy * dist;
-  const eyeZ = bounds.cz + dz * dist;
+  let eyeX: number, eyeY: number, eyeZ: number;
+  let dx: number, dy: number, dz: number;
+  let fov: number;
+  if (useScene && sceneExtras?.camera) {
+    const cam = sceneExtras.camera;
+    eyeX = cam.eye[0]; eyeY = cam.eye[1]; eyeZ = cam.eye[2];
+    [dx, dy, dz] = norm3(eyeX - cam.target[0], eyeY - cam.target[1], eyeZ - cam.target[2]);
+    fov = ((cam.fov ?? 44) * Math.PI) / 180;
+  } else {
+    [dx, dy, dz] = norm3(dir[0], dir[1], dir[2]);
+    fov = (34 * Math.PI) / 180;
+    const dist = (bounds.radius / Math.sin(fov * 0.5)) * 1.06;
+    eyeX = bounds.cx + dx * dist;
+    eyeY = bounds.cy + dy * dist;
+    eyeZ = bounds.cz + dz * dist;
+  }
 
-  // Camera basis: forward = -dir, right = normalize(cross(forward, up)), camUp = cross(right, forward)
   const fx = -dx, fy = -dy, fz = -dz;
-  const [rx, ry, rz] = norm3(...cross3(fx, fy, fz, up[0], up[1], up[2]));
+  const upVec: [number, number, number] = useScene ? [0, 1, 0] : up;
+  const [rx, ry, rz] = norm3(...cross3(fx, fy, fz, upVec[0], upVec[1], upVec[2]));
   const [ux, uy, uz] = cross3(rx, ry, rz, fx, fy, fz);
 
   const focal = (h * 0.5) / Math.tan(fov * 0.5);
   const halfW = w * 0.5;
   const halfH = h * 0.5;
 
-  // Lights in world space (relative to camera so hero face is always well lit)
-  const key = norm3(rx * 0.55 + ux * 0.72 + dx * 0.65, ry * 0.55 + uy * 0.72 + dy * 0.65, rz * 0.55 + uz * 0.72 + dz * 0.65);
+  const sunDir: [number, number, number] =
+    useScene && sceneExtras?.sun
+      ? norm3(sceneExtras.sun.dir[0], sceneExtras.sun.dir[1], sceneExtras.sun.dir[2])
+      : norm3(rx * 0.55 + ux * 0.72 + dx * 0.65, ry * 0.55 + uy * 0.72 + dy * 0.65, rz * 0.55 + uz * 0.72 + dz * 0.65);
+  const sunCol: [number, number, number] =
+    useScene && sceneExtras?.sun ? sceneExtras.sun.color : [1.0, 1.0, 1.0];
+  const key = sunDir;
   const fill = norm3(-rx * 0.75 + ux * 0.35 + dx * 0.25, -ry * 0.75 + uy * 0.35 + dy * 0.25, -rz * 0.75 + uz * 0.35 + dz * 0.25);
   const rim = norm3(-dx * 0.7 + ux * 0.65 - rx * 0.2, -dy * 0.7 + uy * 0.65 - ry * 0.2, -dz * 0.7 + uz * 0.65 - rz * 0.2);
+
+  const fog = useScene ? sceneExtras?.fog : undefined;
+  const fogColor = fog ? fog.color : [0.75, 0.82, 0.9];
+  const fogStart = fog ? fog.start : 1e9;
+  const fogRange = fog ? Math.max(10, fog.end - fog.start) : 1e9;
 
   const zbuf = new Float32Array(w * h);
   zbuf.fill(1e30);
   const fbuf = new Float32Array(w * h * 4);
 
-  if (!transparent) {
+  if (useScene && sceneExtras?.sky) {
+    for (let y = 0; y < h; y++) {
+      const ny = (halfH - (y + 0.5)) / focal;
+      for (let x = 0; x < w; x++) {
+        const nx = ((x + 0.5) - halfW) / focal;
+        const [rdx, rdy, rdz] = norm3(fx + rx * nx + ux * ny, fy + ry * nx + uy * ny, fz + rz * nx + uz * ny);
+        const [sr, sg, sb] = sampleSkyColor(rdy, rdx, rdz, sceneExtras.sky, sunDir);
+        const pi = (y * w + x) * 4;
+        fbuf[pi] = sr; fbuf[pi + 1] = sg; fbuf[pi + 2] = sb; fbuf[pi + 3] = 1;
+      }
+    }
+  } else if (!transparent) {
     for (let y = 0; y < h; y++) {
       const t = y / Math.max(1, h - 1);
       const r = 0.028 + t * 0.014;
@@ -614,17 +712,23 @@ function renderSingleView(
 
           const diffScale = 1 - metal * 0.52;
           const envReflect = metal * (0.14 + 0.32 * hemi * hemi);
-          const lr = (ndl1 * 1.65 + ndl2 * 0.42 + ndl3 * 0.32 + (0.16 + hemi * 0.24)) * diffScale + envReflect;
-          const lg = (ndl1 * 1.62 + ndl2 * 0.46 + ndl3 * 0.34 + (0.17 + hemi * 0.25)) * diffScale + envReflect * 1.03;
-          const lb = (ndl1 * 1.56 + ndl2 * 0.54 + ndl3 * 0.40 + (0.18 + hemi * 0.28)) * diffScale + envReflect * 1.08;
+          const lr = (ndl1 * 1.65 * sunCol[0] + ndl2 * 0.42 + ndl3 * 0.32 + (0.16 + hemi * 0.24)) * diffScale + envReflect;
+          const lg = (ndl1 * 1.62 * sunCol[1] + ndl2 * 0.46 + ndl3 * 0.34 + (0.17 + hemi * 0.25)) * diffScale + envReflect * 1.03;
+          const lb = (ndl1 * 1.56 * sunCol[2] + ndl2 * 0.54 + ndl3 * 0.40 + (0.18 + hemi * 0.28)) * diffScale + envReflect * 1.08;
 
           const sr = (1 - metal) * 0.65 + metal * ar;
           const sg = (1 - metal) * 0.65 + metal * ag;
           const sb = (1 - metal) * 0.65 + metal * ab;
 
-          const cr = ar * lr + spec * sr * 1.45 + emr;
-          const cg = ag * lg + spec * sg * 1.42 + emg;
-          const cb = ab * lb + spec * sb * 1.38 + emb;
+          let cr = ar * lr + spec * sr * 1.45 + emr;
+          let cg = ag * lg + spec * sg * 1.42 + emg;
+          let cb = ab * lb + spec * sb * 1.38 + emb;
+          if (fog && z > fogStart) {
+            const fa = Math.min(0.88, 1 - Math.exp(-(z - fogStart) / fogRange));
+            cr = cr * (1 - fa) + fogColor[0] * fa;
+            cg = cg * (1 - fa) + fogColor[1] * fa;
+            cb = cb * (1 - fa) + fogColor[2] * fa;
+          }
 
           const pi = bi * 4;
           if (isBlend) {
@@ -669,6 +773,7 @@ export function renderGlbToPng(
 ): Uint8Array | null {
   const prims = parseGlbScene(glbBytes);
   if (!prims.length) return null;
+  const sceneExtras = extractGlbSceneExtras(glbBytes);
 
   let minX = Infinity, minY = Infinity, minZ = Infinity;
   let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
@@ -695,12 +800,12 @@ export function renderGlbToPng(
 
   if (view === "quad") {
     const half = Math.floor(size / 2);
-    renderSingleView(prims, bounds, half, half, "iso", transparent, out, size, 0, 0);
+    renderSingleView(prims, bounds, half, half, "iso", transparent, out, size, 0, 0, sceneExtras);
     renderSingleView(prims, bounds, half, half, "front", transparent, out, size, half, 0);
     renderSingleView(prims, bounds, half, half, "right", transparent, out, size, 0, half);
     renderSingleView(prims, bounds, half, half, "top", transparent, out, size, half, half);
   } else {
-    renderSingleView(prims, bounds, size, size, view, transparent, out, size, 0, 0);
+    renderSingleView(prims, bounds, size, size, view, transparent, out, size, 0, 0, sceneExtras);
   }
 
   return encodePng(size, size, out);

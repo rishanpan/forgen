@@ -71,9 +71,14 @@ export function isAutomotivePrompt(prompt: string): boolean {
 const HD_VEHICLE_RE =
   /\b(?:pickup(?:\s+truck)?|sports?\s+coupe|coupe|luxury\s+sedan|sedan|compact\s+suv|suv|crossover|mini\s+hatch|hatchback|parking\s+lot|convoy)\b/i;
 const HYPERCAR_ONLY_RE = /\b(?:hypercar)\b/i;
-const SCENE_CUE_RE = /\b(?:canyon|gorge|snowy\s+forest|winter\s+forest|forest|woods|parking\s+lot|road|highway|meadow|plaza)\b/i;
+const SCENE_CUE_RE = /\b(?:canyon|gorge|snowy\s+forest|winter\s+forest|forest|woods|parking\s+lot|dirt\s+road|mountain\s+road|mountains?|road|highway|meadow|sunset|plaza)\b/i;
 const HD_ANIMAL_RE =
   /\b(?:husky|siberian\s+husky|german\s+shepherd|shepherd|labrador|golden\s+retriever|wolf|wolves|arctic\s+wolf|gr[ae]y\s+wolf|stag|deer|red\s+deer|buck|elk|fox|red\s+fox|cat|maine\s+coon|kitten|rat|street\s+rat|wolf\s+pack)\b/i;
+function isHdAnimalPrompt(prompt: string): boolean {
+  if (HD_ANIMAL_RE.test(prompt)) return true;
+  if (/\b(?:horse|stallion|mare|arabian)\b/i.test(prompt) && /\b(?:sunset|snowy|canyon|mountain|forest)\b/i.test(prompt)) return true;
+  return false;
+}
 const HD_CHAR_ROLE_RE =
   /\b(?:police\s+officer|police|policeman|cop|officer|security\s+guard|business\s*woman|executive\s+woman|construction\s+worker|builder|hard\s+hat|business\s*man|man\s+in\s+(?:a\s+)?suit|woman\s+in\s+(?:a\s+)?jacket|man\s+in\s+(?:a\s+)?vest)\b/i;
 
@@ -249,7 +254,7 @@ export function rankTemplatesBM25(
       if (tpl.id === "quadruped_horse" && wantsHorse) qualityAdj += 4.5;
       if (tpl.id === "quadruped_dog" && wantsDog) qualityAdj += 3.5;
       if (tpl.id === "bird" && wantsBird) qualityAdj += 3.5;
-      if (tpl.id === "hd_animal" && HD_ANIMAL_RE.test(prompt)) qualityAdj += 18.0;
+      if (tpl.id === "hd_animal" && isHdAnimalPrompt(prompt)) qualityAdj += 18.0;
       if (tpl.id === "hd_character" && HD_CHAR_ROLE_RE.test(prompt)) qualityAdj += 22.0;
       if (tpl.id === "hd_vehicle" && isHdVehiclePrompt(prompt)) qualityAdj += 22.0;
     }
@@ -267,7 +272,7 @@ export function rankTemplatesBM25(
     }
 
     const total = bm25 + phraseBonus + synergy + qualityAdj;
-    if ((bm25 > 0 || (tpl.id === "humanoid_base" && wantsPerson) || (tpl.id === "hd_animal" && HD_ANIMAL_RE.test(prompt)) || (tpl.id === "hd_character" && HD_CHAR_ROLE_RE.test(prompt)) || (tpl.id === "hd_vehicle" && isHdVehiclePrompt(prompt))) && total > 0) {
+    if ((bm25 > 0 || (tpl.id === "humanoid_base" && wantsPerson) || (tpl.id === "hd_animal" && isHdAnimalPrompt(prompt)) || (tpl.id === "hd_character" && HD_CHAR_ROLE_RE.test(prompt)) || (tpl.id === "hd_vehicle" && isHdVehiclePrompt(prompt))) && total > 0) {
       results.push({
         template: tpl,
         score: +total.toFixed(3),
@@ -368,6 +373,7 @@ function inferParamOverrides(
       if (!out.formation) out.formation = "line";
     }
     if (/\bcanyon|gorge|sandstone\b/.test(lower)) out.scene = "canyon";
+    else if (/\bmountain|alpine|dirt\s+road|gravel\s+road|trail\b/.test(lower)) out.scene = "mountain_road";
     else if (/\bsnowy\s+forest|winter\s+forest|snow\b/.test(lower)) out.scene = "snowy_forest";
     else if (/\bforest|woods\b/.test(lower)) out.scene = "forest";
     else if (/\broad|highway|street\b/.test(lower) && !out.scene) out.scene = "road";
@@ -408,6 +414,7 @@ function inferParamOverrides(
     if (/\bsnowy\s+forest|winter\s+forest|snow\b/.test(lower)) out.scene = "snowy_forest";
     else if (/\bforest|woods\b/.test(lower)) out.scene = "forest";
     else if (/\bcanyon|gorge\b/.test(lower)) out.scene = "canyon";
+    else if (/\b(?:meadow|field|pasture|grassland)\b/.test(lower) && /\b(?:sunset|dusk|golden\s+hour|twilight|evening)\b/.test(lower)) out.scene = "meadow_sunset";
     else if (/\bmeadow|field\b/.test(lower)) out.scene = "meadow";
   } else if (tpl.id === "hd_character") {
     if (/\b(?:police|policeman|cop|officer|security\s+guard)\b/.test(lower)) out.character = "police_officer";

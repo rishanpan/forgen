@@ -70,7 +70,7 @@ export async function evaluate(
   )
     throw new Problem(422, "Extreme requires a landscape directive.");
   const hdBundled = /\b(?:hd_vehicle|hd_animal|hd_character|canyon_flight)\s*\(/.test(script);
-  const triBudget = hdBundled ? Math.max(quality[detail].tris, 360000) : quality[detail].tris;
+  const triBudget = hdBundled ? Math.max(quality[detail].tris, 480000) : quality[detail].tris;
   const o = await evalScript(
     s,
     script,

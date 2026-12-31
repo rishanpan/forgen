@@ -249,4 +249,35 @@ describe("v0.2.4 HD asset routing, customization and attribution", () => {
       s.close();
     }
   }, 90000);
+
+  it("routes v0.2.5 multi-part landscape scenes and passes staged quality gates", async () => {
+    const { buildStagedScene } = await import("../packages/engine/src/scene_pipeline");
+    const wolves = routePrompt("three wolves in a snowy forest");
+    expect(wolves.primary?.template.id).toBe("hd_animal");
+    expect(wolves.scaffold).toContain('scene="snowy_forest"');
+
+    const coupe = routePrompt("a blue sports coupe driving through a canyon");
+    expect(coupe.primary?.template.id).toBe("hd_vehicle");
+    expect(coupe.scaffold).toContain('scene="canyon"');
+
+    const jets = routePrompt("fighter jets flying through a canyon");
+    expect(jets.primary?.template.id).toBe("canyon_flight");
+
+    const horse = routePrompt("a horse in a meadow at sunset");
+    expect(horse.primary?.template.id).toBe("hd_animal");
+    expect(horse.scaffold).toContain('scene="meadow_sunset"');
+
+    const pickup = routePrompt("a red pickup on a dirt road in the mountains");
+    expect(pickup.primary?.template.id).toBe("hd_vehicle");
+    expect(pickup.scaffold).toContain('scene="mountain_road"');
+
+    for (const biome of ["snowy_forest", "canyon", "meadow_sunset", "mountain_road"] as const) {
+      const staged = buildStagedScene({ biome, detail: "standard", subjectRadius: 2.5, subjectHeight: 1.6 });
+      expect(staged.meta.gates.terrain.passed).toBe(true);
+      expect(staged.meta.gates.terrain.extent).toBeGreaterThanOrEqual(160);
+      expect(staged.meta.gates.vegetation.passed).toBe(true);
+      expect(staged.meta.gates.subject.passed).toBe(true);
+      expect(staged.headerLine).toContain("# @forgen-scene ");
+    }
+  });
 });

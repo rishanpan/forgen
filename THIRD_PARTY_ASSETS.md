@@ -94,3 +94,10 @@ All vehicle brand badges and license plates were stripped, wheel nodes separated
 | --- | --- | --- | --- |
 | Husky, German Shepherd, Labrador (rigged), Golden Retriever (rigged), Arctic Wolf (rigged), Gray Wolf, Red Deer Stag (rigged), Red Fox, Maine Coon Cat (rigged), Bay Horse, Arabian Horse (rigged), Bald Eagle, Crow, Owl | Grab3D | CC0 1.0 | https://grab3d.com/models/animals/ |
 | Street Rat (`forgen_hd_street_rat.glb`) | Poly Haven | CC0 1.0 | https://polyhaven.com/a/street_rat |
+
+### Staged Scene Botanical LODs & Ground PBR Materials (CC0 1.0 Public Domain)
+| Asset | Author | License | Source |
+| --- | --- | --- | --- |
+| Fir Sapling Medium (`forgen_tree_fir.glb`), Pine Sapling Small (`forgen_tree_pine.glb`), Island Tree 01 (`forgen_tree_broadleaf.glb`), Shrub 02 (`forgen_shrub_01.glb`), Grass Medium 01 (`forgen_grass_01.glb`) | Poly Haven | CC0 1.0 | https://polyhaven.com/models/nature |
+| Snow 02, Aerial Grass Rock, Rocky Trail, Coast Sand 01 (`forgen_tex_{snow,grass,dirt,sand}_{diff,nor}.jpg.gz`) | Poly Haven | CC0 1.0 | https://polyhaven.com/textures |
+| Rock030 (`forgen_tex_rock_{diff,nor}.jpg.gz`) | ambientCG | CC0 1.0 | https://ambientcg.com/view?id=Rock030 |

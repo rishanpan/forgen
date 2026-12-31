@@ -158,3 +158,7 @@ Forgen v0.2.4 HD Asset Library Credits:
   - Microsoft Rocketbox Avatar Library, Copyright (c) Microsoft Corporation (https://github.com/microsoft/Microsoft-Rocketbox), glTF conversion via ch-bas/rocketbox-threejs (MIT).
 - HD Animals (CC0 1.0 Public Domain):
   - Grab3D (https://grab3d.com/models/animals/) and Poly Haven (https://polyhaven.com/a/street_rat).
+
+Staged scene nature & ground textures (CC0 1.0):
+- Poly Haven nature scans (fir_sapling_medium, pine_sapling_small, island_tree_01, shrub_02, grass_medium_01) and ground textures (snow_02, aerial_grass_rock, rocky_trail, coast_sand_01), CC0 1.0.
+- ambientCG Rock030 ground texture, CC0 1.0.

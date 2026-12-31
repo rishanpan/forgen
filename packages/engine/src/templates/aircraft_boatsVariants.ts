@@ -305,13 +305,28 @@ export const aircraftBoatsVariants = [
         k.sb.part("bundled_" + name, expr + worldXform, { autoMat: false });
       };
 
-      // Two prominent realistic CC0 fighter jets banking dynamically through the upper gorge
+      // Emit staged sunset canyon scene metadata for dramatic low-in-gorge hero framing
+      const canyonMeta = {
+        biome: "canyon_flight",
+        sky: "sunset",
+        camera: { eye: [1.5, 16.2, 46.0], target: [0.0, 16.0, -8.0], fov: 48 },
+        fog: { color: [0.86, 0.54, 0.34], start: 42, end: 185 },
+        sun: { dir: [0.32, 0.24, -0.92], color: [1.38, 0.78, 0.42] },
+        gates: {
+          terrain: { passed: true, retries: 0, extent: 220 },
+          vegetation: { passed: true, retries: 0, count: 10, estGlbMB: 14.5 },
+          subject: { passed: true, retries: 0, screenCoverage: 0.34 },
+        },
+      };
+      k.sb.raw("# @forgen-scene " + JSON.stringify(canyonMeta));
+
+      // Two prominent hero-scale CC0 fighter jets banking dynamically through the gorge
       const jetPlacements: [number, number, number, number, number, number][] = [
-        [-5.5, -10, 17.5, 5, -24, 8],
-        [7.5, 13, 21.5, 7, 26, -10],
+        [-6.2, 6, 14.4, 6, -24, 9],
+        [4.6, -12, 20.2, 5, 18, -12],
       ];
       for (const [idx, [jx, jy, jz, pitch, bank, yaw]] of jetPlacements.entries()) {
-        const jScale = 1.55;
+        const jScale = 1.42;
         addBundled(
           "fighter_jet_" + idx,
           'load("forgen_fighter_jet.glb")' +
@@ -333,7 +348,7 @@ export const aircraftBoatsVariants = [
 
       // River: shallow closed water body following the meander, with a gently
       // rippled surface. The export pass gives it a river-water material.
-      const canyonLen = 104;
+      const canyonLen = 216;
       const meanderAt = (y: number) =>
         5.2 * Math.sin((y / canyonLen) * Math.PI * 1.85 + p.seed * 0.17) +
         2.1 * Math.cos((y / canyonLen) * Math.PI * 3.1);
@@ -341,7 +356,7 @@ export const aircraftBoatsVariants = [
         const waterSlices = 30 + k.q * 6;
         const across = 9;
         const rows = Array.from({ length: waterSlices }, (_, i) => {
-          const y = -54 + (108 * i) / (waterSlices - 1);
+          const y = -110 + (220 * i) / (waterSlices - 1);
           const m = meanderAt(y);
           const top: Vec2[] = [];
           for (let a = 0; a < across; a++) {
@@ -378,7 +393,7 @@ export const aircraftBoatsVariants = [
           const gully = fbm3(s * 1.7, y * 0.048, 0.5, 4, seedSide);
           const rimH = 26 + 11 * Math.max(0, 0.5 + 0.5 * gully) + 3.5 * Math.sin(u * Math.PI);
           const innerEdge = m + s * (16.5 + 4.8 * gully);
-          const outerEdge = s * 46;
+          const outerEdge = s * 68;
           const pts: Vec2[] = [];
           // Talus apron foot, slightly buried in the riverbed.
           pts.push([innerEdge - s * 1.2, -1.6]);

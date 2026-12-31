@@ -20,6 +20,8 @@ import {
 } from "./bundled_assets";
 import { extractHdCustomization, type HdCustomization } from "./hd_customize";
 import { applyCanyonMaterials, canyonTextures } from "./canyon_materials";
+import { extractSceneMeta, type SceneMeta } from "./scene_pipeline";
+import { applySceneMaterials, sceneGroundTextures } from "./scene_materials";
 import { prepareSimplifier } from "./bundled_lod";
 import { renderGlbToPng } from "./glb_preview";
 export interface Request {
@@ -75,12 +77,14 @@ export async function runtime(wasm: URL) {
   const engine = await loadSculta(wasm);
   const bundled = await bundledAssets();
   const canyonTex = await canyonTextures();
+  const groundTex = await sceneGroundTextures();
   await prepareSimplifier();
   let s: ScultaSession = engine.createSession();
   registerBundledAssets(s, bundled);
   let terrain: ReturnType<typeof prepare>["terrain"];
   let vehiclePaint: [number, number, number] | undefined;
   let hdCustom: HdCustomization | undefined;
+  let sceneMeta: SceneMeta | undefined;
   let loadedFiles: string[] = [];
 
   async function run(r: Request) {
@@ -103,6 +107,7 @@ export async function runtime(wasm: URL) {
             );
             map = prepared.map;
             const nextHdCustom = extractHdCustomization(prepared.script);
+            const nextSceneMeta = extractSceneMeta(prepared.script);
             const expanded = expand(prepared.script);
             prefix = expanded.prefix + 1;
             const scaled = expanded.script.replace(
@@ -160,6 +165,7 @@ export async function runtime(wasm: URL) {
               vehiclePaint =
                 prepared.car?.paintRgb ?? (prepared.car ? undefined : vehiclePaint);
               hdCustom = nextHdCustom ?? (lod.bundled ? hdCustom : undefined);
+              sceneMeta = nextSceneMeta ?? (lod.bundled ? sceneMeta : undefined);
               loadedFiles = lod.loadedFiles;
               return {
                 ...o,
@@ -239,6 +245,7 @@ export async function runtime(wasm: URL) {
           terrain = undefined;
           vehiclePaint = undefined;
           hdCustom = undefined;
+          sceneMeta = undefined;
           loadedFiles = [];
           s.free();
           s = engine.createSession();
@@ -254,9 +261,13 @@ export async function runtime(wasm: URL) {
             const rawGlb = opts.part
               ? s.exportBytes("glb", opts)
               : s.exportSceneBytes("glb");
-            const restoredGlb = applyCanyonMaterials(
-              restoreBundledMaterials(rawGlb, bundled, vehiclePaint, hdCustom, loadedFiles),
-              canyonTex,
+            const restoredGlb = applySceneMaterials(
+              applyCanyonMaterials(
+                restoreBundledMaterials(rawGlb, bundled, vehiclePaint, hdCustom, loadedFiles),
+                canyonTex,
+              ),
+              sceneMeta,
+              groundTex,
             );
             const finalGlb = terrain ? colorize(restoredGlb, terrain) : restoredGlb;
             const rendered = renderGlbToPng(finalGlb, opts);
@@ -274,9 +285,13 @@ export async function runtime(wasm: URL) {
           ? s.exportBytes(fmt, opts)
           : s.exportSceneBytes(fmt);
         if (fmt !== "glb") return b;
-        const restored = applyCanyonMaterials(
-          restoreBundledMaterials(b, bundled, vehiclePaint, hdCustom, loadedFiles),
-          canyonTex,
+        const restored = applySceneMaterials(
+          applyCanyonMaterials(
+            restoreBundledMaterials(b, bundled, vehiclePaint, hdCustom, loadedFiles),
+            canyonTex,
+          ),
+          sceneMeta,
+          groundTex,
         );
         return terrain ? colorize(restored, terrain) : restored;
       }

@@ -1,5 +1,6 @@
-import { defineTemplate, type Detail, type ParamSpec, type TemplateEntry } from "./types";
+import { defineTemplate, type ParamSpec, type TemplateEntry } from "./types";
 import { HD_ASSET_BY_ID } from "../hd_manifest";
+import { buildStagedScene, type SceneBiome } from "../scene_pipeline";
 import { HD_COLOR_OPTIONS, parseColorRgb, type HdCustomization } from "../hd_customize";
 
 const fmt = (n: number) => (Math.round(n * 1000) / 1000).toString();
@@ -87,6 +88,8 @@ const SCENES = [
   "road",
   "parking_lot",
   "meadow",
+  "meadow_sunset",
+  "mountain_road",
   "plaza",
 ] as const;
 
@@ -148,16 +151,23 @@ function placementOffsets(
     }
     return out;
   }
-  // "pack" / "scatter" — natural staggered group with leader in front
+  // "pack" / "scatter" — clean staggered group with clear separation in 3/4 hero camera
+  if (n === 3) {
+    return [
+      { x: -0.25, y: spacing * 0.45, yaw: 24, s: 1.05 },
+      { x: -spacing * 1.38, y: -spacing * 0.42, yaw: 42, s: 0.98 },
+      { x: spacing * 1.35, y: spacing * 0.12, yaw: -22, s: 0.96 },
+    ];
+  }
   for (let i = 0; i < n; i++) {
     if (i === 0) {
-      out.push({ x: 0, y: spacing * 0.35, yaw: 6, s: 1.04 });
+      out.push({ x: 0, y: spacing * 0.35, yaw: 12, s: 1.04 });
     } else {
       const side = i % 2 === 1 ? -1 : 1;
       const tier = Math.ceil(i / 2);
-      const x = side * tier * spacing * 0.72;
-      const y = -tier * spacing * 0.58 + (i % 3) * 0.15;
-      const yaw = side * (12 + tier * 5);
+      const x = side * tier * spacing * 0.95;
+      const y = -tier * spacing * 0.52 + (i % 3) * 0.15;
+      const yaw = side * (16 + tier * 6);
       const s = 0.94 + ((i * 37) % 13) * 0.008;
       out.push({ x, y, yaw, s });
     }
@@ -165,186 +175,44 @@ function placementOffsets(
   return out;
 }
 
-function emitSceneEnvironment(
-  scene: string,
-  span: number,
-  detail: Detail,
-): string[] {
-  if (!scene || scene === "none") return [];
-  const lines: string[] = [];
-  const rad = Math.max(5.5, span * 1.35);
-  const seg = detail === "draft" ? 12 : 20;
-
-  if (scene === "snowy_forest" || scene === "forest") {
-    const snowy = scene === "snowy_forest";
-    const gColor = snowy ? "0.91,0.94,0.98" : "0.18,0.29,0.14";
-    const gRough = snowy ? "0.78" : "0.92";
-    lines.push(
-      'scene_ground = box(' +
-        fmt(rad * 2.4) +
-        "," +
-        fmt(rad * 2.4) +
-        ',0.35) | move(0,0,-0.175) | mat("ground",color=(' +
-        gColor +
-        "),roughness=" +
-        gRough +
-        ') | group("scene/ground")',
-    );
-    // Scattered snow-dusted or green pines in a natural clearing ring around the subjects
-    const treeCount = detail === "draft" ? 7 : 10;
-    const pts: string[] = [];
-    const rots: string[] = [];
-    const scs: string[] = [];
-    for (let i = 0; i < treeCount; i++) {
-      // Backdrop arc behind the subjects (leaves front-right iso camera view open)
-      const a = ((35 + (i / Math.max(1, treeCount - 1)) * 220) * Math.PI) / 180;
-      const r = Math.max(3.2, span * 0.78) + ((i * 1.73) % 1) * 3.2;
-      pts.push("(" + fmt(Math.cos(a) * r) + "," + fmt(Math.sin(a) * r) + ",0)");
-      rots.push("(0,0," + fmt((i * 47) % 360) + ")");
-      const s = 1.6 + ((i * 0.61) % 1) * 1.4;
-      scs.push("(" + fmt(s) + "," + fmt(s) + "," + fmt(s * 1.15) + ")");
-    }
-    const foliageColor = snowy ? "0.14,0.26,0.20" : "0.10,0.28,0.14";
-    lines.push(
-      '_pine_trunk = cylinder(0.11,0.9,segs=8) | move(0,0,0.45) | mat("bark",color=(0.26,0.18,0.12),roughness=0.92)',
-      '_pine_crown = revolve([(0,0.55),(0.72,0.55),(0.34,1.25),(0.58,1.25),(0.24,1.95),(0.40,1.95),(0.12,2.55),(0,3.15)],segs=9) | mat("foliage",color=(' +
-        foliageColor +
-        "),roughness=0.86)",
-      "_pine = union(_pine_trunk, _pine_crown)",
-      "inst(_pine,at=[" +
-        pts.join(",") +
-        "],rot=[" +
-        rots.join(",") +
-        "],scale=[" +
-        scs.join(",") +
-        '],name="pines",group="scene/trees")',
-    );
-    if (snowy) {
-      lines.push(
-        '_snow_cap = revolve([(0,1.32),(0.54,1.32),(0.24,1.98),(0.36,1.98),(0.12,2.58),(0,3.18)],segs=9) | mat("snow",color=(0.93,0.96,0.99),roughness=0.72)',
-        "inst(_snow_cap,at=[" +
-          pts.join(",") +
-          "],rot=[" +
-          rots.join(",") +
-          "],scale=[" +
-          scs.join(",") +
-          '],name="snow_caps",group="scene/trees")',
-      );
-    }
-    // Add two Poly Haven boulders at the edge of the clearing
-    lines.push(
-      'bundled_scene_rock_1 = load("forgen_rock_boulder_01.glb") | scale(1.2,1.2,1.0) | move(' +
-        fmt(-Math.max(3.4, span * 0.7)) +
-        "," +
-        fmt(Math.max(3.0, span * 0.6)) +
-        ',-0.1) | group("scene/rocks")',
-      'bundled_scene_rock_2 = load("forgen_rock_namaqualand_boulder_02.glb") | scale(0.95,0.95,0.85) | move(' +
-        fmt(Math.max(3.8, span * 0.75)) +
-        "," +
-        fmt(-Math.max(2.6, span * 0.55)) +
-        ',-0.08) | group("scene/rocks")',
-    );
-    return lines;
-  }
-
-  if (scene === "canyon") {
-    lines.push(
-      'canyon_floor = box(18,14,0.35) | move(0,0,-0.175) | mat("canyon_sand",color=(0.76,0.46,0.28),roughness=0.92) | group("scene/canyon")',
-      'canyon_road = box(18,3.6,0.05) | move(0,0,0.01) | mat("asphalt",color=(0.17,0.17,0.19),roughness=0.84) | group("scene/road")',
-      'canyon_stripe = box(18,0.12,0.06) | move(0,0,0.015) | mat("lane_yellow",color=(0.88,0.72,0.14),roughness=0.6) | group("scene/road")',
-      'bundled_canyon_wall_back = load("forgen_rock_namaqualand_cliff_01.glb") | scale(1.35,0.95,1.25) | move(-2.8,5.6,-0.25) | group("scene/canyon")',
-      'bundled_canyon_boulder_l = load("forgen_rock_namaqualand_boulder_02.glb") | scale(0.95,0.9,0.85) | move(-5.2,-3.6,-0.08) | group("scene/canyon")',
-      'bundled_canyon_boulder_r = load("forgen_rock_boulder_01.glb") | scale(0.85,0.85,0.75) | move(5.4,3.8,-0.08) | group("scene/canyon")',
-    );
-    return lines;
-  }
-
-  if (scene === "road" || scene === "parking_lot") {
-    const w = scene === "parking_lot" ? Math.max(14, span * 2.2) : 6.4;
-    const l = Math.max(18, span * 2.8);
-    lines.push(
-      'scene_asphalt = box(' +
-        fmt(l) +
-        "," +
-        fmt(w) +
-        ',0.22) | move(0,0,-0.11) | mat("asphalt",color=(0.16,0.16,0.18),roughness=0.86) | group("scene/asphalt")',
-      'scene_curb_l = box(' +
-        fmt(l) +
-        ',0.35,0.18) | move(0,' +
-        fmt(w / 2 + 0.175) +
-        ',0.06) | mat("concrete",color=(0.64,0.63,0.60),roughness=0.88) | group("scene/curb")',
-      'scene_curb_r = box(' +
-        fmt(l) +
-        ',0.35,0.18) | move(0,' +
-        fmt(-w / 2 - 0.175) +
-        ',0.06) | mat("concrete",color=(0.64,0.63,0.60),roughness=0.88) | group("scene/curb")',
-    );
-    if (scene === "parking_lot") {
-      // Painted parking bay lines
-      const bays = Math.min(6, Math.max(3, Math.ceil(span / 3)));
-      for (let i = -bays; i <= bays; i++) {
-        lines.push(
-          "bay_line_" +
-            (i + bays) +
-            " = box(0.12," +
-            fmt(w * 0.85) +
-            ",0.02) | move(" +
-            fmt(i * 3.2) +
-            ',0,0.01) | mat("lane_paint",color=(0.92,0.92,0.88),roughness=0.6) | group("scene/markings")',
-        );
-      }
-    }
-    return lines;
-  }
-
-  if (scene === "meadow" || scene === "plaza") {
-    const isPlaza = scene === "plaza";
-    const col = isPlaza ? "0.62,0.60,0.57" : "0.24,0.40,0.18";
-    lines.push(
-      "scene_pad = cylinder(" +
-        fmt(rad) +
-        ",0.25,segs=" +
-        seg +
-        ') | move(0,0,-0.125) | mat("ground",color=(' +
-        col +
-        '),roughness=0.88) | group("scene/ground")',
-    );
-    return lines;
-  }
-
-  return lines;
-}
-
 function emitInstances(
   file: string,
   baseName: string,
-  group: string,
+  groupName: string,
   scale: number,
   offsets: { x: number; y: number; yaw: number; s: number }[],
+  ground?: { heightAt(x: number, y: number): number; cy?: number; yawOffset?: number },
 ): string[] {
   const lines: string[] = [];
-  if (offsets.length === 1) {
-    const o = offsets[0];
-    const s = scale * o.s;
-    let expr = 'load("' + file + '")';
-    if (Math.abs(s - 1) > 1e-3)
-      expr += " | scale(" + fmt(s) + "," + fmt(s) + "," + fmt(s) + ")";
-    if (Math.abs(o.yaw) > 1e-2) expr += " | rot(0,0," + fmt(o.yaw) + ")";
-    if (Math.abs(o.x) > 1e-3 || Math.abs(o.y) > 1e-3)
-      expr += " | move(" + fmt(o.x) + "," + fmt(o.y) + ",0)";
-    lines.push("bundled_" + baseName + " = " + expr + ' | group("' + group + '")');
-    return lines;
-  }
   for (let i = 0; i < offsets.length; i++) {
     const o = offsets[i];
     const s = scale * o.s;
-    let expr = 'load("' + file + '")';
-    if (Math.abs(s - 1) > 1e-3)
-      expr += " | scale(" + fmt(s) + "," + fmt(s) + "," + fmt(s) + ")";
-    if (Math.abs(o.yaw) > 1e-2) expr += " | rot(0,0," + fmt(o.yaw) + ")";
-    expr += " | move(" + fmt(o.x) + "," + fmt(o.y) + ",0)";
+    const nm = "bundled_" + (offsets.length === 1 ? baseName : baseName + "_" + (i + 1));
+    const ox = o.x;
+    const oy = o.y + (ground?.cy ?? 0);
+    const oz = ground ? ground.heightAt(ox, oy) : 0;
+    const oyaw = o.yaw + (ground?.yawOffset ?? 0);
     lines.push(
-      "bundled_" + baseName + "_" + (i + 1) + " = " + expr + ' | group("' + group + '")',
+      nm +
+        ' = load("' +
+        file +
+        '") | scale(' +
+        fmt(s) +
+        "," +
+        fmt(s) +
+        "," +
+        fmt(s) +
+        ") | rot(0,0," +
+        fmt(oyaw) +
+        ") | move(" +
+        fmt(ox) +
+        "," +
+        fmt(oy) +
+        "," +
+        fmt(oz) +
+        ') | group("' +
+        groupName +
+        '")',
     );
   }
   return lines;
@@ -538,12 +406,35 @@ export const hdVehicleTemplate: TemplateEntry = defineTemplate({
       ...(Math.abs(rideHeight) >= 1e-3 ? { rideHeight } : {}),
     };
     const offsets = placementOffsets(count, formation, spacing, true);
-    const span = Math.max(5.5, Math.sqrt(count) * spacing);
+    const span = Math.max(4.6, Math.sqrt(count) * spacing * 0.72);
+    const staged =
+      scene && scene !== "none"
+        ? buildStagedScene({
+            biome: scene as SceneBiome,
+            detail,
+            subjectRadius: Math.max(2.4, span * 0.52) * scale,
+            subjectHeight: 1.65 * scale,
+          })
+        : undefined;
     const lines = [
       "# @forgen-hd " + JSON.stringify(custom),
+      ...(staged ? [staged.headerLine] : []),
       'units("m")',
-      ...emitInstances(entry.file, "vehicle_" + model, "vehicle/body", scale, offsets),
-      ...emitSceneEnvironment(scene, span, detail),
+      ...emitInstances(
+        entry.file,
+        "vehicle_" + model,
+        "vehicle/body",
+        scale,
+        offsets,
+        staged
+          ? {
+              heightAt: (x, y) => staged.model.heightAt(x, y) + (staged.model.roadHalfWidth > 0 ? 0.05 : 0),
+              cy: staged.model.roadCenterY(0),
+              yawOffset: staged.subjectYawOffset,
+            }
+          : undefined,
+      ),
+      ...(staged ? staged.envLines : []),
     ];
     return lines.join("\n");
   },
@@ -718,11 +609,35 @@ export const hdAnimalTemplate: TemplateEntry = defineTemplate({
     };
     const offsets = placementOffsets(count, formation, spacing, false);
     const span = Math.max(2.5, Math.sqrt(count) * spacing);
+    const isHorse = species.startsWith("horse");
+    const staged =
+      scene && scene !== "none"
+        ? buildStagedScene({
+            biome: scene as SceneBiome,
+            detail,
+            subjectRadius: Math.max(isHorse ? 1.8 : 1.4, span * 0.55) * scale,
+            subjectHeight: (isHorse ? 1.85 : 0.95) * scale,
+          })
+        : undefined;
     const lines = [
       "# @forgen-hd " + JSON.stringify(custom),
+      ...(staged ? [staged.headerLine] : []),
       'units("m")',
-      ...emitInstances(entry.file, "animal_" + species, "character/animal", scale, offsets),
-      ...emitSceneEnvironment(scene, span, detail),
+      ...emitInstances(
+        entry.file,
+        "animal_" + species,
+        "character/animal",
+        scale,
+        offsets,
+        staged
+          ? {
+              heightAt: (x: number, y: number) => staged.model.heightAt(x, y),
+              cy: staged.model.roadCenterY(0),
+              yawOffset: staged.subjectYawOffset,
+            }
+          : undefined,
+      ),
+      ...(staged ? staged.envLines : []),
     ];
     return lines.join("\n");
   },
@@ -901,11 +816,34 @@ export const hdCharacterTemplate: TemplateEntry = defineTemplate({
     };
     const offsets = placementOffsets(count, formation, spacing, false);
     const span = Math.max(2.2, Math.sqrt(count) * spacing);
+    const staged =
+      scene && scene !== "none"
+        ? buildStagedScene({
+            biome: scene as SceneBiome,
+            detail,
+            subjectRadius: Math.max(1.2, span * 0.5) * scale,
+            subjectHeight: 1.75 * scale,
+          })
+        : undefined;
     const lines = [
       "# @forgen-hd " + JSON.stringify(custom),
+      ...(staged ? [staged.headerLine] : []),
       'units("m")',
-      ...emitInstances(entry.file, "character_" + character, "character/human", scale, offsets.map((o) => ({ ...o, yaw: o.yaw + 180 }))),
-      ...emitSceneEnvironment(scene, span, detail),
+      ...emitInstances(
+        entry.file,
+        "character_" + character,
+        "character/human",
+        scale,
+        offsets.map((o) => ({ ...o, yaw: o.yaw + 180 })),
+        staged
+          ? {
+              heightAt: (x: number, y: number) => staged.model.heightAt(x, y),
+              cy: staged.model.roadCenterY(0),
+              yawOffset: staged.subjectYawOffset,
+            }
+          : undefined,
+      ),
+      ...(staged ? staged.envLines : []),
     ];
     return lines.join("\n");
   },

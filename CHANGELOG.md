@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5 — 2026-12-31
+- Built a staged multi-part landscape scene pipeline (`scene_pipeline.ts`) with per-pass deterministic quality gates and retry:
+  - **Pass 1 (Open Terrain)**: large non-slab heightfields (170–220 m extent with fBm/ridged noise, rising horizon ridges, and deep edge skirts so no cut diorama edges are visible), carved layered sandstone canyon walls, winding paved and dirt roads, and real CC0 PBR ground materials (snow, grass, dirt, rock, sand) with world-space UVs and slope/height vertex blending.
+  - **Pass 2 (Botanical Vegetation & Props)**: replaced low-poly cone trees with Poly Haven CC0 botanical tree, shrub, and grass LODs (`forgen_tree_fir`, `forgen_tree_pine`, `forgen_tree_broadleaf`, `forgen_shrub_01`, `forgen_grass_01`) plus scanned boulders scattered by slope, elevation, and camera sightline corridor (keeping standard-detail scene GLBs under 25 MB).
+  - **Pass 3 (Subjects & Atmospheric Preview)**: grounded HD vehicles, animals, and characters to exact terrain height and road heading with staggered pack formations, hero-scale sunset canyon fighter jets, low 3/4 hero camera framing, atmospheric sky dome with sun halo, and exponential distance fog in server previews.
+- Added `meadow_sunset` and `mountain_road` scene biomes and prompt routing for snowy forest packs, canyon drives, canyon jet flights, sunset meadows, and alpine dirt roads.
+
 ## 0.2.4.2 — 2026-12-31
 - Described vehicles generically throughout the library, routing and documentation, removed brand-based routing aliases, and renamed an existing library entry to `red-front-engine-coupe`.
 - Restored original work titles in the credits and exported model attribution for the CC-BY vehicles, and listed the exact HD assets bundled in v0.2.4.

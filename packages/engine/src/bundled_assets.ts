@@ -240,16 +240,19 @@ export function acceptBundledSolids<
   if (o.ok || !bundled) return o;
   const entries = Object.entries(o.parts);
   if (!entries.length) return o;
+  const isImported = (name: string, p: unknown): boolean =>
+    name.startsWith("bundled_") ||
+    ((p as { tags?: Record<string, number> }).tags?.imported ?? 0) > 0;
   if (
     entries.some(
       ([name, p]) =>
-        !name.startsWith("bundled_") &&
+        !isImported(name, p) &&
         (p as { watertight?: boolean }).watertight === false,
     )
   )
     return o;
   if (entries.some(([, p]) => p.nan_verts > 0)) return o;
-  if (!entries.some(([name]) => name.startsWith("bundled_"))) return o;
+  if (!entries.some(([name, p]) => isImported(name, p))) return o;
   return { ...o, ok: true };
 }
 
