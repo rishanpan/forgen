@@ -72,7 +72,7 @@ pnpm typecheck
 pnpm test
 pnpm test:e2e
 pnpm evaluate --offline --suite realism
-blender -b -t 4 -P scripts/render-review.py -- reports/realism/red-stingray.glb
+blender -b -t 4 -P scripts/render-review.py -- reports/realism/red-front-engine-coupe.glb
 ```
 
 The offline suite uses fixed model responses and real compilation, rendering and export. It saves the GLBs and PNGs in `reports/realism`. The JSON report awards 20 points each for a closed mesh, a rendered PNG, exposed controls, material maps and triangle budget compliance. The 150,000-triangle goal is reported separately. Scores do not represent perception, price or a live provider success rate.

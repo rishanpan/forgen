@@ -551,7 +551,7 @@ export function restoreBundledMaterials(
     const entry = HD_ASSET_BY_FILE.get(f);
     if (entry && entry.license !== "CC0-1.0") {
       const line =
-        entry.title +
+        (entry.originalTitle ?? entry.title) +
         " by " +
         entry.author +
         " (" +

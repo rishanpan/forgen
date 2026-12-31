@@ -52,7 +52,7 @@ describe("deterministic template routing", () => {
     expect(canyon.primary?.template.id).toBe("canyon_flight");
     expect(canyon.scaffold).toContain("canyon_flight(");
 
-    const car = routePrompt("red Chevrolet Corvette C6 sports car");
+    const car = routePrompt("red front-engine sports car");
     expect(car.mode).toBe("automotive");
     expect(car.automotive).toBe(true);
 

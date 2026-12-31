@@ -63,14 +63,14 @@ const LEGACY_VARIANTS = new Set([
 ]);
 
 const AUTOMOTIVE_RE =
-  /\b(?:corvette|stingray|sports?\s+car|supercar|hypercar|muscle\s+car|pickup\s+truck|roadster|sports?\s+coupe|sedan|suv|convertible|hatchback|race\s*car|ferrari|porsche|lamborghini|mustang|camaro|bmw|audi|mercedes|tesla|jeep|truck)\b/i;
+  /\b(?:sports?\s+car|supercar|hypercar|muscle\s+car|pickup\s+truck|roadster|sports?\s+coupe|sedan|suv|convertible|hatchback|race\s*car|truck)\b/i;
 
 export function isAutomotivePrompt(prompt: string): boolean {
   return AUTOMOTIVE_RE.test(prompt);
 }
 const HD_VEHICLE_RE =
-  /\b(?:pickup(?:\s+truck)?|hilux|sports?\s+coupe|coupe|bmw|m2|luxury\s+sedan|sedan|audi|a8|compact\s+suv|suv|crossover|karoq|mini\s+cooper|mini\s+hatch|hatchback|parking\s+lot|convoy)\b/i;
-const CORVETTE_ONLY_RE = /\b(?:corvette|stingray|ferrari|lamborghini|porsche|hypercar)\b/i;
+  /\b(?:pickup(?:\s+truck)?|sports?\s+coupe|coupe|luxury\s+sedan|sedan|compact\s+suv|suv|crossover|mini\s+hatch|hatchback|parking\s+lot|convoy)\b/i;
+const HYPERCAR_ONLY_RE = /\b(?:hypercar)\b/i;
 const SCENE_CUE_RE = /\b(?:canyon|gorge|snowy\s+forest|winter\s+forest|forest|woods|parking\s+lot|road|highway|meadow|plaza)\b/i;
 const HD_ANIMAL_RE =
   /\b(?:husky|siberian\s+husky|german\s+shepherd|shepherd|labrador|golden\s+retriever|wolf|wolves|arctic\s+wolf|gr[ae]y\s+wolf|stag|deer|red\s+deer|buck|elk|fox|red\s+fox|cat|maine\s+coon|kitten|rat|street\s+rat|wolf\s+pack)\b/i;
@@ -78,7 +78,7 @@ const HD_CHAR_ROLE_RE =
   /\b(?:police\s+officer|police|policeman|cop|officer|security\s+guard|business\s*woman|executive\s+woman|construction\s+worker|builder|hard\s+hat|business\s*man|man\s+in\s+(?:a\s+)?suit|woman\s+in\s+(?:a\s+)?jacket|man\s+in\s+(?:a\s+)?vest)\b/i;
 
 function isHdVehiclePrompt(prompt: string): boolean {
-  if (CORVETTE_ONLY_RE.test(prompt) && !SCENE_CUE_RE.test(prompt) && !/\b(?:parking|convoy|two|three|four|five|six|\d+)\b/i.test(prompt)) {
+  if (HYPERCAR_ONLY_RE.test(prompt) && !SCENE_CUE_RE.test(prompt) && !/\b(?:parking|convoy|two|three|four|five|six|\d+)\b/i.test(prompt)) {
     return false;
   }
   return HD_VEHICLE_RE.test(prompt) || (isAutomotivePrompt(prompt) && (SCENE_CUE_RE.test(prompt) || /\b(?:parking|convoy|multiple|several|fleet)\b/i.test(prompt)));
@@ -340,13 +340,13 @@ function inferParamOverrides(
     else if (/\beagle\b|\bhawk\b|\bfalcon\b/.test(lower))
       out.species_style = "eagle";
   } else if (tpl.id === "hd_vehicle") {
-    if (/\b(?:pickup|truck|hilux)\b/.test(lower)) out.model = "pickup";
-    else if (/\b(?:mini\s+cooper|mini\b)/.test(lower)) out.model = "mini";
+    if (/\b(?:pickup|truck)\b/.test(lower)) out.model = "pickup";
+    else if (/\bmini\b/.test(lower)) out.model = "mini";
     else if (/\b(?:hatchback|hatch)\b/.test(lower)) out.model = "hatchback";
-    else if (/\b(?:suv|crossover|jeep|karoq|4x4)\b/.test(lower)) out.model = "suv";
-    else if (/\b(?:sedan|audi|a8|saloon)\b/.test(lower)) out.model = "sedan";
-    else if (/\b(?:concept|supercar|hypercar|corvette|stingray|roadster)\b/.test(lower)) out.model = "concept";
-    else if (/\b(?:coupe|sports?\s+car|bmw|m2)\b/.test(lower)) out.model = "coupe";
+    else if (/\b(?:suv|crossover|4x4)\b/.test(lower)) out.model = "suv";
+    else if (/\b(?:sedan|saloon)\b/.test(lower)) out.model = "sedan";
+    else if (/\b(?:concept|supercar|hypercar|roadster)\b/.test(lower)) out.model = "concept";
+    else if (/\b(?:coupe|sports?\s+car)\b/.test(lower)) out.model = "coupe";
     const colM = /\b(red|crimson|blue|cobalt|navy|green|forest|black|white|silver|gray|grey|yellow|orange|gold|burgundy|purple|teal|charcoal|bronze)\b/.exec(lower);
     if (colM) out.paint = colM[1] === "grey" ? "gray" : colM[1];
     if (/\b(?:gold|bronze|black|silver|chrome|white)\s+(?:wheels?|rims?)\b/.test(lower)) {

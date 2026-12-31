@@ -1,7 +1,14 @@
 # Changelog
 
+## 0.2.4.2 — 2026-12-31
+- Described vehicles generically throughout the library, routing and documentation, removed brand-based routing aliases, and renamed an existing library entry to `red-front-engine-coupe`.
+- Restored original work titles in the credits and exported model attribution for the CC-BY vehicles, and listed the exact HD assets bundled in v0.2.4.
+
 ## 0.2.4 — 2026-12-31
 - Integrated 30 high-detail redistributable PBR assets (7 CC-BY 4.0 badge-stripped vehicles with separate Wheel_FL/FR/RL/RR nodes, 15 CC0 Grab3D & Poly Haven animals including 6 rigged with animation clips, and 8 MIT Microsoft Rocketbox rigged clothed people) with 1K texture optimization and lazy LRU asset loading.
+  - **7 HD Vehicles (CC-BY 4.0)**: pickup truck, sports coupe, concept supercar, luxury sedan, compact SUV, mini hatchback, and five-door hatchback — badge-stripped with separate `Wheel_FL/FR/RL/RR` nodes.
+  - **15 HD Animals (CC0)**: Siberian husky, German shepherd, Labrador retriever (rigged with animation clips), golden retriever (rigged with animation clips), Arctic wolf (rigged with animation clips), gray wolf, red deer stag (rigged with animation clips), red fox, Maine Coon cat (rigged with animation clips), bay horse, Arabian horse (rigged with animation clips), bald eagle, crow, owl, and street rat. The first 14 are from Grab3D; the street rat is from Poly Haven.
+  - **8 HD Rigged Clothed People (MIT, Microsoft Rocketbox)**: police officer, businesswoman, casual woman, woman in jacket, casual man, construction worker, businessman in suit, and man in vest — with natural standing poses and independent top/bottom clothing tinting.
 - Added deterministic on-the-fly customization ops via `hd_vehicle`, `hd_animal`, and `hd_character` directives: per-part paint/trim/wheel/fur/clothing top & bottom colour tinting, skeletal animation clip & humanoid pose baking, wheel scale & ride height tweaks, multi-instance formations (wolf packs, parking lots, convoys), and scene composition (canyon road, snowy forest, meadow, plaza).
 - Added 17 curated HD library entries (137 total) and upgraded `vehicle()` styles to use the new HD pickup, sedan, SUV, coupe, mini, and hatchback models.
 - Added automatic CC-BY 4.0 / MIT attribution in model metadata (`metadata.attributions`), exported GLB `asset.copyright`, `THIRD_PARTY_ASSETS.md`, and `NOTICE`.
@@ -36,7 +43,7 @@
 - Unit and integration test coverage for prompt routing, scaffold evaluation, and quality-gate enforcement.
 
 ### Changed
-- Upgraded the front-engine sports coupe vehicle generator toward Corvette C6 proportions and styling: wider, lower stance, sculpted fender haunches and hood power bulge, exposed fixed twin-projector headlights, front-fender side-cove vents, wraparound fastback hatch glass, integrated rear lip spoiler, quad round taillights, quad center exhausts, and 5-split-spoke wheels.
+- Upgraded the front-engine sports coupe vehicle generator toward the proportions and styling of a low, wide front-engine sports coupe: wider, lower stance, sculpted fender haunches and hood power bulge, exposed fixed twin-projector headlights, front-fender side-cove vents, wraparound fastback hatch glass, integrated rear lip spoiler, quad round taillights, quad center exhausts, and 5-split-spoke wheels.
 - Updated template guidance to route people, animals, and rocks to the bundled textured photogrammetry and character scans.
 
 ## Unreleased
@@ -62,7 +69,7 @@
 - Added terrain ZIP exports with 16-bit heights, material masks, tile meshes, foliage placements and engine import guidance.
 - Added a Game asset preset for meter-scale GLBs with selectable pivot, merge and triangle budgets, four detail levels, collision geometry and embedded base colors. Print/CAD retains the original export options.
 - Added parametric chassis and bodywork with contact checks, three sports cars and a pickup. The reference gallery now contains 78 models.
-- Added eight game evaluation cases, a Corvette-style Ultra case, glTF validation and an Extreme memory workload.
+- Added eight game evaluation cases, a front-engine sports coupe Ultra case, glTF validation and an Extreme memory workload.
 
 ### 0.2.0 · Modeling and accounts
 

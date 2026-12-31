@@ -3057,7 +3057,6 @@
       "pickup",
       "truck",
       "4x4",
-      "hilux",
       "vehicle",
       "red"
     ],
@@ -4846,6 +4845,65 @@
     "units": "m"
   },
   {
+    "id": "red-front-engine-coupe",
+    "title": "Red front-engine sports coupe",
+    "prompt": "Red front-engine sports coupe",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "front",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the red front-engine sports coupe with its fitted details and finishes.",
+    "script": "dim0 = 2.72 # @param dim0 m 2.6..2.95 \"wheelbase\" step=0.01 group=\"Form\"\ndim1 = 0.35 # @param dim1 m 0.33..0.37 \"radius\" step=0.01 group=\"Form\"\ndim2 = 1.65 # @param dim2 m 1.57..1.73 \"track\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nvehicle(wheelbase=dim0,radius=dim1,track=dim2,style=\"front\",color=\"red\",spoiler=0)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 2.72,
+        "unit": "m",
+        "min": 2.6,
+        "max": 2.95,
+        "step": 0.01,
+        "label": "wheelbase",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.35,
+        "unit": "m",
+        "min": 0.33,
+        "max": 0.37,
+        "step": 0.01,
+        "label": "radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1.65,
+        "unit": "m",
+        "min": 1.57,
+        "max": 1.73,
+        "step": 0.01,
+        "label": "track",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/red-front-engine-coupe.png",
+    "stats": {
+      "faces": 139098,
+      "tris": 139098,
+      "watertight": false,
+      "size": [
+        4.460000038146973,
+        2.060151397944617,
+        1.1759519577026367
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
     "id": "red-gorge",
     "title": "Red gorge",
     "prompt": "A river cuts through striated red canyon walls and scattered boulders.",
@@ -4942,65 +5000,6 @@
         16.3123632
       ],
       "parts": 5
-    },
-    "units": "m"
-  },
-  {
-    "id": "red-stingray",
-    "title": "Red Corvette Stingray",
-    "prompt": "Red Corvette Stingray",
-    "category": "vehicle",
-    "detail": "ultra",
-    "tags": [
-      "front",
-      "vehicle",
-      "parametric"
-    ],
-    "notes": "Adjust the grouped dimensions to rebuild the red corvette stingray with its fitted details and finishes.",
-    "script": "dim0 = 2.72 # @param dim0 m 2.6..2.95 \"wheelbase\" step=0.01 group=\"Form\"\ndim1 = 0.35 # @param dim1 m 0.33..0.37 \"radius\" step=0.01 group=\"Form\"\ndim2 = 1.65 # @param dim2 m 1.57..1.73 \"track\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nvehicle(wheelbase=dim0,radius=dim1,track=dim2,style=\"front\",color=\"red\",spoiler=0)",
-    "parameters": [
-      {
-        "name": "dim0",
-        "value": 2.72,
-        "unit": "m",
-        "min": 2.6,
-        "max": 2.95,
-        "step": 0.01,
-        "label": "wheelbase",
-        "group": "Form"
-      },
-      {
-        "name": "dim1",
-        "value": 0.35,
-        "unit": "m",
-        "min": 0.33,
-        "max": 0.37,
-        "step": 0.01,
-        "label": "radius",
-        "group": "Form"
-      },
-      {
-        "name": "dim2",
-        "value": 1.65,
-        "unit": "m",
-        "min": 1.57,
-        "max": 1.73,
-        "step": 0.01,
-        "label": "track",
-        "group": "Form"
-      }
-    ],
-    "preview": "previews/red-stingray.png",
-    "stats": {
-      "faces": 139098,
-      "tris": 139098,
-      "watertight": false,
-      "size": [
-        4.460000038146973,
-        2.060151397944617,
-        1.1759519577026367
-      ],
-      "parts": 1
     },
     "units": "m"
   },
@@ -5206,7 +5205,7 @@
   {
     "id": "scarlet-midship",
     "title": "Scarlet midship",
-    "prompt": "Red Corvette Stingray C8 style mid-engine sports car, ultra high detail, split lights, exhausts, ten-spoke alloys and rear wing.",
+    "prompt": "Red mid-engine sports car, ultra high detail, split lights, exhausts, ten-spoke alloys and rear wing.",
     "category": "vehicle",
     "detail": "ultra",
     "tags": [

@@ -59,7 +59,7 @@ export function guidance(kind: Kind) {
       );
     default:
       return (
-        'Use thickness-scaled fillets, panel_groove, vent_slots, bolt, screw_head and inset contrasting subparts in High and Ultra. For cars, sports cars and pickups use units("m"), # part body, then vehicle(style="sport",color="red",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=1) alone. Expose grouped @param numbers (2.72,1.65,0.35,0.125). Styles front (long hood C6), mid or sport (C8), gt, sedan, suv, roadster, pickup or truck. Paint red blue gold silver black white green. X forward Z up. This builds fitted axles, brake assemblies, wheel wells, smooth panels, lights and cabin. Refine the vehicle line and chassis controls. Do not add separate wheels or floating parts.' +
+        'Use thickness-scaled fillets, panel_groove, vent_slots, bolt, screw_head and inset contrasting subparts in High and Ultra. For cars, sports cars and pickups use units("m"), # part body, then vehicle(style="sport",color="red",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=1) alone. Expose grouped @param numbers (2.72,1.65,0.35,0.125). Styles front (long hood), mid or sport (mid-engine), gt, sedan, suv, roadster, pickup or truck. Paint red blue gold silver black white green. X forward Z up. This builds fitted axles, brake assemblies, wheel wells, smooth panels, lights and cabin. Refine the vehicle line and chassis controls. Do not add separate wheels or floating parts.' +
         " Optional numeric controls [default,min,max] " +
         JSON.stringify(coachwork)
       );

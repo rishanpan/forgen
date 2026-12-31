@@ -72,15 +72,15 @@ visual reference for rock quality.
 ## v0.2.4 HD Asset Library (Cars, Animals, Clothed People)
 
 ### HD Vehicles (CC-BY 4.0)
-| Asset | Author | License | Source |
-| --- | --- | --- | --- |
-| `forgen_hd_car_pickup.glb` (2022 Pickup Truck) | BHP3D | CC-BY 4.0 | https://sketchfab.com/3d-models/2022-toyota-hilux-82bd37c5065040098fb0b86e07fcb959 |
-| `forgen_hd_car_coupe.glb` (Sports Coupe) | Black Snow | CC-BY 4.0 | https://sketchfab.com/3d-models/bmw-m2-g87-free-125412579b244790b27b2a7839527c6e |
-| `forgen_hd_car_concept.glb` (Concept Supercar) | Eric Chadwick (Darmstadt Graphics Group) for the Khronos Group | CC-BY 4.0 | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept |
-| `forgen_hd_car_sedan.glb` (Luxury Sedan) | everhard | CC-BY 4.0 | https://sketchfab.com/3d-models/audi-a8-custom-2018-cd094d03f7684809900a929a9c88c8db |
-| `forgen_hd_car_suv.glb` (Compact SUV) | BHP3D | CC-BY 4.0 | https://sketchfab.com/3d-models/2019-skoda-karoq-7e359874ebe744158eddc37c9da8f487 |
-| `forgen_hd_car_mini.glb` (Mini Hatchback) | Car2022 | CC-BY 4.0 | https://sketchfab.com/3d-models/mini-cooper-s-2baca439d2494e02b99596014b49ebd3 |
-| `forgen_hd_car_hatchback.glb` (Modern Hatchback) | anjalafghan | CC-BY 4.0 | https://github.com/anjalafghan/tata-altroz-3d |
+| Asset | Original title | Author | License | Source |
+| --- | --- | --- | --- | --- |
+| `forgen_hd_car_pickup.glb` (Pickup Truck) | 2022 Toyota Hilux | BHP3D | CC-BY 4.0 | https://sketchfab.com/3d-models/2022-toyota-hilux-82bd37c5065040098fb0b86e07fcb959 |
+| `forgen_hd_car_coupe.glb` (Sports Coupe) | BMW M2 g87 [Free] | Black Snow | CC-BY 4.0 | https://sketchfab.com/3d-models/bmw-m2-g87-free-125412579b244790b27b2a7839527c6e |
+| `forgen_hd_car_concept.glb` (Concept Supercar) | CarConcept | Eric Chadwick (Darmstadt Graphics Group) for the Khronos Group | CC-BY 4.0 | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept |
+| `forgen_hd_car_sedan.glb` (Luxury Sedan) | Audi A8 Custom 2018 | everhard | CC-BY 4.0 | https://sketchfab.com/3d-models/audi-a8-custom-2018-cd094d03f7684809900a929a9c88c8db |
+| `forgen_hd_car_suv.glb` (Compact SUV) | 2019 Skoda Karoq | BHP3D | CC-BY 4.0 | https://sketchfab.com/3d-models/2019-skoda-karoq-7e359874ebe744158eddc37c9da8f487 |
+| `forgen_hd_car_mini.glb` (Mini Hatchback) | Mini Cooper S | Car2022 | CC-BY 4.0 | https://sketchfab.com/3d-models/mini-cooper-s-2baca439d2494e02b99596014b49ebd3 |
+| `forgen_hd_car_hatchback.glb` (Modern Hatchback) | Tata Altroz 3D model | anjalafghan | CC-BY 4.0 | https://github.com/anjalafghan/tata-altroz-3d |
 
 All vehicle brand badges and license plates were stripped, wheel nodes separated (Wheel_FL/FR/RL/RR), and textures/LODs optimized.
 

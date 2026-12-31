@@ -227,7 +227,7 @@ export function vehicle(
   }
   const d =
     level === "draft" ? 1 : level === "standard" ? 2 : level === "high" ? 3 : 4;
-  // C6 front-engine coupe has a noticeably wider, lower, planted stance
+  // front-engine coupe has a noticeably wider, lower, planted stance
   const w = t / 2 + (front ? 0.56 : 0.45) * r,
     L =
       b * 0.5 +
@@ -254,7 +254,7 @@ export function vehicle(
     "cyl(" + [rad, len] + ",segs=" + d * 24 + ",axis=y)";
   const axle = b / 2;
 
-  // Sculpted body stations: for front (C6), tapered Kammback rear, wide rear haunches,
+  // Sculpted body stations: for front, tapered Kammback rear, wide rear haunches,
   // coke-bottle waist, muscular front fenders, and long low pointed nose.
   const rawStations = front
     ? [
@@ -314,7 +314,7 @@ export function vehicle(
     const y = power(Math.sin(angle)),
       u = -power(Math.cos(angle));
     const fender = Math.exp(-((Math.abs(x) - axle) ** 2) / (r * r * (front ? 2.2 : 2.64)));
-    // Subtle central hood power-bulge on C6 front-engine coupe
+    // Subtle central hood power-bulge on front-engine coupe
     const hoodDome =
       front && x > 0.04 * b && x < L - 0.45 * r
         ? 0.095 *
@@ -328,7 +328,7 @@ export function vehicle(
         (1 - y * y) *
         Math.max(0, u) -
       hoodDome;
-    // Slight tumblehome on upper flanks for sleeker C6 shoulder line
+    // Slight tumblehome on upper flanks for sleeker shoulder line
     const flankTaper = front && u > 0.2 ? 1 - 0.045 * (u - 0.2) : 1;
     return tuple(
       -((base + high) / 2 + (u * (high - base)) / 2 - dip),
@@ -413,7 +413,7 @@ export function vehicle(
         0.13,
       );
       const spoke = front
-        ? // Classic C6 5-split-spoke wheel
+        ? // Classic 5-split-spoke wheel
           "union([" +
           panel(0.62 * r, 0.105 * r, 0.056 * r) +
           round(0.018 * r) +
@@ -484,7 +484,7 @@ export function vehicle(
     }
   }
   group = "cabin";
-  // Low, sleek C6 fastback greenhouse positioned rearward for long-hood proportion
+  // Low, sleek fastback greenhouse positioned rearward for long-hood proportion
   const roof =
     top +
     (tall
@@ -518,7 +518,7 @@ export function vehicle(
   const glassRows = refine(
     front
       ? [
-          // C6 wraparound bubble-fastback rear hatch glass sweeping smoothly into rear deck
+          // wraparound bubble-fastback rear hatch glass sweeping smoothly into rear deck
           [pos(rear), 0.56 * w, top * 0.82, top * 1.005],
           [pos(rear + 0.095), 0.65 * w, top * 0.82, top + (roof - top) * 0.56],
           [pos(-0.22), 0.715 * w, top * 0.825, roof * 0.965],
@@ -559,7 +559,7 @@ export function vehicle(
         refine(
           front
             ? [
-                // C6 targa roof panel + rear halo hoop blended smoothly into fastback glass
+                // targa roof panel + rear halo hoop blended smoothly into fastback glass
                 [pos(roofStart), w * 0.58, roof - 0.18 * r, roof - 0.025 * r],
                 [pos(roofStart + 0.045), w * 0.635, roof - 0.13 * r, roof + 0.008 * r],
                 [pos(-0.04), w * 0.64, roof - 0.12 * r, roof + 0.015 * r],
@@ -590,7 +590,7 @@ export function vehicle(
       paint,
       "canopy",
     );
-  // C6 targa B-pillar halo seam
+  // targa B-pillar halo seam
   if (front && d >= 2) {
     add(
       "targa_seam",
@@ -703,7 +703,7 @@ export function vehicle(
         "canopy",
       );
       if (front) {
-        // C6 blacked-out B-pillar targa halo post (keeps bubble-fastback rear glass clean)
+        // blacked-out B-pillar targa halo post (keeps bubble-fastback rear glass clean)
         add(
           id + "_sail",
           post(
@@ -748,7 +748,7 @@ export function vehicle(
         );
       if (tune.intake > 0.5) {
         if (front) {
-          // Iconic C6 front-fender side-cove vent directly behind the front wheel arch
+          // Iconic front-fender side-cove vent directly behind the front wheel arch
           const coveX = axle - 1.18 * r;
           const coveW = surface(coveX)[1];
           add(
@@ -808,7 +808,7 @@ export function vehicle(
       );
     }
 
-    // Headlights: C6 exposed fixed swept teardrop headlights with body-colored inner bezel
+    // Headlights: exposed fixed swept teardrop headlights with body-colored inner bezel
     if (front) {
       const lampX = L - 0.84 * r,
         lampY = y * 0.655,
@@ -893,7 +893,7 @@ export function vehicle(
       }
     }
 
-    // Taillights & Exhausts: C6 quad round taillights with bezels + quad center-grouped exhausts
+    // Taillights & Exhausts: quad round taillights with bezels + quad center-grouped exhausts
     for (const k of [-1, 1]) {
       const ty = front ? y * (0.525 + k * 0.125) : y * (0.55 + k * 0.123);
       const tz = front ? top * 0.785 : top * 0.719;
@@ -955,7 +955,7 @@ export function vehicle(
   }
   group = "aero";
   if (front) {
-    // Wide, low C6 smiling lower front air-dam grille + flanking fog-lamp/brake-duct recesses
+    // Wide, low smiling lower front air-dam grille + flanking fog-lamp/brake-duct recesses
     add(
       "grille",
       panel(0.36 * r, 1.06 * w, 0.34 * r) +
@@ -981,7 +981,7 @@ export function vehicle(
         move(-L + 0.06 * r, 0, top * 0.72),
       trim,
     );
-    // Lower black C6 rear valence / diffuser framing the quad center exhausts
+    // Lower black rear valence / diffuser framing the quad center exhausts
     add(
       "diffuser",
       panel(0.95 * r, w * 1.42, 0.36 * r) +
@@ -1040,7 +1040,7 @@ export function vehicle(
   }
   if (v.spoiler > 0.5) {
     if (front) {
-      // Sleek integrated C6 body-colored rear ducktail lip spoiler (no tall black sticks)
+      // Sleek integrated body-colored rear ducktail lip spoiler (no tall black sticks)
       add(
         "spoiler",
         panel(0.32 * r, 1.46 * w, 0.115 * r) +

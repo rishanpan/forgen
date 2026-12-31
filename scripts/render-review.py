@@ -69,7 +69,7 @@ def render(file):
  if canyon:
   cam.location=(10,-28,11.6);look(cam,Vector((0,6,9.2)));cam.data.lens=33
  else:
-  cars=key in ('corvette','vehicle','pickup','sedan','suv','midship')
+  cars=key in ('coupe','vehicle','pickup','sedan','suv','midship')
   direction=Vector((1.28,-1.64,.61) if cars else (.78,-1.75,1.06) if key not in ['characters','nature','mechanical'] else (.57,-1.8,.61) if key!='mechanical' else (1.1,-1.7,1.84)).normalized()
   cam.location=mid+direction*span;look(cam,mid)
   cam.data.lens=56

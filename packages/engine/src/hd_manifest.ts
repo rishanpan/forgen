@@ -12,6 +12,7 @@ export interface HdAssetAttribution {
 }
 
 export interface HdAssetEntry extends HdAssetAttribution {
+  originalTitle?: string;
   vibeId: string;
   file: string;
   kind: HdAssetKind;
@@ -41,12 +42,12 @@ export const HD_ASSETS: readonly HdAssetEntry[] = [
       "pickup",
       "pickup truck",
       "truck",
-      "hilux",
       "4x4 truck",
       "offroad truck",
       "utility truck",
       "work truck"
     ],
+    "originalTitle": "2022 Toyota Hilux",
     "license": "CC-BY-4.0",
     "author": "BHP3D",
     "source": "https://sketchfab.com/3d-models/2022-toyota-hilux-82bd37c5065040098fb0b86e07fcb959",
@@ -89,13 +90,12 @@ export const HD_ASSETS: readonly HdAssetEntry[] = [
     "aliases": [
       "sports coupe",
       "coupe",
-      "bmw",
-      "m2",
       "sports car",
       "sport coupe",
       "fast car",
       "performance coupe"
     ],
+    "originalTitle": "BMW M2 g87 [Free]",
     "license": "CC-BY-4.0",
     "author": "Black Snow",
     "source": "https://sketchfab.com/3d-models/bmw-m2-g87-free-125412579b244790b27b2a7839527c6e",
@@ -140,11 +140,10 @@ export const HD_ASSETS: readonly HdAssetEntry[] = [
       "concept car",
       "supercar",
       "hypercar",
-      "corvette",
-      "stingray",
       "roadster",
       "exotic car"
     ],
+    "originalTitle": "CarConcept",
     "license": "CC-BY-4.0",
     "author": "Eric Chadwick (Darmstadt Graphics Group) for the Khronos Group",
     "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
@@ -186,13 +185,12 @@ export const HD_ASSETS: readonly HdAssetEntry[] = [
     "aliases": [
       "sedan",
       "luxury sedan",
-      "audi",
-      "a8",
       "saloon",
       "executive car",
       "four door car",
       "family car"
     ],
+    "originalTitle": "Audi A8 Custom 2018",
     "license": "CC-BY-4.0",
     "author": "everhard",
     "source": "https://sketchfab.com/3d-models/audi-a8-custom-2018-cd094d03f7684809900a929a9c88c8db",
@@ -241,10 +239,10 @@ export const HD_ASSETS: readonly HdAssetEntry[] = [
       "compact suv",
       "crossover",
       "4x4",
-      "jeep",
       "offroad suv",
-      "karoq"
+      "off-road vehicle"
     ],
+    "originalTitle": "2019 Skoda Karoq",
     "license": "CC-BY-4.0",
     "author": "BHP3D",
     "source": "https://sketchfab.com/3d-models/2019-skoda-karoq-7e359874ebe744158eddc37c9da8f487",
@@ -284,12 +282,13 @@ export const HD_ASSETS: readonly HdAssetEntry[] = [
     "title": "HD Mini Hatchback",
     "aliases": [
       "mini",
-      "mini cooper",
       "compact car",
       "city car",
       "small car",
-      "rally hatch"
+      "rally hatch",
+      "mini hatchback"
     ],
+    "originalTitle": "Mini Cooper S",
     "license": "CC-BY-4.0",
     "author": "Car2022",
     "source": "https://sketchfab.com/3d-models/mini-cooper-s-2baca439d2494e02b99596014b49ebd3",
@@ -336,6 +335,7 @@ export const HD_ASSETS: readonly HdAssetEntry[] = [
       "subcompact",
       "commuter car"
     ],
+    "originalTitle": "Tata Altroz 3D model",
     "license": "CC-BY-4.0",
     "author": "anjalafghan",
     "source": "https://github.com/anjalafghan/tata-altroz-3d",
@@ -1249,7 +1249,7 @@ export function attributionsForScript(script: string): HdAssetAttribution[] {
     if (!a) return;
     found.set(a.id, {
       id: a.id,
-      title: a.title,
+      title: a.originalTitle ?? a.title,
       author: a.author,
       license: a.license,
       source: a.source,

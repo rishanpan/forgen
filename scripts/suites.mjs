@@ -12,7 +12,7 @@ export const suites = {
   realism: [
     ...examples(
       "model",
-      "red-stingray",
+      "red-front-engine-coupe",
       "blue-sedan",
       "utility-pickup",
       "silver-suv",

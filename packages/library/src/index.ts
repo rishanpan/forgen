@@ -20,7 +20,7 @@ const keywords: Record<Category, string> = {
   landscape:
     "terrain landscape mountain lake ridge island cliff dune beach forest valley shore hills",
   vehicle:
-    "car vehicle truck corvette stingray c8 sports coupe pickup boat bus drone ship plane wheelbase",
+    "car vehicle truck sports coupe pickup boat bus drone ship plane wheelbase",
   interior: "interior room kitchen gallery loft bedroom apartment",
   architecture:
     "architecture building house bridge pavilion lighthouse cabin roof temple",
