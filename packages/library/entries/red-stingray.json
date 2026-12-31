@@ -45,15 +45,15 @@
   ],
   "preview": "previews/red-stingray.png",
   "stats": {
-    "faces": 168164,
-    "tris": 299828,
+    "faces": 170960,
+    "tris": 305076,
     "watertight": true,
     "size": [
-      4.570140158302808,
-      2.206695,
-      1.2730736771203213
+      4.54875,
+      2.1518596,
+      1.1766486771203208
     ],
-    "parts": 103
+    "parts": 114
   },
   "units": "m"
 }

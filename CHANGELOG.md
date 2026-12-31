@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1 — 2026-12-31
+
+### Added
+- Deterministic BM25, phrase, and multi-concept prompt router across the 84-template catalog with automatic scaffold injection and parameter inference.
+- Geometry and template quality gate rejecting degenerate meshes, flat slabs, z-fighting/coplanar overlaps, and outputs far below a matched template's triangle or part count, with automatic retry and scaffold fallback.
+- Unit and integration test coverage for prompt routing, scaffold evaluation, and quality-gate enforcement.
+
+### Changed
+- Upgraded the front-engine sports coupe vehicle generator toward Corvette C6 proportions and styling: wider, lower stance, sculpted fender haunches and hood power bulge, exposed fixed twin-projector headlights, front-fender side-cove vents, wraparound fastback hatch glass, integrated rear lip spoiler, quad round taillights, quad center exhausts, and 5-split-spoke wheels.
+- Updated template guidance to route people, animals, and rocks to the bundled textured photogrammetry and character scans.
+
 ## Unreleased
 
 ### 0.2.0 · Realism and rendering
@@ -48,11 +59,3 @@
 - Added `pnpm eval:live` for 20 prompts, a configurable systemd Node path and a repeatable build for Node 22.13+ and 24.
 
 ## 0.1.0 · 2026-12-29
-
-- Released Forgen with a library of 61 verified parametric examples across 11 categories.
-- Added prompt and reference-image modeling, visual review, targeted repairs, editable proposals and progress replay.
-- Added the desktop scene tree, transform controls, parameter editing, script editor, geometry checks and phone viewer.
-- Added version comparison and non-destructive restore. Added queued whole-scene and selected-part exports in ten formats.
-- Added account recovery, rotating sessions, owner-scoped files, request limits and transactional spend accounting.
-- Hardened provider error handling, input checks, cancellation, concurrent generation and session eviction. Prevented stale exports from unsaved scripts.
-- Added an isolated evaluation runner, memory measurements, accessibility checks and portable release staging for Linux and Netlify.

@@ -1,4 +1,5 @@
-import { hasTemplate } from "../../../packages/engine/src/templates/directives";
+import { hasTemplate, routePrompt } from "../../../packages/engine/src/templates/directives";
+import { assessModelQuality, type TemplateBaseline } from "./qualityGate";
 import { coachwork } from "../../../packages/engine/src/vehicle";
 import { z } from "zod";
 import {
@@ -179,12 +180,31 @@ export async function staged(o: Options) {
     rev = new Revisions();
   const ask = (task: string, image?: Uint8Array) =>
     o.ask(o.prompt + "\n" + task, image);
-  const automotive =
-    kind === "model" &&
-    !previous &&
-    /\b(corvette|stingray|sports car|pickup truck|roadster|supercar|sports coupe|sedan|suv)\b/i.test(
-      o.prompt,
-    );
+  const route = !previous ? routePrompt(o.prompt, kind) : null;
+  const automotive = route?.mode === "automotive";
+  let baseline: TemplateBaseline | null = null;
+  let scaffoldModel: Model | undefined;
+  const routedScaffold =
+    route?.mode === "template" && route.primary && route.scaffold
+      ? route
+      : null;
+  if (routedScaffold && routedScaffold.primary && routedScaffold.scaffold) {
+    try {
+      progress("checking", 0);
+      scaffoldModel = await o.evaluate(
+        routedScaffold.scaffold,
+        "validate",
+        routedScaffold.primary.template.unit,
+      );
+      baseline = {
+        templateId: routedScaffold.primary.template.id,
+        tris: scaffoldModel.stats.tris,
+        parts: scaffoldModel.stats.parts,
+      };
+    } catch {
+      signal.throwIfAborted();
+    }
+  }
   const planTask =
     'PLAN. Return {"dimensions":[x,y,z],"units":"mm","materials":["finish"],"parts":[{"name":"body","role":"function","bounds":[[xmin,ymin,zmin],[xmax,ymax,zmax]],"features":["detail"]}]}. Group in priority order into at most ' +
     limits.passes +
@@ -200,9 +220,27 @@ export async function staged(o: Options) {
         numbered(previous.script)
       : "");
   if (kind === "space") progress("layout");
-  let plan: Plan | undefined,
+  let plan: Plan | undefined =
+      scaffoldModel && routedScaffold?.primary
+        ? {
+            units: scaffoldModel.metadata.units,
+            dimensions: [...scaffoldModel.stats.size] as [number, number, number],
+            materials: ["template"],
+            parts: [
+              {
+                name: routedScaffold.primary.template.id,
+                role: routedScaffold.primary.template.title,
+                bounds: [
+                  [0, 0, 0],
+                  [...scaffoldModel.stats.size] as [number, number, number],
+                ],
+                features: [routedScaffold.primary.template.id + "() template"],
+              },
+            ],
+          }
+        : undefined,
     feedback = "";
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 2 && !plan; i++) {
     try {
       const candidate = planSchema.parse(await ask(planTask + "\n" + feedback));
       if (kind === "space" && !candidate.layout) throw Error("Include layout");
@@ -225,11 +263,26 @@ export async function staged(o: Options) {
       throw Error(
         "Use a standalone vehicle() directive with chassis parameters, fitted arches and attached body trim.",
       );
+    if (baseline && !hasTemplate(code))
+      throw Error(
+        "Use the matched " +
+          baseline.templateId +
+          "() template directive from the scaffold instead of hand-building primitives.",
+      );
     const result = await o.evaluate(code, mode, units);
-    if (!result.metadata.parameters.length)
+    if (!result.metadata.parameters.length && !hasTemplate(code))
       throw Error("Add a leading scalar parameter block");
     if (result.metadata.units !== units)
       throw Error("Use planned units " + units);
+    const gate = assessModelQuality(result, baseline);
+    if (!gate.ok)
+      throw Error(
+        "Quality gate rejected output: " +
+          gate.reasons.join(" ") +
+          (routedScaffold?.scaffold
+            ? "\nRetry using this template scaffold:\n" + routedScaffold.scaffold
+            : ""),
+      );
     return result;
   };
   let model: Model | undefined,
@@ -242,7 +295,8 @@ export async function staged(o: Options) {
       best = m;
   }
   feedback = "";
-  for (let i = 1; i <= 5 && !model; i++) {
+  const maxAttempts = routedScaffold ? 3 : 5;
+  for (let i = 1; i <= maxAttempts && !model; i++) {
     progress(i === 1 ? "blockout" : "refining", i);
     try {
       if (!code)
@@ -250,13 +304,23 @@ export async function staged(o: Options) {
           .object({ script })
           .parse(
             await ask(
-              [
-                'BLOCKOUT. Return {"script":"complete source"} with grouped leading @param values, contoured volumes and one # part NAME heading per planned group. Use planned names exactly.',
-                JSON.stringify(plan),
-                topics.curves,
-                topics.limits,
-                feedback,
-              ].join("\n"),
+              routedScaffold?.primary && routedScaffold.scaffold
+                ? [
+                    'BLOCKOUT. Return {"script":"complete source"}.',
+                    "You MUST call and parameterize the matched template " +
+                      routedScaffold.primary.template.id +
+                      "() (or compose with small complementary Sculta-Pipe parts around it). Do NOT rebuild the subject from raw primitives.",
+                    "Start from this verified scaffold and tune its leading @param values and named arguments to match the user prompt:",
+                    routedScaffold.scaffold,
+                    feedback,
+                  ].join("\n")
+                : [
+                    'BLOCKOUT. Return {"script":"complete source"} with grouped leading @param values, contoured volumes and one # part NAME heading per planned group. Use planned names exactly.',
+                    JSON.stringify(plan),
+                    topics.curves,
+                    topics.limits,
+                    feedback,
+                  ].join("\n"),
             ),
           ).script;
       else if (feedback) {
@@ -276,6 +340,9 @@ export async function staged(o: Options) {
       if (e instanceof Problem && e.status !== 422) throw e;
       feedback = (e as Error).message;
     }
+  }
+  if (!model && scaffoldModel) {
+    retain(await o.evaluate(scaffoldModel.script, true, units));
   }
   if (!model)
     throw new Problem(422, "No valid blockout. " + feedback.slice(0, 500));

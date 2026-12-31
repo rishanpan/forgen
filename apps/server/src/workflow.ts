@@ -1,8 +1,10 @@
 import { RunClock, type Estimate } from "./progress";
 import {
   hasTemplate,
+  routePrompt,
   templateGuide,
 } from "../../../packages/engine/src/templates/directives";
+import { assessModelQuality, type TemplateBaseline } from "./qualityGate";
 import { LibSQLStore } from "@mastra/libsql";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
@@ -125,7 +127,7 @@ export class Studio {
         : "",
 
       macroDocs,
-      templateGuide(prompt),
+      templateGuide(prompt, work.kind),
       this.spec,
       this.topics.patterns,
       guidance(work.kind),
@@ -246,9 +248,7 @@ export class Studio {
           work.budget ?? 1,
           quality[work.detail].cost,
           hasTemplate(work.previous?.script ?? "") ||
-            /\b(?:corvette|stingray|sedan|supercar|sports car|suv|pickup truck|roadster)\b/i.test(
-              work.prompt,
-            ) ||
+            routePrompt(work.prompt, work.kind).mode !== "freeform" ||
             hasTemplate(text.replace(/^\d+[:| ]+\s*/gm, ""))
             ? 0.03
             : 1,
@@ -551,6 +551,31 @@ export class Studio {
           ),
       });
     if (work.previous) return this.refineEdit(work, system, work.previous);
+    const route = routePrompt(work.prompt, work.kind);
+    let baseline: TemplateBaseline | null = null;
+    let scaffoldModel: Model | undefined;
+    if (route.mode === "template" && route.primary && route.scaffold) {
+      try {
+        scaffoldModel = await this.models.evaluate(
+          work,
+          {
+            script: route.scaffold,
+            detail: work.detail,
+            kind: work.kind,
+            units: route.primary.template.unit,
+            camera: work.camera,
+          },
+          "validate",
+        );
+        baseline = {
+          templateId: route.primary.template.id,
+          tris: scaffoldModel.stats.tris,
+          parts: scaffoldModel.stats.parts,
+        };
+      } catch {
+        work.signal.throwIfAborted();
+      }
+    }
     let code = "",
       feedback = "",
       needBuild = true;
@@ -565,7 +590,12 @@ export class Studio {
           work.progress(i === 1 ? "building" : "refining", i);
           const instruction = code
             ? patchRule + "\nSource:\n" + numbered(code)
-            : 'Return {"script":"complete Sculta-Pipe source"} with a leading parameter block.';
+            : route.mode === "template" && route.primary && route.scaffold
+              ? 'Return {"script":"complete Sculta-Pipe source"} by parameterizing the matched ' +
+                route.primary.template.id +
+                "() template scaffold below. Do not rebuild from raw primitives.\n" +
+                route.scaffold
+              : 'Return {"script":"complete Sculta-Pipe source"} with a leading parameter block.';
           const raw = await this.call(
             work,
             system,
@@ -595,6 +625,14 @@ export class Studio {
           },
           true,
         );
+        const gate = assessModelQuality(model, baseline ? { ...baseline, requireDirective: false } : null);
+        if (!gate.ok)
+          throw new Problem(
+            422,
+            "Quality gate rejected output: " +
+              gate.reasons.join(" ") +
+              (route.scaffold ? "\nUse template scaffold:\n" + route.scaffold : ""),
+          );
         const { reviewImage, ...candidate } = model;
         if (!best || score(candidate) >= score(best)) best = candidate;
         if (!model.metadata.parameters.length && !hasTemplate(code))
@@ -646,6 +684,7 @@ export class Studio {
     }
     work.signal.throwIfAborted();
     if (best) return best;
+    if (scaffoldModel && code) return scaffoldModel;
     throw new Problem(
       422,
       stalled

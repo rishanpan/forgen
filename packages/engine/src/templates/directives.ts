@@ -1,5 +1,23 @@
-import { getTemplate, templates, rankTemplates } from "./index";
+import { getTemplate, templates } from "./index";
+import {
+  routePrompt,
+  buildTemplateScaffold,
+  isAutomotivePrompt,
+  rankTemplatesBM25,
+  type RouteKind,
+  type PromptRoute,
+} from "./router";
 import type { Detail } from "./types";
+
+export {
+  routePrompt,
+  buildTemplateScaffold,
+  isAutomotivePrompt,
+  rankTemplatesBM25,
+  type RouteKind,
+  type PromptRoute,
+};
+
 export const templateVersion = 1;
 const callPattern = new RegExp(
   "^\\s*(?:vehicle|" + templates.map((t) => t.id).join("|") + ")\\s*\\(",
@@ -8,12 +26,29 @@ const callPattern = new RegExp(
 export function hasTemplate(script: string) {
   return callPattern.test(script);
 }
-export function templateGuide(prompt: string) {
-  const matches = rankTemplates(prompt, 3).filter((t) => t.score >= 4);
-  return [
-    'For realistic people, choose man(), woman() or portrait(). Prefer sculpted_cat() and sculpted_horse() for animal sculpture and scan_rock() or scan_cliff() for photogrammetry. Use humanoid_base and the other jointed figures for editable poses. Prefer one standalone template call to handcrafted geometry. Use named arguments, double quoted enum values, booleans and leading numeric @param controls. No assignment, chaining or paths. Match units. Examples house(), spur_gear(teeth=z), bed(headboardStyle="channel"), canyon_flight().',
+export function templateGuide(prompt: string, kind: RouteKind = "model") {
+  const route = routePrompt(prompt, kind);
+  const shown = route.matches.slice(0, 3);
+  const header = [
+    "For realistic people choose humanoid_base(body_type=\"male\"|\"female\"|\"child\"). For realistic animals choose quadruped_horse(), quadruped_dog() or bird(species_style=\"eagle\"|\"owl\"|\"crow\"). For realistic rocks and cliffs choose boulder_cluster(), cliff_face() or rock().",
+    "RULE: Whenever a matched template below fits the request, you MUST call and parameterize that template directive instead of hand-building primitives from scratch. Use named arguments, double quoted enum values, booleans and leading numeric @param controls. Only one template directive per script; you may add small complementary named Sculta-Pipe parts around it if the scene needs extras. Match units. Examples: house(), spur_gear(teeth=z), bed(headboardStyle=\"button\"), canyon_flight(), humanoid_base(body_type=\"male\"), quadruped_horse(coat_color=\"bay\").",
     "Available v1 templates: " + templates.map((t) => t.id).join(", "),
-    ...matches.map(
+  ];
+  if (route.primary && route.scaffold) {
+    header.push(
+      "MATCHED TEMPLATE (REQUIRED): " +
+        route.primary.template.id +
+        " (" +
+        route.primary.template.title +
+        ", score=" +
+        route.primary.score +
+        "). Start from this scaffold and parameterize its controls to match the user prompt:\n" +
+        route.scaffold,
+    );
+  }
+  return [
+    ...header,
+    ...shown.map(
       ({ template: t }) =>
         t.id +
         " [" +
