@@ -130,3 +130,16 @@ Bundled textured 3D assets (CC0 1.0 Universal):
 - Poly Haven rock and cliff photogrammetry scans (boulder_01, rock_07, namaqualand_boulder_02, namaqualand_cliff_01, namaqualand_cliff_02, mountainside): Poly Haven (https://polyhaven.com), CC0 1.0.
 - MakeHuman base meshes, hair, eyes, skins and clothing assets (including polo shirt, wool pants, cargo pants, shoes): MakeHuman Community Assets, CC0 1.0.
 See THIRD_PARTY_ASSETS.md for full per-asset details.
+
+Additional bundled vehicle and aircraft assets (v0.2.2):
+- CarConcept sports coupe base (forgen_car_coupe.glb.gz): © 2024 Darmstadt Graphics
+  Group GmbH (Eric Chadwick, model and textures), licensed under Creative Commons
+  Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/),
+  started from the public domain "Free Concept Car 004" by Unity Fan. All Khronos
+  and 3D Commerce trademark logos, license plate, steering emblem, and tire sidewall
+  text have been removed.
+- Black Sedan Car, Silver Crossover SUV, and Modern Fighter Jet from Mint
+  (https://mint.gg/free-3d-models/), CC0 1.0 Universal.
+
+Preview rendering dependency:
+- jpeg-js 0.4.4, BSD-3-Clause.

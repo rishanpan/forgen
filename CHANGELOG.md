@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 — 2026-12-31
+
+### Added
+- Bundled realistic PBR vehicle bases (`forgen_car_coupe.glb.gz`, `forgen_car_sedan.glb.gz`, `forgen_car_suv.glb.gz`) with trademark badges/plates stripped and dynamic paint clearcoat recoloring in `vehicle()`, keeping the procedural builder available via `procedural=1`.
+- Bundled realistic CC0 fighter jet base (`forgen_fighter_jet.glb.gz`) for `canyon_flight`.
+- Pure-TypeScript textured GLB software preview renderer (`packages/engine/src/glb_preview.ts`) so server preview PNGs render embedded GLB textures, glass transparency, and studio lighting instead of untextured clay.
+
+### Changed
+- Reworked `canyon_flight` to replace stacked procedural rock discs and tiny jets with continuous sculpted red-sandstone canyon walls, sedimentary strata ledges, Poly Haven talus boulders, and two prominent banking fighter jets with emissive afterburners.
+
 ## 0.2.1 — 2026-12-31
 
 ### Added

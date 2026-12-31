@@ -129,6 +129,7 @@ export function vehicle(
     ride: 0.125,
     radius: 0.35,
     spoiler: 1,
+    procedural: 0,
   };
   const tune = Object.fromEntries(
     Object.entries(coachwork).map(([k, [v]]) => [k, v]),
@@ -182,6 +183,37 @@ export function vehicle(
     v.spoiler > 1
   )
     throw Error("Incompatible wheelbase, tire, track or ride height in metres");
+  const paintRgb = finishes[color].split(",").map(Number) as [number, number, number];
+  if (v.procedural < 0.5) {
+    const asset = sedan
+      ? { file: "forgen_car_sedan.glb", baseL: 4.78, baseW: 2.04, baseH: 1.549 }
+      : tall
+        ? { file: "forgen_car_suv.glb", baseL: 4.66, baseW: 2.126, baseH: 1.772 }
+        : { file: "forgen_car_coupe.glb", baseL: 4.46, baseW: 2.602, baseH: 1.176 };
+    const targetL = asset.baseL * (b / 2.72);
+    const targetW = (sedan ? 1.88 : tall ? 1.96 : 2.06) * (t / 1.65);
+    const targetH = asset.baseH * (0.75 + 0.25 * (r / 0.35) + (h - 0.125) * 0.4);
+    const sx = targetL / asset.baseL;
+    const sy = targetW / asset.baseW;
+    const sz = targetH / asset.baseH;
+    const lines = [
+      'bundled_vehicle = load("' +
+        asset.file +
+        '") | scale' +
+        tuple(sx, sy, sz) +
+        ' | group("vehicle/frame")',
+    ];
+    return {
+      lines,
+      parents: new Map<string, string>(),
+      L: targetL * 0.5,
+      w: targetW * 0.5,
+      roof: targetH,
+      r,
+      bundled: true,
+      paintRgb,
+    };
+  }
   const d =
     level === "draft" ? 1 : level === "standard" ? 2 : level === "high" ? 3 : 4;
   // C6 front-engine coupe has a noticeably wider, lower, planted stance
@@ -1032,11 +1064,15 @@ export function vehicle(
         move(-0.405 * b, 0, top * 0.966),
       trim,
     );
-  return { lines, parents, L, w, roof, r };
+  return { lines, parents, L, w, roof, r, bundled: false, paintRgb };
 }
 export type Car = ReturnType<typeof vehicle>;
 export function verifyCar(car: Car, parts: ScultaObservation["parts"]) {
   const { L, w, roof, r } = car;
+  if (car.bundled) {
+    if (!parts.bundled_vehicle) throw Error("Missing vehicle component");
+    return "";
+  }
   if (!parts.body || [...car.parents.keys()].some((k) => !parts[k]))
     throw Error("Missing vehicle component");
   const assertions: string[] = [];

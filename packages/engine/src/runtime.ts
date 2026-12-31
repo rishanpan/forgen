@@ -19,6 +19,7 @@ import {
   restoreBundledMaterials,
 } from "./bundled_assets";
 import { prepareSimplifier } from "./bundled_lod";
+import { renderGlbToPng } from "./glb_preview";
 export interface Request {
   id: number;
   method:
@@ -75,6 +76,7 @@ export async function runtime(wasm: URL) {
   let s: ScultaSession = engine.createSession();
   registerBundledAssets(s, bundled);
   let terrain: ReturnType<typeof prepare>["terrain"];
+  let vehiclePaint: [number, number, number] | undefined;
   function run(r: Request) {
     switch (r.method) {
       case "init":
@@ -133,8 +135,10 @@ export async function runtime(wasm: URL) {
             if (prepared.car) {
               try {
                 const checks = verifyCar(prepared.car, o.parts);
-                const result = s.eval(checks, { strict: true });
-                if (!result.ok) throw Error(result.text);
+                if (checks.trim()) {
+                  const result = s.eval(checks, { strict: true });
+                  if (!result.ok) throw Error(result.text);
+                }
               } catch (e) {
                 s.tx("undo");
                 throw e;
@@ -145,6 +149,7 @@ export async function runtime(wasm: URL) {
               : Object.values(o.parts).reduce((n, p) => n + p.tris, 0);
             if (!r.budget || sceneTris <= r.budget) {
               terrain = prepared.terrain ?? terrain;
+              vehiclePaint = prepared.car?.paintRgb ?? (prepared.car ? undefined : vehiclePaint);
               return {
                 ...o,
                 sceneTris,
@@ -222,6 +227,7 @@ export async function runtime(wasm: URL) {
       case "tx":
         if (r.action === "reset") {
           terrain = undefined;
+          vehiclePaint = undefined;
           s.free();
           s = engine.createSession();
           registerBundledAssets(s, bundled);
@@ -231,17 +237,29 @@ export async function runtime(wasm: URL) {
       case "export": {
         const opts = r.options ?? {},
           fmt = r.format as ScultaExportFormat;
-        if (fmt === "png")
+        if (fmt === "png") {
+          try {
+            const rawGlb = opts.part
+              ? s.exportBytes("glb", opts)
+              : s.exportSceneBytes("glb");
+            const restoredGlb = restoreBundledMaterials(rawGlb, bundled, vehiclePaint);
+            const finalGlb = terrain ? colorize(restoredGlb, terrain) : restoredGlb;
+            const rendered = renderGlbToPng(finalGlb, opts);
+            if (rendered) return rendered;
+          } catch {
+            // Fall back to Sculta clay preview if GLB rasterization fails
+          }
           return s.exportViewPngBytes({
             ...opts,
             scene: !opts.part,
             labels: opts.view === "quad",
           });
+        }
         const b = opts.part
           ? s.exportBytes(fmt, opts)
           : s.exportSceneBytes(fmt);
         if (fmt !== "glb") return b;
-        const restored = restoreBundledMaterials(b, bundled);
+        const restored = restoreBundledMaterials(b, bundled, vehiclePaint);
         return terrain ? colorize(restored, terrain) : restored;
       }
     }

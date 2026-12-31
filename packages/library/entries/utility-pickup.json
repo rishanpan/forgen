@@ -67,15 +67,15 @@
   ],
   "preview": "previews/utility-pickup.png",
   "stats": {
-    "faces": 162568,
-    "tris": 293824,
-    "watertight": true,
+    "faces": 15798,
+    "tris": 15798,
+    "watertight": false,
     "size": [
-      5.212256330540525,
-      2.4470169999999998,
-      2.159614878912376
+      5.756470317509079,
+      2.1502816106369735,
+      1.9432244745245695
     ],
-    "parts": 103
+    "parts": 1
   },
   "units": "m"
 }

@@ -158,7 +158,7 @@ it("writes 16-bit grayscale heights, little endian RAW, eight normalized layers 
 it("builds a closed, grounded Ultra car, rejects detached parts and respects game budgets", async () => {
   const s = await createSession({ detail: "ultra", timeoutMs: 160000 });
   try {
-    const code = source("scarlet-midship");
+    const code = source("scarlet-midship").replace("vehicle(", "vehicle(procedural=1,");
     const car = await evalScript(s, code, "m", "ultra", 500000);
     const stats = summarize(car);
     expect(stats.tris).toBeGreaterThanOrEqual(150000);

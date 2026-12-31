@@ -45,15 +45,15 @@
   ],
   "preview": "previews/blue-sedan.png",
   "stats": {
-    "faces": 167992,
-    "tris": 299812,
-    "watertight": true,
+    "faces": 15800,
+    "tris": 15800,
+    "watertight": false,
     "size": [
-      4.570140158302808,
-      2.206695,
-      1.4550736771203212
+      4.78000020980835,
+      1.8796147413044453,
+      1.5491516590118408
     ],
-    "parts": 103
+    "parts": 1
   },
   "units": "m"
 }

@@ -108,15 +108,15 @@
     ],
     "preview": "previews/amber-roadster.png",
     "stats": {
-      "faces": 167536,
-      "tris": 298224,
-      "watertight": true,
+      "faces": 139098,
+      "tris": 139098,
+      "watertight": false,
       "size": [
-        4.136017863542647,
-        2.119101,
-        1.0835066098563026
+        4.181250035762787,
+        1.9852366549867628,
+        1.1544488529896737
       ],
-      "parts": 98
+      "parts": 1
     },
     "units": "m"
   },
@@ -425,15 +425,15 @@
     ],
     "preview": "previews/blue-sedan.png",
     "stats": {
-      "faces": 167992,
-      "tris": 299812,
-      "watertight": true,
+      "faces": 15800,
+      "tris": 15800,
+      "watertight": false,
       "size": [
-        4.570140158302808,
-        2.206695,
-        1.4550736771203212
+        4.78000020980835,
+        1.8796147413044453,
+        1.5491516590118408
       ],
-      "parts": 103
+      "parts": 1
     },
     "units": "m"
   },
@@ -1586,15 +1586,15 @@
     ],
     "preview": "previews/cobalt-tourer.png",
     "stats": {
-      "faces": 168150,
-      "tris": 299816,
-      "watertight": true,
+      "faces": 139098,
+      "tris": 139098,
+      "watertight": false,
       "size": [
-        4.843001305682888,
-        2.261722,
-        1.30944721075233
+        4.820735545232391,
+        2.1100944731768134,
+        1.1914073766875268
       ],
-      "parts": 103
+      "parts": 1
     },
     "units": "m"
   },
@@ -4217,15 +4217,15 @@
     ],
     "preview": "previews/red-stingray.png",
     "stats": {
-      "faces": 170960,
-      "tris": 305076,
-      "watertight": true,
+      "faces": 139098,
+      "tris": 139098,
+      "watertight": false,
       "size": [
-        4.54875,
-        2.1518596,
-        1.1766486771203208
+        4.460000038146973,
+        2.060151397944617,
+        1.1759519577026367
       ],
-      "parts": 114
+      "parts": 1
     },
     "units": "m"
   },
@@ -4497,15 +4497,15 @@
     ],
     "preview": "previews/scarlet-midship.png",
     "stats": {
-      "faces": 168358,
-      "tris": 300088,
-      "watertight": true,
+      "faces": 139098,
+      "tris": 139098,
+      "watertight": false,
       "size": [
-        4.570140158302808,
-        2.206695,
-        1.2730736771203213
+        4.460000038146973,
+        2.060151397944617,
+        1.1759519577026367
       ],
-      "parts": 106
+      "parts": 1
     },
     "units": "m"
   },
@@ -4715,15 +4715,15 @@
     ],
     "preview": "previews/silver-suv.png",
     "stats": {
-      "faces": 166820,
-      "tris": 297656,
-      "watertight": true,
+      "faces": 15798,
+      "tris": 15798,
+      "watertight": false,
       "size": [
-        4.588194428510205,
-        2.206695,
-        1.8435736771203213
+        4.659999847412109,
+        1.9602014988025904,
+        1.7716295719146729
       ],
-      "parts": 102
+      "parts": 1
     },
     "units": "m"
   },
@@ -5192,15 +5192,15 @@
     ],
     "preview": "previews/sunset-run.png",
     "stats": {
-      "faces": 192150,
-      "tris": 242492,
-      "watertight": true,
+      "faces": 404158,
+      "tris": 405572,
+      "watertight": false,
       "size": [
-        110,
-        212.71294,
-        46.834171500000004
+        92,
+        108,
+        37.46417
       ],
-      "parts": 317
+      "parts": 15
     },
     "units": "m"
   },
@@ -5769,15 +5769,15 @@
     ],
     "preview": "previews/utility-pickup.png",
     "stats": {
-      "faces": 162568,
-      "tris": 293824,
-      "watertight": true,
+      "faces": 15798,
+      "tris": 15798,
+      "watertight": false,
       "size": [
-        5.212256330540525,
-        2.4470169999999998,
-        2.159614878912376
+        5.756470317509079,
+        2.1502816106369735,
+        1.9432244745245695
       ],
-      "parts": 103
+      "parts": 1
     },
     "units": "m"
   },

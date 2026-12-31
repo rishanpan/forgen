@@ -45,15 +45,15 @@
   ],
   "preview": "previews/silver-suv.png",
   "stats": {
-    "faces": 166820,
-    "tris": 297656,
-    "watertight": true,
+    "faces": 15798,
+    "tris": 15798,
+    "watertight": false,
     "size": [
-      4.588194428510205,
-      2.206695,
-      1.8435736771203213
+      4.659999847412109,
+      1.9602014988025904,
+      1.7716295719146729
     ],
-    "parts": 102
+    "parts": 1
   },
   "units": "m"
 }

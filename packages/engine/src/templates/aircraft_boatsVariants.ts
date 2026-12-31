@@ -293,88 +293,113 @@ export const aircraftBoatsVariants = [
       "jets in a canyon",
     ],
     (k, p) => {
-      jet(k, -5, 0, 7, -18);
-      jet(k, 7, 14, 10, 23);
-      k.box("river_water", "water", [110, 210, 2], [0, 0, -1], 0.06);
-      for (const s of [-1, 1]) {
-        const n = 10 + 3 * k.q;
-        for (let j = 0; j < 11; j++) {
-          const cx = s * (31 + 5 * Math.sin(j * 0.96) + k.rand() * 3),
-            cy = -85 + j * 17,
-            height = 23 + 19 * k.rand();
-          const rows = Array.from({ length: n }, (_, i) => {
-            const u = i / (n - 1),
-              z = height * u - 2;
-            const profile: Vec2[] = Array.from({ length: n }, (_, t) => {
-              const a = (2 * Math.PI * t) / n,
-                x = Math.cos(a),
-                y = Math.sin(a);
-              const r =
-                (1.2 -
-                  u * 0.42 +
-                  0.047 * Math.sin(z * 1.87) +
-                  0.28 * fbm3(4 * x, 4 * y, z * 0.21, 4, p.seed + j)) *
-                (i === n - 1 ? 0.81 : 1);
-              return [x * r * (10 + 2 * Math.cos(j)), y * r * 17];
-            });
-            return { pos: z, profile };
-          });
+      const worldXform =
+        scale(
+          p.size * p.widthScale,
+          p.size * p.depthScale,
+          p.size * p.heightScale,
+        ) +
+        rot(0, 0, p.yaw) +
+        move(p.x, p.y, p.z);
+      const addBundled = (name: string, expr: string) => {
+        k.sb.part("bundled_" + name, expr + worldXform);
+      };
+
+      // Two prominent realistic CC0 fighter jets banking dynamically through the upper gorge
+      const jetPlacements: [number, number, number, number, number, number][] = [
+        [-5.5, -10, 17.5, 5, -24, 8],
+        [7.5, 13, 21.5, 7, 26, -10],
+      ];
+      for (const [idx, [jx, jy, jz, pitch, bank, yaw]] of jetPlacements.entries()) {
+        const jScale = 1.55;
+        addBundled(
+          "fighter_jet_" + idx,
+          'load("forgen_fighter_jet.glb")' +
+            scale(jScale, jScale, jScale) +
+            rot(pitch, bank, yaw) +
+            move(jx, jy, jz),
+        );
+        for (const side of [-1, 1]) {
           k.part(
-            "canyon_rock",
-            j % 3 ? "terracotta" : "brick",
-            loftRaw(rows, "z", { smoothAngle: 18 }) + move(cx, cy, 0),
+            "afterburner_" + idx + "_" + (side > 0 ? "r" : "l"),
+            "emissiveAmber",
+            "cone(0.58,0.06,3.8,segs=16) | rot(90,0,0)" +
+              move(side * 1.25, -12.6, -0.15) +
+              rot(pitch, bank, yaw) +
+              move(jx, jy, jz),
           );
-          for (let t = 0; t <= k.q; t++) {
-            const d = t === 0 ? 4 : 0.52 + 1.37 * k.rand();
-            const ico =
-              t === 0 && k.q >= 1
-                ? 'sculpt("scree' +
-                  (k.q === 1 ? "L" : k.q === 2 ? "M" : "H") +
-                  '") | smooth(32) | move(0,0,-.44)'
-                : "icosphere(1,subdiv=" +
-                  (t === 0 ? 1 + Math.floor(k.q / 2) : 1) +
-                  ') | deform("noise",amount=.26,scale=2.8,seed=' +
-                  (p.seed + j * 10 + t) +
-                  ")";
-            k.part(
-              "boulder",
-              t % 3 === 0 ? "rock" : "brick",
-              ico +
-                scale(1.14 * d, 1.48 * d, 0.83 * d) +
-                rot(7, 25, j * 31) +
-                move(
-                  cx - s * (12 + 5 * k.rand()),
-                  cy + 14 * (k.rand() - 0.5),
-                  -0.12 * d,
-                ),
-            );
+        }
+      }
+
+      // River water surface + sandy riverbed floor
+      k.box("river_water", "water", [88, 108, 1.4], [0, 0, -0.7], 0.05);
+
+      // Continuous sculpted red-sandstone canyon walls lofted longitudinally along Y
+      // with S-curve river meander, sedimentary strata terraces, gullies and talus aprons
+      const slices = 18 + k.q * 8;
+      const canyonLen = 104;
+      const meanderAt = (y: number) =>
+        5.2 * Math.sin((y / canyonLen) * Math.PI * 1.85 + p.seed * 0.17) +
+        2.1 * Math.cos((y / canyonLen) * Math.PI * 3.1);
+
+      for (const s of [-1, 1]) {
+        const sideTag = s < 0 ? "west" : "east";
+        const rows = Array.from({ length: slices }, (_, i) => {
+          const u = i / (slices - 1);
+          const y = -canyonLen / 2 + u * canyonLen;
+          const m = meanderAt(y);
+          const gully = fbm3(s * 1.7, y * 0.048, 0.5, 4, p.seed + (s > 0 ? 19 : 3));
+          const rimH = 26 + 11 * Math.max(0, 0.5 + 0.5 * gully) + 3.5 * Math.sin(u * Math.PI);
+          const innerEdge = m + s * (16.5 + 4.8 * gully);
+          const outerEdge = s * 46;
+          // Closed cross-section in XZ plane: inner talus -> terraced sandstone cliffs -> rim -> outer plateau -> base
+          const pts: Vec2[] = [];
+          const steps = 11;
+          for (let j = 0; j <= steps; j++) {
+            const t = j / steps; // 0 = river talus, 1 = canyon rim
+            // Sedimentary strata ledges via stepped cosine + fBm erosion
+            const strata = 0.85 * Math.sin(t * Math.PI * 7.5 + gully * 2.1);
+            const erosion = 2.6 * fbm3(t * 2.4, y * 0.065, s * 3.1, 3, p.seed + 71);
+            // Concave talus at bottom (t < 0.25), steep stepped cliff wall (0.25..0.88), rounded rim
+            const retreat = t < 0.25
+              ? t * 18.0
+              : 4.5 + Math.pow((t - 0.25) / 0.75, 1.35) * 14.0 + strata + erosion;
+            const x = innerEdge + s * retreat;
+            const z = -1.6 + t * rimH + (t > 0.15 && t < 0.9 ? 0.55 * Math.sin(t * Math.PI * 8) : 0);
+            pts.push([x, z]);
           }
-          if (k.q >= 2 && (j === 5 || j === 7)) {
-            k.part(
-              "rock_face",
-              "terracotta",
-              'sculpt("cliff' +
-                (k.q > 2 ? "M" : "L") +
-                '") | smooth(34)' +
-                scale(24, 15, 23) +
-                rot(0, 0, -s * 90) +
-                move(cx - s * 7, cy, -3),
-            );
-          }
-          if (k.q > 1)
-            for (let h = 0; h < k.q * 2; h++) {
-              const z = height * (0.12 + 0.096 * h + 0.043 * k.rand());
-              k.part(
-                "ledge",
-                "brick",
-                'icosphere(1,subdiv=2) | deform("noise",amount=.173,scale=2.1,seed=' +
-                  (p.seed + j + h) +
-                  ")" +
-                  scale(4.8, 6 + 5 * k.rand(), 0.75 + 1.14 * k.rand()) +
-                  rot(0, 3, ((j * 8) % 19) - 9) +
-                  move(cx - s * (8.5 - (3 * h) / 8), cy + 6 * k.rand() - 3, z),
-              );
-            }
+          // Rim plateau to outer edge and down to solid base
+          pts.push([outerEdge, rimH * 0.94 + 2.0 * gully]);
+          pts.push([outerEdge, -1.6]);
+          if (s < 0) pts.reverse();
+          return { pos: y, profile: pts };
+        });
+        k.part(
+          "canyon_wall_" + sideTag,
+          s < 0 ? "terracotta" : "brick",
+          loftRaw(rows, "y", { smoothAngle: 28 }),
+        );
+
+        // Photoscanned Poly Haven CC0 talus boulders along the waterline
+        const boulderCount = k.q === 0 ? 2 : 3;
+        for (let b = 0; b < boulderCount; b++) {
+          const u = (b + 0.45) / boulderCount;
+          const by = -42 + u * 84;
+          const bx = meanderAt(by) + s * (17.5 + 2.5 * k.rand());
+          const bFile =
+            b % 2 === 0
+              ? "forgen_rock_namaqualand_boulder_02.glb"
+              : "forgen_rock_boulder_01.glb";
+          const bs = 2.4 + 1.8 * k.rand();
+          addBundled(
+            "canyon_talus_" + sideTag + "_" + b,
+            'load("' +
+              bFile +
+              '")' +
+              scale(bs, bs * (0.85 + 0.3 * k.rand()), bs * (0.75 + 0.35 * k.rand())) +
+              rot(0, 0, k.rand() * 360) +
+              move(bx, by, -0.9),
+          );
         }
       }
     },

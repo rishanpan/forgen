@@ -67,15 +67,15 @@
   ],
   "preview": "previews/scarlet-midship.png",
   "stats": {
-    "faces": 168358,
-    "tris": 300088,
-    "watertight": true,
+    "faces": 139098,
+    "tris": 139098,
+    "watertight": false,
     "size": [
-      4.570140158302808,
-      2.206695,
-      1.2730736771203213
+      4.460000038146973,
+      2.060151397944617,
+      1.1759519577026367
     ],
-    "parts": 106
+    "parts": 1
   },
   "units": "m"
 }

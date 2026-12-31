@@ -67,15 +67,15 @@
   ],
   "preview": "previews/cobalt-tourer.png",
   "stats": {
-    "faces": 168150,
-    "tris": 299816,
-    "watertight": true,
+    "faces": 139098,
+    "tris": 139098,
+    "watertight": false,
     "size": [
-      4.843001305682888,
-      2.261722,
-      1.30944721075233
+      4.820735545232391,
+      2.1100944731768134,
+      1.1914073766875268
     ],
-    "parts": 103
+    "parts": 1
   },
   "units": "m"
 }

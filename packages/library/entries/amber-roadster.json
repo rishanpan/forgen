@@ -67,15 +67,15 @@
   ],
   "preview": "previews/amber-roadster.png",
   "stats": {
-    "faces": 167536,
-    "tris": 298224,
-    "watertight": true,
+    "faces": 139098,
+    "tris": 139098,
+    "watertight": false,
     "size": [
-      4.136017863542647,
-      2.119101,
-      1.0835066098563026
+      4.181250035762787,
+      1.9852366549867628,
+      1.1544488529896737
     ],
-    "parts": 98
+    "parts": 1
   },
   "units": "m"
 }

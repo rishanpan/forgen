@@ -1,4 +1,4 @@
-// Bundled CC0 base meshes live as gzip-compressed GLB files in packages/engine/assets/bundled
+// Bundled CC0 / CC-BY base meshes live as gzip-compressed GLB files in packages/engine/assets/bundled
 // (copied to dist/bundled and apps/web/public/bundled). Keys are listed in bundled_assets.ts.
 // See THIRD_PARTY_ASSETS.md and NOTICE for sources and licenses.
 export const BUNDLED_MESH_FILES: readonly string[] = [
@@ -20,4 +20,8 @@ export const BUNDLED_MESH_FILES: readonly string[] = [
   "forgen_rock_namaqualand_cliff_01.glb",
   "forgen_rock_namaqualand_cliff_02.glb",
   "forgen_rock_mountainside.glb",
+  "forgen_car_coupe.glb",
+  "forgen_car_sedan.glb",
+  "forgen_car_suv.glb",
+  "forgen_fighter_jet.glb",
 ];

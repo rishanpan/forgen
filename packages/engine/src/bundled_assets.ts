@@ -68,11 +68,15 @@ const LOD_RATIOS: Record<string, Record<Detail, number>> = {
   animal: { draft: 0.1, standard: 0.22, high: 0.4, ultra: 0.65, extreme: 1 },
   human: { draft: 0.25, standard: 0.45, high: 0.65, ultra: 0.85, extreme: 1 },
   rock: { draft: 0.08, standard: 0.18, high: 0.35, ultra: 0.65, extreme: 1 },
+  vehicle: { draft: 0.16, standard: 0.35, high: 0.55, ultra: 0.8, extreme: 1 },
+  aircraft: { draft: 0.3, standard: 0.55, high: 0.8, ultra: 1, extreme: 1 },
 };
 
 function lodKind(name: string): keyof typeof LOD_RATIOS {
   if (name.startsWith("forgen_rock_")) return "rock";
   if (name.startsWith("forgen_human_")) return "human";
+  if (name.startsWith("forgen_car_")) return "vehicle";
+  if (name.startsWith("forgen_fighter_")) return "aircraft";
   return "animal";
 }
 
@@ -208,6 +212,7 @@ function indexMaterials(assets: Map<string, Uint8Array>) {
 export function restoreBundledMaterials(
   bytes: Uint8Array,
   assets: Map<string, Uint8Array>,
+  paintRgb?: [number, number, number],
 ): Uint8Array {
   const g = splitGlb(bytes);
   if (!g || !Array.isArray(g.doc.materials)) return bytes;
@@ -261,6 +266,45 @@ export function restoreBundledMaterials(
       changed = true;
     }
     if (sm.doubleSided) m.doubleSided = true;
+    const spbr = sm.pbrMetallicRoughness;
+    if (spbr) {
+      m.pbrMetallicRoughness ??= {};
+      if (!spbr.baseColorTexture && spbr.baseColorFactor) {
+        m.pbrMetallicRoughness.baseColorFactor = [...spbr.baseColorFactor];
+        changed = true;
+      }
+      if (spbr.metallicFactor !== undefined) {
+        m.pbrMetallicRoughness.metallicFactor = spbr.metallicFactor;
+        changed = true;
+      }
+      if (spbr.roughnessFactor !== undefined) {
+        m.pbrMetallicRoughness.roughnessFactor = spbr.roughnessFactor;
+        changed = true;
+      }
+    }
+    if (paintRgb && m.name === "bundled_car_coupe_paint") {
+      m.pbrMetallicRoughness ??= {};
+      m.pbrMetallicRoughness.baseColorFactor = [paintRgb[0], paintRgb[1], paintRgb[2], 1];
+      m.pbrMetallicRoughness.metallicFactor = 0.55;
+      m.pbrMetallicRoughness.roughnessFactor = 0.14;
+      m.extensions ??= {};
+      m.extensions.KHR_materials_clearcoat = { clearcoatFactor: 0.85, clearcoatRoughnessFactor: 0.08 };
+      doc.extensionsUsed ??= [];
+      if (!doc.extensionsUsed.includes("KHR_materials_clearcoat"))
+        doc.extensionsUsed.push("KHR_materials_clearcoat");
+      changed = true;
+    } else if (paintRgb && (m.name === "bundled_car_sedan_body" || m.name === "bundled_car_suv_body")) {
+      m.pbrMetallicRoughness ??= {};
+      // Subtle tint that preserves realistic baked grille/headlight/tire detail
+      const mix = 0.35;
+      m.pbrMetallicRoughness.baseColorFactor = [
+        1 - mix + mix * Math.min(1, paintRgb[0] * 1.15),
+        1 - mix + mix * Math.min(1, paintRgb[1] * 1.15),
+        1 - mix + mix * Math.min(1, paintRgb[2] * 1.15),
+        1,
+      ];
+      changed = true;
+    }
     if (sm.normalTexture && !m.normalTexture) {
       m.normalTexture = { ...sm.normalTexture, index: copyTexture(s, sm.normalTexture.index) };
       changed = true;
