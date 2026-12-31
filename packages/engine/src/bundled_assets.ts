@@ -320,6 +320,23 @@ export function restoreBundledMaterials(
       changed = true;
     }
   }
+  // Loaders ignore texture transforms unless the file declares the extension.
+  // Without it, the coupe's enlarged paint grain appears as white speckles.
+  const hasTextureTransform = (value: unknown): boolean => {
+    if (!value || typeof value !== "object") return false;
+    if (Array.isArray(value)) return value.some(hasTextureTransform);
+    const obj = value as GDoc;
+    if (obj.extensions?.KHR_texture_transform) return true;
+    return Object.values(obj).some(hasTextureTransform);
+  };
+  if (
+    !doc.extensionsUsed?.includes("KHR_texture_transform") &&
+    mats.some(hasTextureTransform)
+  ) {
+    doc.extensionsUsed ??= [];
+    doc.extensionsUsed.push("KHR_texture_transform");
+    changed = true;
+  }
   if (!changed) return bytes;
   const bin = new Uint8Array(baseLen + extraLen);
   bin.set(g.bin.subarray(0, Math.min(g.bin.length, baseLen)));

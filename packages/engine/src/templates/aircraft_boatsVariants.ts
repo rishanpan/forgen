@@ -302,7 +302,7 @@ export const aircraftBoatsVariants = [
         rot(0, 0, p.yaw) +
         move(p.x, p.y, p.z);
       const addBundled = (name: string, expr: string) => {
-        k.sb.part("bundled_" + name, expr + worldXform);
+        k.sb.part("bundled_" + name, expr + worldXform, { autoMat: false });
       };
 
       // Two prominent realistic CC0 fighter jets banking dynamically through the upper gorge
