@@ -69,12 +69,14 @@ export async function evaluate(
     (kind !== "landscape" || !/^\s*landscape\s*\(/m.test(script))
   )
     throw new Problem(422, "Extreme requires a landscape directive.");
+  const hdBundled = /\b(?:hd_vehicle|hd_animal|hd_character|canyon_flight)\s*\(/.test(script);
+  const triBudget = hdBundled ? Math.max(quality[detail].tris, 360000) : quality[detail].tris;
   const o = await evalScript(
     s,
     script,
     draft.units ?? "m",
     detail,
-    quality[detail].tris,
+    triBudget,
   );
   if (!o.ok) throw new Problem(422, quad ? o.text : o.text.slice(0, 4096));
   let stats, parameters;
