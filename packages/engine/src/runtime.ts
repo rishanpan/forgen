@@ -18,6 +18,7 @@ import {
   acceptBundledSolids,
   restoreBundledMaterials,
 } from "./bundled_assets";
+import { extractHdCustomization, type HdCustomization } from "./hd_customize";
 import { applyCanyonMaterials, canyonTextures } from "./canyon_materials";
 import { prepareSimplifier } from "./bundled_lod";
 import { renderGlbToPng } from "./glb_preview";
@@ -79,7 +80,10 @@ export async function runtime(wasm: URL) {
   registerBundledAssets(s, bundled);
   let terrain: ReturnType<typeof prepare>["terrain"];
   let vehiclePaint: [number, number, number] | undefined;
-  function run(r: Request) {
+  let hdCustom: HdCustomization | undefined;
+  let loadedFiles: string[] = [];
+
+  async function run(r: Request) {
     switch (r.method) {
       case "init":
         return true;
@@ -98,6 +102,7 @@ export async function runtime(wasm: URL) {
               (k, b) => s.insertAsset(k, b),
             );
             map = prepared.map;
+            const nextHdCustom = extractHdCustomization(prepared.script);
             const expanded = expand(prepared.script);
             prefix = expanded.prefix + 1;
             const scaled = expanded.script.replace(
@@ -112,11 +117,12 @@ export async function runtime(wasm: URL) {
                     )
                   : all,
             );
-            const lod = applyBundledLod(
+            const lod = await applyBundledLod(
               scaled,
               levels[Math.max(0, index)],
               bundled,
               (k, b) => s.insertAsset(k, b),
+              nextHdCustom,
             );
             const o = acceptBundledSolids(
               observation(
@@ -151,7 +157,10 @@ export async function runtime(wasm: URL) {
               : Object.values(o.parts).reduce((n, p) => n + p.tris, 0);
             if (!r.budget || sceneTris <= r.budget) {
               terrain = prepared.terrain ?? terrain;
-              vehiclePaint = prepared.car?.paintRgb ?? (prepared.car ? undefined : vehiclePaint);
+              vehiclePaint =
+                prepared.car?.paintRgb ?? (prepared.car ? undefined : vehiclePaint);
+              hdCustom = nextHdCustom ?? (lod.bundled ? hdCustom : undefined);
+              loadedFiles = lod.loadedFiles;
               return {
                 ...o,
                 sceneTris,
@@ -181,7 +190,6 @@ export async function runtime(wasm: URL) {
         }
       }
       case "convertInstances": {
-        // Binary STL already contains baked instances. Scale positions in place.
         if (r.format === "stl") {
           const bytes = s.exportSceneBytes("stl");
           const metres: Record<string, number> = {
@@ -230,6 +238,8 @@ export async function runtime(wasm: URL) {
         if (r.action === "reset") {
           terrain = undefined;
           vehiclePaint = undefined;
+          hdCustom = undefined;
+          loadedFiles = [];
           s.free();
           s = engine.createSession();
           registerBundledAssets(s, bundled);
@@ -245,7 +255,7 @@ export async function runtime(wasm: URL) {
               ? s.exportBytes("glb", opts)
               : s.exportSceneBytes("glb");
             const restoredGlb = applyCanyonMaterials(
-              restoreBundledMaterials(rawGlb, bundled, vehiclePaint),
+              restoreBundledMaterials(rawGlb, bundled, vehiclePaint, hdCustom, loadedFiles),
               canyonTex,
             );
             const finalGlb = terrain ? colorize(restoredGlb, terrain) : restoredGlb;
@@ -265,16 +275,16 @@ export async function runtime(wasm: URL) {
           : s.exportSceneBytes(fmt);
         if (fmt !== "glb") return b;
         const restored = applyCanyonMaterials(
-          restoreBundledMaterials(b, bundled, vehiclePaint),
+          restoreBundledMaterials(b, bundled, vehiclePaint, hdCustom, loadedFiles),
           canyonTex,
         );
         return terrain ? colorize(restored, terrain) : restored;
       }
     }
   }
-  return (r: Request): Response => {
+  return async (r: Request): Promise<Response> => {
     try {
-      const value = run(r);
+      const value = await run(r);
       if (
         (value instanceof Uint8Array
           ? value.byteLength

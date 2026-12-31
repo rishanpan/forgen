@@ -32,6 +32,9 @@ const STOPWORDS = new Set([
 
 // High-detail bundled photogrammetry / dressed scans preferred over legacy procedural variants
 const PREFERRED_SCANS = new Set([
+  "hd_vehicle",
+  "hd_animal",
+  "hd_character",
   "humanoid_base",
   "quadruped_horse",
   "quadruped_dog",
@@ -65,6 +68,22 @@ const AUTOMOTIVE_RE =
 export function isAutomotivePrompt(prompt: string): boolean {
   return AUTOMOTIVE_RE.test(prompt);
 }
+const HD_VEHICLE_RE =
+  /\b(?:pickup(?:\s+truck)?|hilux|sports?\s+coupe|coupe|bmw|m2|luxury\s+sedan|sedan|audi|a8|compact\s+suv|suv|crossover|karoq|mini\s+cooper|mini\s+hatch|hatchback|parking\s+lot|convoy)\b/i;
+const CORVETTE_ONLY_RE = /\b(?:corvette|stingray|ferrari|lamborghini|porsche|hypercar)\b/i;
+const SCENE_CUE_RE = /\b(?:canyon|gorge|snowy\s+forest|winter\s+forest|forest|woods|parking\s+lot|road|highway|meadow|plaza)\b/i;
+const HD_ANIMAL_RE =
+  /\b(?:husky|siberian\s+husky|german\s+shepherd|shepherd|labrador|golden\s+retriever|wolf|wolves|arctic\s+wolf|gr[ae]y\s+wolf|stag|deer|red\s+deer|buck|elk|fox|red\s+fox|cat|maine\s+coon|kitten|rat|street\s+rat|wolf\s+pack)\b/i;
+const HD_CHAR_ROLE_RE =
+  /\b(?:police\s+officer|police|policeman|cop|officer|security\s+guard|business\s*woman|executive\s+woman|construction\s+worker|builder|hard\s+hat|business\s*man|man\s+in\s+(?:a\s+)?suit|woman\s+in\s+(?:a\s+)?jacket|man\s+in\s+(?:a\s+)?vest)\b/i;
+
+function isHdVehiclePrompt(prompt: string): boolean {
+  if (CORVETTE_ONLY_RE.test(prompt) && !SCENE_CUE_RE.test(prompt) && !/\b(?:parking|convoy|two|three|four|five|six|\d+)\b/i.test(prompt)) {
+    return false;
+  }
+  return HD_VEHICLE_RE.test(prompt) || (isAutomotivePrompt(prompt) && (SCENE_CUE_RE.test(prompt) || /\b(?:parking|convoy|multiple|several|fleet)\b/i.test(prompt)));
+}
+
 
 function normalize(text: string): string {
   return text
@@ -230,6 +249,9 @@ export function rankTemplatesBM25(
       if (tpl.id === "quadruped_horse" && wantsHorse) qualityAdj += 4.5;
       if (tpl.id === "quadruped_dog" && wantsDog) qualityAdj += 3.5;
       if (tpl.id === "bird" && wantsBird) qualityAdj += 3.5;
+      if (tpl.id === "hd_animal" && HD_ANIMAL_RE.test(prompt)) qualityAdj += 18.0;
+      if (tpl.id === "hd_character" && HD_CHAR_ROLE_RE.test(prompt)) qualityAdj += 22.0;
+      if (tpl.id === "hd_vehicle" && isHdVehiclePrompt(prompt)) qualityAdj += 22.0;
     }
     if (LEGACY_VARIANTS.has(tpl.id) && !wantsSculpture && !wantsCompact) {
       qualityAdj -= 2.5;
@@ -245,7 +267,7 @@ export function rankTemplatesBM25(
     }
 
     const total = bm25 + phraseBonus + synergy + qualityAdj;
-    if ((bm25 > 0 || (tpl.id === "humanoid_base" && wantsPerson)) && total > 0) {
+    if ((bm25 > 0 || (tpl.id === "humanoid_base" && wantsPerson) || (tpl.id === "hd_animal" && HD_ANIMAL_RE.test(prompt)) || (tpl.id === "hd_character" && HD_CHAR_ROLE_RE.test(prompt)) || (tpl.id === "hd_vehicle" && isHdVehiclePrompt(prompt))) && total > 0) {
       results.push({
         template: tpl,
         score: +total.toFixed(3),
@@ -271,7 +293,9 @@ function inferParamOverrides(
   const out: Record<string, string | boolean | number> = {};
   const lower = prompt.toLowerCase();
 
+  const SKIP_GENERIC_ENUM = new Set(["paint","wheel_color","trim_color","fur_color","top_color","bottom_color","model","species","character","pose","scene","formation"]);
   for (const [key, spec] of Object.entries(tpl.params)) {
+    if (tpl.id.startsWith("hd_") && SKIP_GENERIC_ENUM.has(key)) continue;
     if (spec.type === "enum") {
       // Exact option word match in prompt
       for (const opt of spec.options) {
@@ -315,6 +339,100 @@ function inferParamOverrides(
     else if (/\bparrot\b/.test(lower)) out.species_style = "parrot";
     else if (/\beagle\b|\bhawk\b|\bfalcon\b/.test(lower))
       out.species_style = "eagle";
+  } else if (tpl.id === "hd_vehicle") {
+    if (/\b(?:pickup|truck|hilux)\b/.test(lower)) out.model = "pickup";
+    else if (/\b(?:mini\s+cooper|mini\b)/.test(lower)) out.model = "mini";
+    else if (/\b(?:hatchback|hatch)\b/.test(lower)) out.model = "hatchback";
+    else if (/\b(?:suv|crossover|jeep|karoq|4x4)\b/.test(lower)) out.model = "suv";
+    else if (/\b(?:sedan|audi|a8|saloon)\b/.test(lower)) out.model = "sedan";
+    else if (/\b(?:concept|supercar|hypercar|corvette|stingray|roadster)\b/.test(lower)) out.model = "concept";
+    else if (/\b(?:coupe|sports?\s+car|bmw|m2)\b/.test(lower)) out.model = "coupe";
+    const colM = /\b(red|crimson|blue|cobalt|navy|green|forest|black|white|silver|gray|grey|yellow|orange|gold|burgundy|purple|teal|charcoal|bronze)\b/.exec(lower);
+    if (colM) out.paint = colM[1] === "grey" ? "gray" : colM[1];
+    if (/\b(?:gold|bronze|black|silver|chrome|white)\s+(?:wheels?|rims?)\b/.test(lower)) {
+      const wm = /\b(gold|bronze|black|silver|chrome|white)\s+(?:wheels?|rims?)\b/.exec(lower);
+      if (wm) out.wheel_color = wm[1];
+    }
+    if (/\bparking\s+lot\b/.test(lower)) {
+      out.count = 6;
+      out.formation = "parking";
+      out.scene = "parking_lot";
+    } else if (/\bconvoy\b/.test(lower)) {
+      out.count = 3;
+      out.formation = "line";
+    }
+    const cntM = /\b(two|three|four|five|six|2|3|4|5|6)\s+(?:cars?|trucks?|pickups?|coupes?|sedans?|suvs?|vehicles?)\b/.exec(lower);
+    if (cntM) {
+      const map: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6 };
+      out.count = map[cntM[1]] ?? Number(cntM[1]);
+      if (!out.formation) out.formation = "line";
+    }
+    if (/\bcanyon|gorge|sandstone\b/.test(lower)) out.scene = "canyon";
+    else if (/\bsnowy\s+forest|winter\s+forest|snow\b/.test(lower)) out.scene = "snowy_forest";
+    else if (/\bforest|woods\b/.test(lower)) out.scene = "forest";
+    else if (/\broad|highway|street\b/.test(lower) && !out.scene) out.scene = "road";
+    else if (/\bmeadow|field\b/.test(lower)) out.scene = "meadow";
+  } else if (tpl.id === "hd_animal") {
+    if (/\bhusky\b/.test(lower)) out.species = "husky";
+    else if (/\bgerman\s+shepherd|shepherd\b/.test(lower)) out.species = "german_shepherd";
+    else if (/\blabrador|\blab\b/.test(lower)) out.species = "labrador";
+    else if (/\bgolden\s+retriever\b/.test(lower)) out.species = "golden_retriever";
+    else if (/\bgr[ae]y\s+wolf|timber\s+wolf\b/.test(lower)) out.species = "gray_wolf";
+    else if (/\b(?:arctic\s+wolf|snow\s+wolf|white\s+wolf|wolf|wolves)\b/.test(lower)) out.species = "arctic_wolf";
+    else if (/\b(?:stag|deer|buck|elk)\b/.test(lower)) out.species = "red_deer_stag";
+    else if (/\bfox\b/.test(lower)) out.species = "red_fox";
+    else if (/\b(?:cat|maine\s+coon|kitten)\b/.test(lower)) out.species = "maine_coon_cat";
+    else if (/\barabian\b/.test(lower)) out.species = "arabian_horse";
+    else if (/\bhorse\b/.test(lower)) out.species = "bay_horse";
+    else if (/\beagle\b/.test(lower)) out.species = "bald_eagle";
+    else if (/\bcrow|raven\b/.test(lower)) out.species = "crow";
+    else if (/\bowl\b/.test(lower)) out.species = "owl";
+    else if (/\brat|mouse\b/.test(lower)) out.species = "street_rat";
+    if (/\bsitting|sit\b/.test(lower)) out.pose = "sit";
+    else if (/\bhowling|howl\b/.test(lower)) out.pose = "howl";
+    else if (/\brunning|run|sprinting\b/.test(lower)) out.pose = "run";
+    else if (/\bwalking|walk\b/.test(lower)) out.pose = "walk";
+    else if (/\bjumping|jump|leaping\b/.test(lower)) out.pose = "jump";
+    else if (/\bcanter|gallop\b/.test(lower)) out.pose = "canter";
+    else if (/\bsleeping|sleep|curled\b/.test(lower)) out.pose = "sleep";
+    else if (/\beating|eat\b/.test(lower)) out.pose = "eat";
+    const cntM = /\b(two|three|four|five|six|2|3|4|5|6)\s+(?:wolves|dogs|huskies|deer|stags|foxes|cats|horses|eagles|crows|owls|animals)\b/.exec(lower);
+    if (cntM) {
+      const map: Record<string, number> = { two: 2, three: 3, four: 4, five: 5, six: 6 };
+      out.count = map[cntM[1]] ?? Number(cntM[1]);
+      out.formation = "pack";
+    } else if (/\b(?:pack|herd|flock)\b/.test(lower)) {
+      out.count = 4;
+      out.formation = "pack";
+    }
+    if (/\bsnowy\s+forest|winter\s+forest|snow\b/.test(lower)) out.scene = "snowy_forest";
+    else if (/\bforest|woods\b/.test(lower)) out.scene = "forest";
+    else if (/\bcanyon|gorge\b/.test(lower)) out.scene = "canyon";
+    else if (/\bmeadow|field\b/.test(lower)) out.scene = "meadow";
+  } else if (tpl.id === "hd_character") {
+    if (/\b(?:police|policeman|cop|officer|security\s+guard)\b/.test(lower)) out.character = "police_officer";
+    else if (/\b(?:business\s*woman|executive\s+woman|office\s+woman)\b/.test(lower)) out.character = "female_business";
+    else if (/\b(?:construction|worker|builder|hard\s+hat|engineer)\b/.test(lower)) out.character = "male_construction";
+    else if (/\b(?:business\s*man|suit|executive|office\s+man)\b/.test(lower)) out.character = "male_suit";
+    else if (/\b(?:woman\s+in\s+(?:a\s+)?jacket|jacket\s+woman)\b/.test(lower)) out.character = "female_jacket";
+    else if (/\b(?:vest|hiker|outdoorsman)\b/.test(lower)) out.character = "male_vest";
+    else if (/\b(?:woman|female|lady|girl)\b/.test(lower)) out.character = "female_casual";
+    else out.character = "male_casual";
+    if (/\bwaving|wave\b/.test(lower)) out.pose = "waving";
+    else if (/\bwalking|walk\b/.test(lower)) out.pose = "walking";
+    else if (/\brunning|run\b/.test(lower)) out.pose = "running";
+    else if (/\bsitting|sit\b/.test(lower)) out.pose = "sitting";
+    else if (/\bheroic\b/.test(lower)) out.pose = "heroic";
+    else if (/\bcrouching|crouch\b/.test(lower)) out.pose = "crouching";
+    else out.pose = "standing";
+    const topM = /\b(red|blue|navy|green|black|white|gray|grey|yellow|orange|brown|burgundy|purple|teal|tan)\s+(?:shirt|jacket|coat|vest|top|blazer|suit|uniform)\b/.exec(lower);
+    if (topM) out.top_color = topM[1] === "grey" ? "gray" : topM[1];
+    const botM = /\b(red|blue|navy|green|black|white|gray|grey|brown|tan|charcoal)\s+(?:pants|trousers|jeans|skirt|shorts)\b/.exec(lower);
+    if (botM) out.bottom_color = botM[1] === "grey" ? "gray" : botM[1];
+    if (/\bplaza|square\b/.test(lower)) out.scene = "plaza";
+    else if (/\bsnowy\s+forest|snow\b/.test(lower)) out.scene = "snowy_forest";
+    else if (/\bforest|woods\b/.test(lower)) out.scene = "forest";
+    else if (/\bcanyon\b/.test(lower)) out.scene = "canyon";
   }
 
   return out;
@@ -386,7 +504,7 @@ export function routePrompt(
   prompt: string,
   kind: RouteKind = "model",
 ): PromptRoute {
-  if (kind === "model" && isAutomotivePrompt(prompt)) {
+  if (kind === "model" && isAutomotivePrompt(prompt) && !isHdVehiclePrompt(prompt)) {
     return {
       mode: "automotive",
       automotive: true,

@@ -1,0 +1,41 @@
+{
+  "id": "hd-siberian-husky",
+  "title": "Siberian Husky (Sitting)",
+  "prompt": "A realistic Siberian husky dog sitting alertly",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "husky",
+    "siberian husky",
+    "dog",
+    "animal",
+    "sitting"
+  ],
+  "notes": "High-detail CC0 Siberian husky with textured fur and on-the-fly pose customization.",
+  "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"husky\", pose=\"sit\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-siberian-husky.png",
+  "stats": {
+    "faces": 19982,
+    "tris": 19982,
+    "watertight": false,
+    "size": [
+      0.5380098819732666,
+      0.7021713256835938,
+      0.9156427383422852
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

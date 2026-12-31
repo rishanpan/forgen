@@ -1,0 +1,41 @@
+{
+  "id": "hd-maine-coon-cat",
+  "title": "Maine Coon Cat",
+  "prompt": "A realistic Maine Coon cat with fluffy textured coat",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "cat",
+    "maine coon",
+    "feline",
+    "kitten",
+    "animal"
+  ],
+  "notes": "Rigged CC0 Maine Coon cat with animation poses (idle, walk, run, sleep, act-cute).",
+  "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"maine_coon_cat\", pose=\"idle\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-maine-coon-cat.png",
+  "stats": {
+    "faces": 55854,
+    "tris": 55854,
+    "watertight": false,
+    "size": [
+      0.3422321230173111,
+      0.8758617043495178,
+      0.7211872776970267
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

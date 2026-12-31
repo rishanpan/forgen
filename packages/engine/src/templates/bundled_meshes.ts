@@ -1,7 +1,8 @@
-// Bundled CC0 / CC-BY base meshes live as gzip-compressed GLB files in packages/engine/assets/bundled
-// (copied to dist/bundled and apps/web/public/bundled). Keys are listed in bundled_assets.ts.
-// See THIRD_PARTY_ASSETS.md and NOTICE for sources and licenses.
+// Bundled CC0 / CC-BY / MIT base meshes live as gzip-compressed GLB files in
+// packages/engine/assets/bundled (copied to dist/bundled and apps/web/public/bundled).
+// Keys are listed in bundled_assets.ts. See THIRD_PARTY_ASSETS.md and NOTICE.
 export const BUNDLED_MESH_FILES: readonly string[] = [
+  // Legacy / fallback scans & sculpted bases
   "forgen_horse_bay.glb",
   "forgen_horse_arabian.glb",
   "forgen_dog.glb",
@@ -24,4 +25,37 @@ export const BUNDLED_MESH_FILES: readonly string[] = [
   "forgen_car_sedan.glb",
   "forgen_car_suv.glb",
   "forgen_fighter_jet.glb",
+  // v0.2.4 HD Cars (CC-BY 4.0)
+  "forgen_hd_car_pickup.glb",
+  "forgen_hd_car_coupe.glb",
+  "forgen_hd_car_concept.glb",
+  "forgen_hd_car_sedan.glb",
+  "forgen_hd_car_suv.glb",
+  "forgen_hd_car_mini.glb",
+  "forgen_hd_car_hatchback.glb",
+  // v0.2.4 HD Animals (CC0 1.0)
+  "forgen_hd_husky.glb",
+  "forgen_hd_german_shepherd.glb",
+  "forgen_hd_labrador.glb",
+  "forgen_hd_golden_retriever.glb",
+  "forgen_hd_arctic_wolf.glb",
+  "forgen_hd_gray_wolf.glb",
+  "forgen_hd_red_deer_stag.glb",
+  "forgen_hd_red_fox.glb",
+  "forgen_hd_maine_coon_cat.glb",
+  "forgen_hd_bay_horse.glb",
+  "forgen_hd_arabian_horse.glb",
+  "forgen_hd_bald_eagle.glb",
+  "forgen_hd_crow.glb",
+  "forgen_hd_owl.glb",
+  "forgen_hd_street_rat.glb",
+  // v0.2.4 HD Characters (MIT - Microsoft Rocketbox)
+  "forgen_hd_police_officer.glb",
+  "forgen_hd_female_business.glb",
+  "forgen_hd_female_casual.glb",
+  "forgen_hd_female_jacket.glb",
+  "forgen_hd_male_casual.glb",
+  "forgen_hd_male_construction.glb",
+  "forgen_hd_male_suit.glb",
+  "forgen_hd_male_vest.glb",
 ];

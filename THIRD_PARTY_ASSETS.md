@@ -68,3 +68,29 @@ visual reference for rock quality.
 |---|---|---|---|---|
 | `canyon_flight` walls | Poly Haven `cliff_side` (diffuse, normal, roughness) | https://polyhaven.com/a/cliff_side | **CC0 1.0 Universal** | Triplanar-projected onto the canyon cliff faces on export. |
 | `canyon_flight` plateau tops | Poly Haven `sandstone_cracks` (diffuse, normal, roughness) | https://polyhaven.com/a/sandstone_cracks | **CC0 1.0 Universal** | Applied to upward-facing plateau faces; tone matched to `cliff_side`. |
+
+## v0.2.4 HD Asset Library (Cars, Animals, Clothed People)
+
+### HD Vehicles (CC-BY 4.0)
+| Asset | Author | License | Source |
+| --- | --- | --- | --- |
+| `forgen_hd_car_pickup.glb` (2022 Pickup Truck) | BHP3D | CC-BY 4.0 | https://sketchfab.com/3d-models/2022-toyota-hilux-82bd37c5065040098fb0b86e07fcb959 |
+| `forgen_hd_car_coupe.glb` (Sports Coupe) | Black Snow | CC-BY 4.0 | https://sketchfab.com/3d-models/bmw-m2-g87-free-125412579b244790b27b2a7839527c6e |
+| `forgen_hd_car_concept.glb` (Concept Supercar) | Eric Chadwick (Darmstadt Graphics Group) for the Khronos Group | CC-BY 4.0 | https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept |
+| `forgen_hd_car_sedan.glb` (Luxury Sedan) | everhard | CC-BY 4.0 | https://sketchfab.com/3d-models/audi-a8-custom-2018-cd094d03f7684809900a929a9c88c8db |
+| `forgen_hd_car_suv.glb` (Compact SUV) | BHP3D | CC-BY 4.0 | https://sketchfab.com/3d-models/2019-skoda-karoq-7e359874ebe744158eddc37c9da8f487 |
+| `forgen_hd_car_mini.glb` (Mini Hatchback) | Car2022 | CC-BY 4.0 | https://sketchfab.com/3d-models/mini-cooper-s-2baca439d2494e02b99596014b49ebd3 |
+| `forgen_hd_car_hatchback.glb` (Modern Hatchback) | anjalafghan | CC-BY 4.0 | https://github.com/anjalafghan/tata-altroz-3d |
+
+All vehicle brand badges and license plates were stripped, wheel nodes separated (Wheel_FL/FR/RL/RR), and textures/LODs optimized.
+
+### HD Clothed Characters (MIT License)
+| Asset | Author | License | Source |
+| --- | --- | --- | --- |
+| `forgen_hd_police_officer.glb`, `forgen_hd_female_business.glb`, `forgen_hd_female_casual.glb`, `forgen_hd_female_jacket.glb`, `forgen_hd_male_casual.glb`, `forgen_hd_male_construction.glb`, `forgen_hd_male_suit.glb`, `forgen_hd_male_vest.glb` | Microsoft Corporation (Microsoft Rocketbox Avatar Library; glTF conversion via ch-bas/rocketbox-threejs) | MIT | https://github.com/microsoft/Microsoft-Rocketbox |
+
+### HD Animals (CC0 1.0 Public Domain)
+| Asset | Author | License | Source |
+| --- | --- | --- | --- |
+| Husky, German Shepherd, Labrador (rigged), Golden Retriever (rigged), Arctic Wolf (rigged), Gray Wolf, Red Deer Stag (rigged), Red Fox, Maine Coon Cat (rigged), Bay Horse, Arabian Horse (rigged), Bald Eagle, Crow, Owl | Grab3D | CC0 1.0 | https://grab3d.com/models/animals/ |
+| Street Rat (`forgen_hd_street_rat.glb`) | Poly Haven | CC0 1.0 | https://polyhaven.com/a/street_rat |

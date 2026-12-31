@@ -27,6 +27,7 @@ import { natureTemplates } from "./nature";
 import { propsTemplates } from "./props";
 import { charactersTemplates } from "./characters";
 import { aircraftBoatsTemplates } from "./aircraft_boats";
+import { hdAssetsTemplates } from "./hd_assets";
 export * from "./types";
 export * from "./materials";
 export * from "./polish";
@@ -38,6 +39,7 @@ export {
   propsTemplates,
   charactersTemplates,
   aircraftBoatsTemplates,
+  hdAssetsTemplates,
 };
 
 /**
@@ -55,9 +57,21 @@ const CATEGORY_MODULES: readonly (readonly [
   ["props", [...propsTemplates, ...propsVariants]],
   [
     "characters",
-    [...charactersTemplates, ...charactersVariants, ...figureBases],
+    [
+      ...charactersTemplates,
+      ...charactersVariants,
+      ...figureBases,
+      ...hdAssetsTemplates.filter((t) => t.category === "characters"),
+    ],
   ],
-  ["aircraft_boats", [...aircraftBoatsTemplates, ...aircraftBoatsVariants]],
+  [
+    "aircraft_boats",
+    [
+      ...aircraftBoatsTemplates,
+      ...aircraftBoatsVariants,
+      ...hdAssetsTemplates.filter((t) => t.category === "aircraft_boats"),
+    ],
+  ],
 ];
 
 /** Flat immutable list of every registered template in canonical order. */

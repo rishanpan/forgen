@@ -1,0 +1,42 @@
+{
+  "id": "hd-police-officer",
+  "title": "Police Officer",
+  "prompt": "A realistic uniformed police officer standing",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "police officer",
+    "police",
+    "cop",
+    "officer",
+    "human",
+    "character"
+  ],
+  "notes": "Rigged MIT Microsoft Rocketbox police officer with natural pose baking and customizable uniform colours.",
+  "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"police_officer\", pose=\"standing\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-police-officer.png",
+  "stats": {
+    "faces": 8687,
+    "tris": 8687,
+    "watertight": false,
+    "size": [
+      0.5955761969089508,
+      0.3610435724258423,
+      1.816750623521063
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

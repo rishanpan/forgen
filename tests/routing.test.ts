@@ -179,3 +179,74 @@ describe("quality gate", () => {
     expect(askCount).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe("v0.2.4 HD asset routing, customization and attribution", () => {
+  it("routes HD vehicle, animal and character prompts with deterministic overrides", () => {
+    const pickup = routePrompt("a red pickup truck");
+    expect(pickup.mode).toBe("template");
+    expect(pickup.primary?.template.id).toBe("hd_vehicle");
+    expect(pickup.scaffold).toContain('model="pickup"');
+    expect(pickup.scaffold).toContain('paint="red"');
+
+    const coupeCanyon = routePrompt("a blue sports coupe in a canyon");
+    expect(coupeCanyon.mode).toBe("template");
+    expect(coupeCanyon.primary?.template.id).toBe("hd_vehicle");
+    expect(coupeCanyon.scaffold).toContain('model="coupe"');
+    expect(coupeCanyon.scaffold).toContain('paint="blue"');
+    expect(coupeCanyon.scaffold).toContain('scene="canyon"');
+
+    const parking = routePrompt("a parking lot of cars");
+    expect(parking.mode).toBe("template");
+    expect(parking.primary?.template.id).toBe("hd_vehicle");
+    expect(parking.scaffold).toContain('scene="parking_lot"');
+
+    const husky = routePrompt("a husky sitting");
+    expect(husky.mode).toBe("template");
+    expect(husky.primary?.template.id).toBe("hd_animal");
+    expect(husky.scaffold).toContain('species="husky"');
+    expect(husky.scaffold).toContain('pose="sit"');
+
+    const wolves = routePrompt("three wolves in a snowy forest");
+    expect(wolves.mode).toBe("template");
+    expect(wolves.primary?.template.id).toBe("hd_animal");
+    expect(wolves.scaffold).toContain('species="arctic_wolf"');
+    expect(wolves.scaffold).toContain('scene="snowy_forest"');
+    expect(wolves.scaffold).toContain("count = 3");
+
+    const cop = routePrompt("a police officer");
+    expect(cop.mode).toBe("template");
+    expect(cop.primary?.template.id).toBe("hd_character");
+    expect(cop.scaffold).toContain('character="police_officer"');
+
+    const exec = routePrompt("a businesswoman in a burgundy jacket");
+    expect(exec.mode).toBe("template");
+    expect(exec.primary?.template.id).toBe("hd_character");
+    expect(exec.scaffold).toContain('character="female_business"');
+    expect(exec.scaffold).toContain('top_color="burgundy"');
+  });
+
+  it("evaluates HD templates with pose baking, paint and attributions", async () => {
+    const { attributionsForScript, exportScene } = await import("../packages/engine/src");
+    const s = await createSession({ timeoutMs: 90000 });
+    try {
+      const cases = [
+        'units("m")\nhd_vehicle(model="pickup", paint="red", wheel_color="silver")',
+        'units("m")\nhd_animal(species="husky", pose="sit")',
+        'units("m")\nhd_character(character="police_officer", pose="standing", top_color="navy")',
+      ];
+      for (const code of cases) {
+        await tx(s, "reset");
+        const o = await evalScript(s, code, "m", "draft");
+        expect(o.ok, code + " -> " + o.error).toBe(true);
+        expect(summarize(o).tris).toBeGreaterThan(2000);
+        expect(attributionsForScript(code).length).toBeGreaterThan(0);
+      }
+      const glb = await exportScene(s, "glb");
+      const dv = new DataView(glb.buffer, glb.byteOffset, glb.byteLength);
+      const doc = JSON.parse(new TextDecoder().decode(glb.subarray(20, 20 + dv.getUint32(12, true))));
+      expect(doc.asset?.copyright).toContain("Microsoft Rocketbox");
+    } finally {
+      s.close();
+    }
+  }, 90000);
+});

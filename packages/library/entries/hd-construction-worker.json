@@ -1,0 +1,42 @@
+{
+  "id": "hd-construction-worker",
+  "title": "Construction Worker",
+  "prompt": "A realistic construction worker wearing a hard hat and tool belt",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "construction worker",
+    "worker",
+    "builder",
+    "hard hat",
+    "human",
+    "character"
+  ],
+  "notes": "Rigged MIT Microsoft Rocketbox construction worker with hard hat, tools, and pose baking.",
+  "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"male_construction\", pose=\"standing\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-construction-worker.png",
+  "stats": {
+    "faces": 10260,
+    "tris": 10260,
+    "watertight": false,
+    "size": [
+      0.5942768156528473,
+      0.3967598080635071,
+      1.8505805506317188
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

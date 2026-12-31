@@ -1,0 +1,41 @@
+{
+  "id": "hd-modern-hatchback",
+  "title": "Modern Five-Door Hatchback",
+  "prompt": "A sleek modern five-door hatchback in crimson paint",
+  "category": "vehicle",
+  "detail": "standard",
+  "tags": [
+    "hatchback",
+    "hatch",
+    "commuter car",
+    "vehicle",
+    "crimson"
+  ],
+  "notes": "High-detail CC-BY five-door hatchback with customizable clearcoat paint and silver trim.",
+  "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"hatchback\", paint=\"crimson\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-modern-hatchback.png",
+  "stats": {
+    "faces": 20481,
+    "tris": 20481,
+    "watertight": false,
+    "size": [
+      4.050815716385841,
+      2.1145286560058594,
+      1.6118385791778564
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

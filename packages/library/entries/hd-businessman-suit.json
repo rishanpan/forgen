@@ -1,0 +1,42 @@
+{
+  "id": "hd-businessman-suit",
+  "title": "Businessman in Suit",
+  "prompt": "A realistic businessman wearing a tailored suit",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "businessman",
+    "suit",
+    "executive",
+    "man",
+    "human",
+    "character"
+  ],
+  "notes": "Rigged MIT Microsoft Rocketbox businessman in suit with customizable jacket/trouser colours and poses.",
+  "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"male_suit\", pose=\"standing\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-businessman-suit.png",
+  "stats": {
+    "faces": 7448,
+    "tris": 7448,
+    "watertight": false,
+    "size": [
+      0.6000898480415344,
+      0.3805285692214966,
+      1.825296660464364
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

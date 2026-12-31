@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 — 2026-12-31
+- Integrated 30 high-detail redistributable PBR assets (7 CC-BY 4.0 badge-stripped vehicles with separate Wheel_FL/FR/RL/RR nodes, 15 CC0 Grab3D & Poly Haven animals including 6 rigged with animation clips, and 8 MIT Microsoft Rocketbox rigged clothed people) with 1K texture optimization and lazy LRU asset loading.
+- Added deterministic on-the-fly customization ops via `hd_vehicle`, `hd_animal`, and `hd_character` directives: per-part paint/trim/wheel/fur/clothing top & bottom colour tinting, skeletal animation clip & humanoid pose baking, wheel scale & ride height tweaks, multi-instance formations (wolf packs, parking lots, convoys), and scene composition (canyon road, snowy forest, meadow, plaza).
+- Added 17 curated HD library entries (137 total) and upgraded `vehicle()` styles to use the new HD pickup, sedan, SUV, coupe, mini, and hatchback models.
+- Added automatic CC-BY 4.0 / MIT attribution in model metadata (`metadata.attributions`), exported GLB `asset.copyright`, `THIRD_PARTY_ASSETS.md`, and `NOTICE`.
+
 ## 0.2.3 — 2026-12-31
 
 ### Fixed

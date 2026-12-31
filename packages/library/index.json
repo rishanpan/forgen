@@ -425,13 +425,13 @@
     ],
     "preview": "previews/blue-sedan.png",
     "stats": {
-      "faces": 15800,
-      "tris": 15800,
+      "faces": 85380,
+      "tris": 85380,
       "watertight": false,
       "size": [
-        4.78000020980835,
-        1.8796147413044453,
-        1.5491516590118408
+        4.780970096588135,
+        1.9450648163578927,
+        1.3734100604057309
       ],
       "parts": 1
     },
@@ -2547,6 +2547,781 @@
         3.745
       ],
       "parts": 6
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-arctic-wolf-pack",
+    "title": "Arctic Wolf Pack in Snowy Forest",
+    "prompt": "Three arctic wolves in a snowy pine forest clearing",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "wolf",
+      "wolves",
+      "arctic wolf",
+      "wolf pack",
+      "snowy forest",
+      "animal"
+    ],
+    "notes": "Multi-instance CC0 rigged arctic wolves placed in a snow-covered pine clearing with scanned boulders.",
+    "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\ncount = 3 # @param count count 1..8 \"Wolf count\" step=1 group=\"Pack\"\nspacing = 1.9 # @param spacing m 0.8..5 \"Spacing\" step=0.1 group=\"Pack\"\nunits(\"m\")\n# part pack\nhd_animal(species=\"arctic_wolf\", count=count, formation=\"pack\", spacing=spacing, scene=\"snowy_forest\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      },
+      {
+        "name": "count",
+        "value": 3,
+        "unit": "count",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "label": "Wolf count",
+        "group": "Pack"
+      },
+      {
+        "name": "spacing",
+        "value": 1.9,
+        "unit": "m",
+        "min": 0.8,
+        "max": 5,
+        "step": 0.1,
+        "label": "Spacing",
+        "group": "Pack"
+      }
+    ],
+    "preview": "previews/hd-arctic-wolf-pack.png",
+    "stats": {
+      "faces": 213024,
+      "tris": 215450,
+      "watertight": false,
+      "size": [
+        13.2,
+        13.2,
+        1.5745340538024903
+      ],
+      "parts": 6
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-bald-eagle",
+    "title": "Bald Eagle",
+    "prompt": "A realistic bald eagle with detailed feather plumage",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "eagle",
+      "bald eagle",
+      "raptor",
+      "bird",
+      "animal"
+    ],
+    "notes": "High-detail CC0 bald eagle with full PBR feather textures.",
+    "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"bald_eagle\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-bald-eagle.png",
+    "stats": {
+      "faces": 15556,
+      "tris": 15556,
+      "watertight": false,
+      "size": [
+        0.4037870168685913,
+        0.7551290988922119,
+        0.7999075058764902
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-businessman-suit",
+    "title": "Businessman in Suit",
+    "prompt": "A realistic businessman wearing a tailored suit",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "businessman",
+      "suit",
+      "executive",
+      "man",
+      "human",
+      "character"
+    ],
+    "notes": "Rigged MIT Microsoft Rocketbox businessman in suit with customizable jacket/trouser colours and poses.",
+    "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"male_suit\", pose=\"standing\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.6,
+        "max": 1.6,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-businessman-suit.png",
+    "stats": {
+      "faces": 7448,
+      "tris": 7448,
+      "watertight": false,
+      "size": [
+        0.6000898480415344,
+        0.3805285692214966,
+        1.825296660464364
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-businesswoman",
+    "title": "Businesswoman",
+    "prompt": "A realistic businesswoman in tailored office attire",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "businesswoman",
+      "executive",
+      "woman",
+      "office",
+      "human",
+      "character"
+    ],
+    "notes": "Rigged MIT Microsoft Rocketbox businesswoman with independent top/bottom clothing tinting and pose presets.",
+    "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"female_business\", pose=\"standing\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.6,
+        "max": 1.6,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-businesswoman.png",
+    "stats": {
+      "faces": 8640,
+      "tris": 8640,
+      "watertight": false,
+      "size": [
+        0.5541549623012543,
+        0.4192885458469391,
+        1.7319302461222499
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-compact-suv",
+    "title": "Forest Green Compact SUV",
+    "prompt": "A forest green compact SUV crossover with roof rails and alloy wheels",
+    "category": "vehicle",
+    "detail": "standard",
+    "tags": [
+      "suv",
+      "compact suv",
+      "crossover",
+      "4x4",
+      "vehicle",
+      "green"
+    ],
+    "notes": "High-detail CC-BY compact SUV with customizable paint, ride height and wheel scale.",
+    "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nride_height = 0 # @param ride_height m -0.1..0.25 \"Ride height\" step=0.01 group=\"Chassis\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"suv\", paint=\"forest\", scale=scale, ride_height=ride_height)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      },
+      {
+        "name": "ride_height",
+        "value": 0,
+        "unit": "m",
+        "min": -0.1,
+        "max": 0.25,
+        "step": 0.01,
+        "label": "Ride height",
+        "group": "Chassis"
+      }
+    ],
+    "preview": "previews/hd-compact-suv.png",
+    "stats": {
+      "faces": 66302,
+      "tris": 66302,
+      "watertight": false,
+      "size": [
+        5.101588167488109,
+        2.3765853410232354,
+        1.8711554277600044
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-construction-worker",
+    "title": "Construction Worker",
+    "prompt": "A realistic construction worker wearing a hard hat and tool belt",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "construction worker",
+      "worker",
+      "builder",
+      "hard hat",
+      "human",
+      "character"
+    ],
+    "notes": "Rigged MIT Microsoft Rocketbox construction worker with hard hat, tools, and pose baking.",
+    "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"male_construction\", pose=\"standing\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.6,
+        "max": 1.6,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-construction-worker.png",
+    "stats": {
+      "faces": 10260,
+      "tris": 10260,
+      "watertight": false,
+      "size": [
+        0.5942768156528473,
+        0.3967598080635071,
+        1.8505805506317188
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-german-shepherd",
+    "title": "German Shepherd",
+    "prompt": "A realistic German shepherd guard dog with detailed coat",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "german shepherd",
+      "shepherd",
+      "police dog",
+      "dog",
+      "animal"
+    ],
+    "notes": "High-detail CC0 German shepherd with 1K fur textures and optional pose/coat tinting.",
+    "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"german_shepherd\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-german-shepherd.png",
+    "stats": {
+      "faces": 15582,
+      "tris": 15582,
+      "watertight": false,
+      "size": [
+        0.9577019214630127,
+        1.0991485714912415,
+        1.0190602864167886
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-luxury-sedan",
+    "title": "Silver Luxury Sedan",
+    "prompt": "A silver luxury four-door sedan with metallic paint and alloy rims",
+    "category": "vehicle",
+    "detail": "standard",
+    "tags": [
+      "sedan",
+      "luxury sedan",
+      "saloon",
+      "vehicle",
+      "silver"
+    ],
+    "notes": "High-detail CC-BY luxury sedan with customizable body paint, trim and wheel finishes.",
+    "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nwheel_scale = 1 # @param wheel_scale m 0.8..1.3 \"Wheel scale\" step=0.02 group=\"Wheels\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"sedan\", paint=\"silver\", scale=scale, wheel_scale=wheel_scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      },
+      {
+        "name": "wheel_scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.8,
+        "max": 1.3,
+        "step": 0.02,
+        "label": "Wheel scale",
+        "group": "Wheels"
+      }
+    ],
+    "preview": "previews/hd-luxury-sedan.png",
+    "stats": {
+      "faces": 85380,
+      "tris": 85380,
+      "watertight": false,
+      "size": [
+        4.780970096588135,
+        1.9843799471855164,
+        1.3734100604057309
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-maine-coon-cat",
+    "title": "Maine Coon Cat",
+    "prompt": "A realistic Maine Coon cat with fluffy textured coat",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "cat",
+      "maine coon",
+      "feline",
+      "kitten",
+      "animal"
+    ],
+    "notes": "Rigged CC0 Maine Coon cat with animation poses (idle, walk, run, sleep, act-cute).",
+    "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"maine_coon_cat\", pose=\"idle\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-maine-coon-cat.png",
+    "stats": {
+      "faces": 55854,
+      "tris": 55854,
+      "watertight": false,
+      "size": [
+        0.3422321230173111,
+        0.8758617043495178,
+        0.7211872776970267
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-mini-hatchback",
+    "title": "Cobalt Mini Hatchback",
+    "prompt": "A cobalt blue compact mini hatchback city car",
+    "category": "vehicle",
+    "detail": "standard",
+    "tags": [
+      "mini",
+      "hatchback",
+      "compact car",
+      "city car",
+      "vehicle",
+      "blue"
+    ],
+    "notes": "High-detail CC-BY compact mini hatchback with separate wheels and customizable body paint.",
+    "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"mini\", paint=\"cobalt\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-mini-hatchback.png",
+    "stats": {
+      "faces": 110284,
+      "tris": 110284,
+      "watertight": false,
+      "size": [
+        3.87583114951849,
+        1.932919204235077,
+        1.7012697577476499
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-modern-hatchback",
+    "title": "Modern Five-Door Hatchback",
+    "prompt": "A sleek modern five-door hatchback in crimson paint",
+    "category": "vehicle",
+    "detail": "standard",
+    "tags": [
+      "hatchback",
+      "hatch",
+      "commuter car",
+      "vehicle",
+      "crimson"
+    ],
+    "notes": "High-detail CC-BY five-door hatchback with customizable clearcoat paint and silver trim.",
+    "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"hatchback\", paint=\"crimson\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-modern-hatchback.png",
+    "stats": {
+      "faces": 20481,
+      "tris": 20481,
+      "watertight": false,
+      "size": [
+        4.050815716385841,
+        2.1145286560058594,
+        1.6118385791778564
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-pickup-truck",
+    "title": "Red 4x4 Pickup Truck",
+    "prompt": "A red pickup truck with alloy wheels and high-detail PBR finish",
+    "category": "vehicle",
+    "detail": "standard",
+    "tags": [
+      "pickup",
+      "truck",
+      "4x4",
+      "hilux",
+      "vehicle",
+      "red"
+    ],
+    "notes": "High-detail CC-BY pickup truck with customizable clearcoat paint, wheel finish, wheel scale and ride height.",
+    "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nwheel_scale = 1 # @param wheel_scale m 0.8..1.3 \"Wheel scale\" step=0.02 group=\"Wheels\"\nride_height = 0 # @param ride_height m -0.15..0.35 \"Ride height\" step=0.01 group=\"Chassis\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"pickup\", paint=\"red\", scale=scale, wheel_scale=wheel_scale, ride_height=ride_height)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      },
+      {
+        "name": "wheel_scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.8,
+        "max": 1.3,
+        "step": 0.02,
+        "label": "Wheel scale",
+        "group": "Wheels"
+      },
+      {
+        "name": "ride_height",
+        "value": 0,
+        "unit": "m",
+        "min": -0.15,
+        "max": 0.35,
+        "step": 0.01,
+        "label": "Ride height",
+        "group": "Chassis"
+      }
+    ],
+    "preview": "previews/hd-pickup-truck.png",
+    "stats": {
+      "faces": 173675,
+      "tris": 173675,
+      "watertight": false,
+      "size": [
+        5.325153261762958,
+        2.0775462222647754,
+        1.8866757493989095
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-police-officer",
+    "title": "Police Officer",
+    "prompt": "A realistic uniformed police officer standing",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "police officer",
+      "police",
+      "cop",
+      "officer",
+      "human",
+      "character"
+    ],
+    "notes": "Rigged MIT Microsoft Rocketbox police officer with natural pose baking and customizable uniform colours.",
+    "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"police_officer\", pose=\"standing\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.6,
+        "max": 1.6,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-police-officer.png",
+    "stats": {
+      "faces": 8687,
+      "tris": 8687,
+      "watertight": false,
+      "size": [
+        0.5955761969089508,
+        0.3610435724258423,
+        1.816750623521063
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-red-deer-stag",
+    "title": "Red Deer Stag",
+    "prompt": "A realistic antlered red deer stag standing alert",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "stag",
+      "deer",
+      "red deer",
+      "buck",
+      "elk",
+      "animal"
+    ],
+    "notes": "Rigged CC0 red deer stag with animation clip poses (idle, walk, run, jump, look-around).",
+    "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"red_deer_stag\", pose=\"look-around\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-red-deer-stag.png",
+    "stats": {
+      "faces": 24522,
+      "tris": 24522,
+      "watertight": false,
+      "size": [
+        1.181455671787262,
+        2.732523560523987,
+        1.6796700892737135
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-red-fox",
+    "title": "Woodland Red Fox",
+    "prompt": "A realistic woodland red fox with textured fur",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "fox",
+      "red fox",
+      "woodland fox",
+      "animal"
+    ],
+    "notes": "High-detail CC0 red fox with PBR fur textures.",
+    "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"red_fox\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-red-fox.png",
+    "stats": {
+      "faces": 15464,
+      "tris": 15464,
+      "watertight": false,
+      "size": [
+        0.9983337819576263,
+        0.8166131675243378,
+        0.7909757747720505
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-siberian-husky",
+    "title": "Siberian Husky (Sitting)",
+    "prompt": "A realistic Siberian husky dog sitting alertly",
+    "category": "character",
+    "detail": "standard",
+    "tags": [
+      "husky",
+      "siberian husky",
+      "dog",
+      "animal",
+      "sitting"
+    ],
+    "notes": "High-detail CC0 Siberian husky with textured fur and on-the-fly pose customization.",
+    "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"husky\", pose=\"sit\", scale=scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/hd-siberian-husky.png",
+    "stats": {
+      "faces": 19982,
+      "tris": 19982,
+      "watertight": false,
+      "size": [
+        0.5380098819732666,
+        0.7021713256835938,
+        0.9156427383422852
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
+    "id": "hd-sports-coupe",
+    "title": "Blue Sports Coupe",
+    "prompt": "A blue sports coupe with metallic clearcoat paint and performance wheels",
+    "category": "vehicle",
+    "detail": "standard",
+    "tags": [
+      "coupe",
+      "sports coupe",
+      "sports car",
+      "vehicle",
+      "blue"
+    ],
+    "notes": "High-detail CC-BY sports coupe with separate wheel nodes and customizable body paint and trim.",
+    "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nwheel_scale = 1 # @param wheel_scale m 0.8..1.3 \"Wheel scale\" step=0.02 group=\"Wheels\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"coupe\", paint=\"blue\", scale=scale, wheel_scale=wheel_scale)",
+    "parameters": [
+      {
+        "name": "scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "label": "Scale",
+        "group": "Form"
+      },
+      {
+        "name": "wheel_scale",
+        "value": 1,
+        "unit": "m",
+        "min": 0.8,
+        "max": 1.3,
+        "step": 0.02,
+        "label": "Wheel scale",
+        "group": "Wheels"
+      }
+    ],
+    "preview": "previews/hd-sports-coupe.png",
+    "stats": {
+      "faces": 155250,
+      "tris": 155250,
+      "watertight": false,
+      "size": [
+        4.576514005661011,
+        2.0792698860168457,
+        1.426515781717086
+      ],
+      "parts": 1
     },
     "units": "m"
   },
@@ -4715,13 +5490,13 @@
     ],
     "preview": "previews/silver-suv.png",
     "stats": {
-      "faces": 15798,
-      "tris": 15798,
+      "faces": 147326,
+      "tris": 147326,
       "watertight": false,
       "size": [
-        4.659999847412109,
-        1.9602014988025904,
-        1.7716295719146729
+        5.104412267121948,
+        2.015075434418872,
+        1.8734457951696568
       ],
       "parts": 1
     },
@@ -5769,13 +6544,13 @@
     ],
     "preview": "previews/utility-pickup.png",
     "stats": {
-      "faces": 15798,
-      "tris": 15798,
+      "faces": 173675,
+      "tris": 173675,
       "watertight": false,
       "size": [
-        5.756470317509079,
-        2.1502816106369735,
-        1.9432244745245695
+        6.578130405851537,
+        2.163123675233818,
+        2.069413691126015
       ],
       "parts": 1
     },
@@ -6087,8 +6862,8 @@
     ],
     "preview": "previews/working-dog.png",
     "stats": {
-      "faces": 115314,
-      "tris": 115646,
+      "faces": 127984,
+      "tris": 128316,
       "watertight": false,
       "size": [
         1.2246410904419422,

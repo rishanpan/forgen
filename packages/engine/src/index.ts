@@ -237,3 +237,5 @@ export class SessionPool {
     for (const k of this.slots.keys()) this.drop(k);
   }
 }
+
+export { HD_ASSETS, HD_ASSET_BY_ID, attributionsForScript, type HdAssetAttribution } from "./hd_manifest";

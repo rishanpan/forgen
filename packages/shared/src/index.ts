@@ -189,8 +189,16 @@ export type Project = {
   head: string | null;
   createdAt: number;
 };
+export type Attribution = {
+  id: string;
+  title: string;
+  author: string;
+  license: string;
+  source: string;
+};
 export type Metadata = {
   detail?: Detail;
+  attributions?: Attribution[];
   kind?: Kind;
   lod?: boolean;
   inspection?: {

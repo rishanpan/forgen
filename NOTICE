@@ -144,3 +144,17 @@ Additional bundled vehicle and aircraft assets (v0.2.2):
 
 Preview rendering dependency:
 - jpeg-js 0.4.4, BSD-3-Clause.
+
+Forgen v0.2.4 HD Asset Library Credits:
+- HD Vehicles (CC-BY 4.0, badge-stripped & LOD-optimized):
+  - Pickup Truck by BHP3D (https://sketchfab.com/3d-models/2022-toyota-hilux-82bd37c5065040098fb0b86e07fcb959)
+  - Sports Coupe by Black Snow (https://sketchfab.com/3d-models/bmw-m2-g87-free-125412579b244790b27b2a7839527c6e)
+  - Concept Supercar by Eric Chadwick (Darmstadt Graphics Group) for the Khronos Group (https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)
+  - Luxury Sedan by everhard (https://sketchfab.com/3d-models/audi-a8-custom-2018-cd094d03f7684809900a929a9c88c8db)
+  - Compact SUV by BHP3D (https://sketchfab.com/3d-models/2019-skoda-karoq-7e359874ebe744158eddc37c9da8f487)
+  - Mini Hatchback by Car2022 (https://sketchfab.com/3d-models/mini-cooper-s-2baca439d2494e02b99596014b49ebd3)
+  - Modern Hatchback by anjalafghan (https://github.com/anjalafghan/tata-altroz-3d)
+- HD Clothed Characters (MIT License):
+  - Microsoft Rocketbox Avatar Library, Copyright (c) Microsoft Corporation (https://github.com/microsoft/Microsoft-Rocketbox), glTF conversion via ch-bas/rocketbox-threejs (MIT).
+- HD Animals (CC0 1.0 Public Domain):
+  - Grab3D (https://grab3d.com/models/animals/) and Poly Haven (https://polyhaven.com/a/street_rat).

@@ -1,0 +1,42 @@
+{
+  "id": "hd-mini-hatchback",
+  "title": "Cobalt Mini Hatchback",
+  "prompt": "A cobalt blue compact mini hatchback city car",
+  "category": "vehicle",
+  "detail": "standard",
+  "tags": [
+    "mini",
+    "hatchback",
+    "compact car",
+    "city car",
+    "vehicle",
+    "blue"
+  ],
+  "notes": "High-detail CC-BY compact mini hatchback with separate wheels and customizable body paint.",
+  "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part body\nhd_vehicle(model=\"mini\", paint=\"cobalt\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-mini-hatchback.png",
+  "stats": {
+    "faces": 110284,
+    "tris": 110284,
+    "watertight": false,
+    "size": [
+      3.87583114951849,
+      1.932919204235077,
+      1.7012697577476499
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

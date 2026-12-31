@@ -12,3 +12,4 @@ playwright-report/
 reports/
 release/
 .netlify/
+apps/web/public/bundled/forgen_hd_*.glb.gz

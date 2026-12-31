@@ -46,8 +46,8 @@
   ],
   "preview": "previews/working-dog.png",
   "stats": {
-    "faces": 115314,
-    "tris": 115646,
+    "faces": 127984,
+    "tris": 128316,
     "watertight": false,
     "size": [
       1.2246410904419422,

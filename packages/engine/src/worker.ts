@@ -7,7 +7,7 @@ const handle = await runtime(new URL("./sculta.wasm", import.meta.url));
 let detail: NonNullable<Request["detail"]> = "standard";
 parentPort!.on("message", async (r: Request) => {
   if (r.method !== "game") {
-    const result = handle(r);
+    const result = await handle(r);
     if (r.method === "eval" && (result.value as { ok?: boolean })?.ok)
       detail = r.detail ?? "standard";
     if (

@@ -1,0 +1,42 @@
+{
+  "id": "hd-businesswoman",
+  "title": "Businesswoman",
+  "prompt": "A realistic businesswoman in tailored office attire",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "businesswoman",
+    "executive",
+    "woman",
+    "office",
+    "human",
+    "character"
+  ],
+  "notes": "Rigged MIT Microsoft Rocketbox businesswoman with independent top/bottom clothing tinting and pose presets.",
+  "script": "scale = 1 # @param scale m 0.6..1.6 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"female_business\", pose=\"standing\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-businesswoman.png",
+  "stats": {
+    "faces": 8640,
+    "tris": 8640,
+    "watertight": false,
+    "size": [
+      0.5541549623012543,
+      0.4192885458469391,
+      1.7319302461222499
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

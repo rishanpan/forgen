@@ -159,6 +159,9 @@ export function vehicle(
       "sedan",
       "suv",
       "pickup",
+      "coupe",
+      "mini",
+      "hatchback",
     ].includes(style) ||
     !Object.hasOwn(finishes, color)
   )
@@ -185,11 +188,19 @@ export function vehicle(
     throw Error("Incompatible wheelbase, tire, track or ride height in metres");
   const paintRgb = finishes[color].split(",").map(Number) as [number, number, number];
   if (v.procedural < 0.5) {
-    const asset = sedan
-      ? { file: "forgen_car_sedan.glb", baseL: 4.78, baseW: 2.04, baseH: 1.549 }
-      : tall
-        ? { file: "forgen_car_suv.glb", baseL: 4.66, baseW: 2.126, baseH: 1.772 }
-        : { file: "forgen_car_coupe.glb", baseL: 4.46, baseW: 2.602, baseH: 1.176 };
+    const asset = truck
+      ? { file: "forgen_hd_car_pickup.glb", baseL: 5.269, baseW: 2.065, baseH: 2.158 }
+      : sedan
+        ? { file: "forgen_hd_car_sedan.glb", baseL: 4.733, baseW: 1.918, baseH: 1.286 }
+        : suv
+          ? { file: "forgen_hd_car_suv.glb", baseL: 4.997, baseW: 2.316, baseH: 2.461 }
+          : style === "coupe"
+            ? { file: "forgen_hd_car_coupe.glb", baseL: 4.523, baseW: 1.884, baseH: 1.289 }
+            : style === "mini"
+              ? { file: "forgen_hd_car_mini.glb", baseL: 3.848, baseW: 1.726, baseH: 1.36 }
+              : style === "hatchback"
+                ? { file: "forgen_hd_car_hatchback.glb", baseL: 4.018, baseW: 1.922, baseH: 1.474 }
+                : { file: "forgen_car_coupe.glb", baseL: 4.46, baseW: 2.602, baseH: 1.176 };
     const targetL = asset.baseL * (b / 2.72);
     const targetW = (sedan ? 1.88 : tall ? 1.96 : 2.06) * (t / 1.65);
     const targetH = asset.baseH * (0.75 + 0.25 * (r / 0.35) + (h - 0.125) * 0.4);

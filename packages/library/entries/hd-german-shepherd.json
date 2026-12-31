@@ -1,0 +1,41 @@
+{
+  "id": "hd-german-shepherd",
+  "title": "German Shepherd",
+  "prompt": "A realistic German shepherd guard dog with detailed coat",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "german shepherd",
+    "shepherd",
+    "police dog",
+    "dog",
+    "animal"
+  ],
+  "notes": "High-detail CC0 German shepherd with 1K fur textures and optional pose/coat tinting.",
+  "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"german_shepherd\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-german-shepherd.png",
+  "stats": {
+    "faces": 15582,
+    "tris": 15582,
+    "watertight": false,
+    "size": [
+      0.9577019214630127,
+      1.0991485714912415,
+      1.0190602864167886
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

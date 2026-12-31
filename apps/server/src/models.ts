@@ -1,3 +1,4 @@
+import { attributionsForScript } from "../../../packages/engine/src/index";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -165,6 +166,8 @@ export async function evaluate(
       metadata.lod = true;
     }
   }
+  const attrs = attributionsForScript(script);
+  if (attrs.length > 0) metadata.attributions = attrs;
   return { script, metadata, stats, glb, lod, preview, reviewImage, findings };
 }
 export type Context = { owner: string; projectId: string };

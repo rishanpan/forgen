@@ -1,0 +1,41 @@
+{
+  "id": "hd-bald-eagle",
+  "title": "Bald Eagle",
+  "prompt": "A realistic bald eagle with detailed feather plumage",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "eagle",
+    "bald eagle",
+    "raptor",
+    "bird",
+    "animal"
+  ],
+  "notes": "High-detail CC0 bald eagle with full PBR feather textures.",
+  "script": "scale = 1 # @param scale m 0.5..2.5 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part animal\nhd_animal(species=\"bald_eagle\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/hd-bald-eagle.png",
+  "stats": {
+    "faces": 15556,
+    "tris": 15556,
+    "watertight": false,
+    "size": [
+      0.4037870168685913,
+      0.7551290988922119,
+      0.7999075058764902
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

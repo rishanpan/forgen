@@ -1,0 +1,62 @@
+{
+  "id": "hd-arctic-wolf-pack",
+  "title": "Arctic Wolf Pack in Snowy Forest",
+  "prompt": "Three arctic wolves in a snowy pine forest clearing",
+  "category": "character",
+  "detail": "standard",
+  "tags": [
+    "wolf",
+    "wolves",
+    "arctic wolf",
+    "wolf pack",
+    "snowy forest",
+    "animal"
+  ],
+  "notes": "Multi-instance CC0 rigged arctic wolves placed in a snow-covered pine clearing with scanned boulders.",
+  "script": "scale = 1 # @param scale m 0.5..2 \"Scale\" step=0.05 group=\"Form\"\ncount = 3 # @param count count 1..8 \"Wolf count\" step=1 group=\"Pack\"\nspacing = 1.9 # @param spacing m 0.8..5 \"Spacing\" step=0.1 group=\"Pack\"\nunits(\"m\")\n# part pack\nhd_animal(species=\"arctic_wolf\", count=count, formation=\"pack\", spacing=spacing, scene=\"snowy_forest\", scale=scale)",
+  "parameters": [
+    {
+      "name": "scale",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "label": "Scale",
+      "group": "Form"
+    },
+    {
+      "name": "count",
+      "value": 3,
+      "unit": "count",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "label": "Wolf count",
+      "group": "Pack"
+    },
+    {
+      "name": "spacing",
+      "value": 1.9,
+      "unit": "m",
+      "min": 0.8,
+      "max": 5,
+      "step": 0.1,
+      "label": "Spacing",
+      "group": "Pack"
+    }
+  ],
+  "preview": "previews/hd-arctic-wolf-pack.png",
+  "stats": {
+    "faces": 213024,
+    "tris": 215450,
+    "watertight": false,
+    "size": [
+      13.2,
+      13.2,
+      1.5745340538024903
+    ],
+    "parts": 6
+  },
+  "units": "m"
+}
