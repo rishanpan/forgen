@@ -1,0 +1,59 @@
+{
+  "id": "open-bearing",
+  "title": "Open bearing with rolling elements",
+  "prompt": "Open bearing with rolling elements",
+  "category": "mechanical",
+  "detail": "ultra",
+  "tags": [
+    "bearing",
+    "mechanical",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the open bearing with rolling elements with its fitted details and finishes.",
+  "script": "dim0 = 25 # @param dim0 mm 6..110 \"inner diameter\" step=1 group=\"Form\"\ndim1 = 52 # @param dim1 mm 18..180 \"outer diameter\" step=1 group=\"Form\"\ndim2 = 15 # @param dim2 mm 5..48 \"width\" step=1 group=\"Form\"\nunits(\"mm\")\n# part body\nbearing(innerDiameter=dim0,outerDiameter=dim1,width=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 25,
+      "unit": "mm",
+      "min": 6,
+      "max": 110,
+      "step": 1,
+      "label": "inner diameter",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 52,
+      "unit": "mm",
+      "min": 18,
+      "max": 180,
+      "step": 1,
+      "label": "outer diameter",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 15,
+      "unit": "mm",
+      "min": 5,
+      "max": 48,
+      "step": 1,
+      "label": "width",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/open-bearing.png",
+  "stats": {
+    "faces": 10299,
+    "tris": 18450,
+    "watertight": true,
+    "size": [
+      52,
+      52,
+      15
+    ],
+    "parts": 12
+  },
+  "units": "mm"
+}

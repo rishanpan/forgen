@@ -11,7 +11,7 @@ try {
   console.error(
     JSON.stringify({
       level: "error",
-      message: /^(Missing or invalid|Incomplete SMTP|WEB_ORIGIN)/.test(reason)
+      message: /^(Missing or invalid|WEB_ORIGIN)/.test(reason)
         ? reason
         : "Startup failed. Check storage, runtime assets and port.",
     }),

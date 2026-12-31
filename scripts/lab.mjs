@@ -1,11 +1,9 @@
+import { suites, entryFor } from "./suites.mjs";
+import { fixture } from "./fixtures.mjs";
+import { localIssuer, localUser } from "./local-issuer.mjs";
+export const issuer = localIssuer();
 import { randomBytes } from "node:crypto";
-import {
-  mkdtempSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-  rmSync,
-} from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
@@ -115,17 +113,46 @@ export function installFixtures() {
   globalThis.fetch = async (url, init) => {
     if (String(url) !== "https://openrouter.ai/api/v1/chat/completions")
       return original(url, init);
-    const [prompt, next] = JSON.parse(
-      init.body,
-    ).messages[1].content[0].text.split("\n");
-    const sample = cases.find((x) => x.prompt === prompt);
-    if (!sample) throw Error("Unknown evaluation case");
-    const { script } = JSON.parse(
-      readFileSync("packages/library/entries/" + sample.id + ".json", "utf8"),
+    const text = JSON.parse(init.body).messages[1].content[0].text;
+    const prompt = text.split("\n")[0].replace(/^Instruction: /, "");
+    const sample = [...cases, ...Object.values(suites).flat()].find(
+      (x) => x.prompt === prompt,
     );
-    const result = next.startsWith("Inspect the last image")
-      ? { approved: true, edits: [] }
-      : { script };
+    if (!sample) throw Error("Unknown evaluation case");
+    const landscapes = {
+      "basalt-shore": "tidal-island",
+      "volcanic-cay": "caldera-lake",
+      "alpine-spine": "cirque",
+      "snow-pass": "red-gorge",
+      "dune-field": "red-gorge",
+    };
+    const entry = sample.base ?? entryFor(landscapes[sample.id] ?? sample.id);
+    if (sample.id === "dune-field")
+      entry.script = entry.script
+        .replace('shape="canyon"', 'shape="dunes"')
+        .replace("river=1", "river=0");
+    if (sample.id === "snow-pass")
+      entry.script = entry.script
+        .replace('shape="canyon"', 'shape="valley"')
+        .replace('palette="desert"', 'palette="tundra"');
+    const finder = sample.id === "telescope";
+    const result = sample.base
+      ? text.includes("Inspect the last image")
+        ? { approved: true, missing: [], edits: [] }
+        : {
+            parameters: { [sample.name]: sample.value },
+            checks: finder ? [{ type: "part", name: "finder" }] : [],
+            edits: finder
+              ? [
+                  {
+                    line: 4,
+                    remove: 0,
+                    text: "finder = cyl(4,45) | rot(0,90,0) | move(12,0,24)",
+                  },
+                ]
+              : [],
+          }
+      : fixture(text, entry);
     return Response.json({
       choices: [{ message: { content: JSON.stringify(result) } }],
       usage: {
@@ -147,53 +174,149 @@ export function report(name, data) {
     { mode: 0o600 },
   );
 }
-export async function client(send) {
-  const credentials = {
-    email: random().slice(0, 24) + "@example.org",
-    password: random(),
-  };
-  let headers = { origin: "https://forgen-studio.netlify.app" };
+export async function client(send, subject = "user_" + random().slice(0, 24)) {
   async function request(url, payload) {
     const res = await send({
       url,
       payload,
-      headers,
+      headers: {
+        origin: "https://forgen-studio.netlify.app",
+        authorization: "Bearer " + issuer.token(subject),
+      },
       method: payload ? "POST" : "GET",
     });
     if (res.statusCode >= 400)
       throw Error("HTTP " + res.statusCode + " for " + url.split("/").at(-1));
     return res;
   }
-  const reg = await request("/api/auth/register", credentials);
-  headers = {
-    ...headers,
-    cookie: reg.headers["set-cookie"].split(";")[0],
-    "x-csrf-token": reg.json().csrf,
-  };
   const api = async (...args) => (await request(...args)).json();
   return {
     usage: () => api("/api/usage"),
-    async generate({ id, prompt }) {
+    async capture(version, id) {
+      const folder = "reports/realism";
+      mkdirSync(folder, { recursive: true });
+      const png = (await request(version.preview)).rawPayload;
+      const mesh = (await request(version.glb)).rawPayload;
+      const doc = JSON.parse(
+        mesh.toString("utf8", 20, 20 + mesh.readUInt32LE(12)),
+      );
+      writeFileSync(join(folder, id + ".png"), png);
+      writeFileSync(join(folder, id + ".glb"), mesh);
+      const mapped =
+        doc.materials?.filter(
+          (m) =>
+            m.normalTexture &&
+            m.occlusionTexture &&
+            m.pbrMetallicRoughness?.metallicRoughnessTexture,
+        ).length ?? 0;
+      const valid = Object.values(version.metadata.inspection.parts).every(
+        (p) =>
+          p.watertight &&
+          !p.boundary_edges &&
+          !p.non_manifold_edges &&
+          p.volume > 0,
+      );
+      const checks = {
+        closed: valid,
+        rendered: png.readUInt32BE(0) === 0x89504e47,
+        editable: version.metadata.parameters.length > 0,
+        pbr: mapped > 0,
+        withinBudget: version.stats.tris <= 500000,
+      };
+      return {
+        checks,
+        score: 20 * Object.values(checks).filter(Boolean).length,
+        mappedMaterials: mapped,
+        meetsDensityTarget: version.stats.tris >= 150000,
+      };
+    },
+    async saveLandscape(script) {
+      const path =
+        "/api/projects/" +
+        (await api("/api/projects", { name: "Terrain export" })).id;
+      await api(path + "/versions", {
+        script,
+        units: "m",
+        kind: "landscape",
+        detail: "draft",
+      });
+      return path;
+    },
+    async generate(
+      { id, prompt, category, base, name, value },
+      detail = "standard",
+      budget,
+    ) {
       const path =
         "/api/projects/" + (await api("/api/projects", { name: id })).id;
-      const run = await request(path + "/generate", { prompt });
+      if (base)
+        await api(path + "/versions", {
+          script: base.script,
+          units: base.units,
+          detail,
+          kind: category,
+        });
+      const run = base
+        ? await request(path + "/edit", {
+            instruction: prompt,
+            runId: crypto.randomUUID(),
+            budget,
+          })
+        : await request(path + "/generate", {
+            prompt,
+            kind: category,
+            detail,
+            budget,
+          });
       const events = run.body
         .split("\n")
         .filter((s) => s.startsWith("data: "))
         .map((s) => JSON.parse(s.slice(6)));
       const last = events.at(-1);
-      const version = last?.version;
+      const version = last?.proposal
+        ? await api(path + "/proposals/" + last.proposal.id + "/accept", {})
+        : last?.version;
+      const changes = base
+        ? [
+            {
+              label: name + " = " + value,
+              applied:
+                version?.metadata.parameters.some(
+                  (p) => p.name === name && p.value === value,
+                ) ?? false,
+            },
+            ...(id === "telescope"
+              ? [
+                  {
+                    label: "Finder on top",
+                    applied:
+                      !!version?.metadata.inspection?.parts.finder &&
+                      version.stats.size[2] > 40,
+                  },
+                ]
+              : []),
+          ]
+        : undefined;
       return {
         path,
-        success: last?.step === "done" && !!version,
+        changes,
+        version,
+        triangles: version?.stats.tris,
+        parts: version?.stats.parts,
+        stages: events.map((e) => e.step),
+        dropped: events.filter((e) => e.step === "pass dropped").length,
+        success:
+          (changes?.every((c) => c.applied) ?? true) &&
+          last?.step === "done" &&
+          !!version,
         watertight: version?.stats.watertight ?? null,
         iterations: Math.max(0, ...events.map((e) => e.iteration ?? 0)),
         error: last?.error,
       };
     },
-    async export(path, format) {
-      let job = await api(path + "/export", { format });
-      const deadline = Date.now() + 90000;
+    async export(path, format, game) {
+      let job = await api(path + "/export", { format, game });
+      const deadline = Date.now() + (game ? 240000 : 90000);
       while (
         !job.download &&
         job.status !== "failed" &&
@@ -205,7 +328,12 @@ export async function client(send) {
       if (!job.download) throw Error("Export failed or timed out: " + format);
       const result = await request(job.download);
       if (!result.rawPayload.length) throw Error("Empty export");
-      return { format, bytes: result.rawPayload.length };
+      const checks = game
+        ? await (
+            await import("./validate-game.mjs")
+          ).validateGame(result.rawPayload, format, game.budget)
+        : {};
+      return { format, bytes: result.rawPayload.length, ...checks };
     },
   };
 }
@@ -220,6 +348,7 @@ export async function lab(live, run) {
           [
             "OPENROUTER_API_KEY",
             "LLM_MODEL",
+            "CRITIQUE_MODEL",
             "INPUT_USD_PER_M",
             "OUTPUT_USD_PER_M",
             "DAILY_USD",
@@ -232,13 +361,13 @@ export async function lab(live, run) {
       ...env,
       NODE_ENV: "test",
       DATA_DIR: root,
-      SESSION_SECRET: random(),
+      ...issuer.env,
       WEB_ORIGIN: "https://forgen-studio.netlify.app",
-      GENERATIONS_PER_HOUR: String(cases.length),
+      GENERATIONS_PER_HOUR: "100",
       REQUESTS_PER_MINUTE: "2000",
     });
     if (!live) restore = installFixtures();
-    app = await createServer(c);
+    app = await createServer(c, undefined, localUser);
     await app.ready();
     if ((await app.inject("/readyz")).statusCode !== 200)
       throw Error("Readiness failed");

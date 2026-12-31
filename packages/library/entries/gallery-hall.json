@@ -3,6 +3,7 @@
   "title": "Gallery hall",
   "prompt": "A small exhibition room with sculptures on three plinths.",
   "category": "interior",
+  "detail": "standard",
   "tags": [
     "gallery",
     "interior",

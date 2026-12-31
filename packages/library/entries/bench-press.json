@@ -3,6 +3,7 @@
   "title": "Bench press",
   "prompt": "A miniature two post arbor press with a central ram.",
   "category": "assembly",
+  "detail": "standard",
   "tags": [
     "assembly",
     "press",

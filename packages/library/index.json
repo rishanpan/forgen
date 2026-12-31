@@ -4,6 +4,7 @@
     "title": "Alpine spine",
     "prompt": "A rocky mountain ridge and a forest at the foot of the slopes.",
     "category": "landscape",
+    "detail": "standard",
     "tags": [
       "mountain",
       "hills",
@@ -39,10 +40,92 @@
     "units": "m"
   },
   {
+    "id": "amber-roadster",
+    "title": "Amber roadster",
+    "prompt": "Gold two-seat sports roadster with a low windscreen and exposed alloy rims.",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "roadster",
+      "gold",
+      "vehicle",
+      "wheels",
+      "sports car"
+    ],
+    "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+    "script": "wb = 2.55 # @param wb m 2.39..2.71 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.59 # @param track m 1.51..1.67 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.115 # @param ride m 0.090..0.140 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.33 # @param radius m 0.32..0.34 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 0 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"roadster\",color=\"gold\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+    "parameters": [
+      {
+        "name": "wb",
+        "value": 2.55,
+        "unit": "m",
+        "min": 2.39,
+        "max": 2.71,
+        "step": 0.01,
+        "label": "Wheelbase",
+        "group": "Chassis"
+      },
+      {
+        "name": "track",
+        "value": 1.59,
+        "unit": "m",
+        "min": 1.51,
+        "max": 1.67,
+        "step": 0.01,
+        "label": "Track width",
+        "group": "Chassis"
+      },
+      {
+        "name": "ride",
+        "value": 0.115,
+        "unit": "m",
+        "min": 0.09,
+        "max": 0.14,
+        "step": 0.005,
+        "label": "Ride height",
+        "group": "Chassis"
+      },
+      {
+        "name": "radius",
+        "value": 0.33,
+        "unit": "m",
+        "min": 0.32,
+        "max": 0.34,
+        "step": 0.005,
+        "label": "Tire radius",
+        "group": "Wheels"
+      },
+      {
+        "name": "wing",
+        "value": 0,
+        "unit": "count",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "label": "Rear wing",
+        "group": "Aero"
+      }
+    ],
+    "preview": "previews/amber-roadster.png",
+    "stats": {
+      "faces": 167536,
+      "tris": 298224,
+      "watertight": true,
+      "size": [
+        4.136017863542647,
+        2.119101,
+        1.0835066098563026
+      ],
+      "parts": 98
+    },
+    "units": "m"
+  },
+  {
     "id": "angle-cleat",
     "title": "Angle cleat",
     "prompt": "Give me an L bracket with two holes in each leaf and a web.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "brace",
       "support",
@@ -77,10 +160,70 @@
     "units": "mm"
   },
   {
+    "id": "autumn-copse",
+    "title": "Autumn birch tree",
+    "prompt": "Autumn birch tree",
+    "category": "nature",
+    "detail": "ultra",
+    "tags": [
+      "birch",
+      "nature",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the autumn birch tree with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\nbirch(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/autumn-copse.png",
+    "stats": {
+      "faces": 27610,
+      "tris": 52192,
+      "watertight": true,
+      "size": [
+        4.335691130426674,
+        3.841649772582562,
+        4.79127239065836
+      ],
+      "parts": 145
+    },
+    "units": "m"
+  },
+  {
     "id": "ball-race",
     "title": "Ball race",
     "prompt": "Show an open ball bearing with polished balls between two races.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "bearing",
       "balls",
@@ -116,10 +259,51 @@
     "units": "mm"
   },
   {
+    "id": "banquet",
+    "title": "Banquet setting",
+    "prompt": "An oval walnut dining set with eight chairs, ceramic dishes and stemware.",
+    "category": "furniture",
+    "detail": "high",
+    "tags": [
+      "table",
+      "chairs",
+      "dining",
+      "oak"
+    ],
+    "notes": "An oval walnut dining set with eight chairs, ceramic dishes and stemware. Keep the material boundaries and named assemblies independently editable.",
+    "script": "span = 3.8 # @param span m 3.6..5 \"Table length\" step=0.1 group=\"Furniture\"\nunits(\"m\")\ntop = table(span,1.32,0.76) | color(0.48,0.29,0.16)\n_seat = chair(0.56,0.55,0.91) | color(0.32,0.41,0.39)\ninst(_seat,at=[(i*0.89,j*0.97,0) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],rot=[(0,0,90-90*j) for i in range(4) for j in [-1,1]],name=\"seats\")\n_dish = revolve([(0,0),(0.1,0),(0.15,0.026),(0.148,0.032),(0.09,0.012),(0,0.012)],segs=24*detail) | color(0.92,0.88,0.78)\ninst(_dish,at=[(i*0.89,j*0.42,0.76) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],name=\"plates\")\n_glass = revolve([(0,0),(0.04,0),(0.04,0.004),(0.005,0.012),(0.005,0.09),(0.05,0.13),(0.045,0.2),(0.041,0.2),(0.04,0.13),(0,0.1)],segs=24*detail) | mat(\"crystal\",color=(0.65,0.8,0.83),alpha=0.55)\ninst(_glass,at=[(i*0.89+0.21,j*0.38,0.76) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],name=\"glasses\")",
+    "parameters": [
+      {
+        "name": "span",
+        "value": 3.8,
+        "unit": "m",
+        "min": 3.6,
+        "max": 5,
+        "step": 0.1,
+        "label": "Table length",
+        "group": "Furniture"
+      }
+    ],
+    "preview": "previews/banquet.png",
+    "stats": {
+      "faces": 695,
+      "tris": 17596,
+      "watertight": true,
+      "size": [
+        3.8,
+        1.32,
+        0.76
+      ],
+      "parts": 1
+    },
+    "units": "m"
+  },
+  {
     "id": "basalt-shore",
     "title": "Basalt shore",
     "prompt": "Create a steep sea cliff with dark boulders along the shoreline.",
     "category": "landscape",
+    "detail": "standard",
     "tags": [
       "cliff",
       "rocks",
@@ -159,6 +343,7 @@
     "title": "Bench press",
     "prompt": "A miniature two post arbor press with a central ram.",
     "category": "assembly",
+    "detail": "standard",
     "tags": [
       "assembly",
       "press",
@@ -194,10 +379,70 @@
     "units": "mm"
   },
   {
+    "id": "blue-sedan",
+    "title": "Blue sedan with alloy wheels",
+    "prompt": "Blue sedan with alloy wheels",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "sedan",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the blue sedan with alloy wheels with its fitted details and finishes.",
+    "script": "dim0 = 2.72 # @param dim0 m 2.6..2.95 \"wheelbase\" step=0.01 group=\"Form\"\ndim1 = 0.35 # @param dim1 m 0.33..0.37 \"radius\" step=0.01 group=\"Form\"\ndim2 = 1.65 # @param dim2 m 1.57..1.73 \"track\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nvehicle(wheelbase=dim0,radius=dim1,track=dim2,style=\"sedan\",color=\"blue\",spoiler=0)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 2.72,
+        "unit": "m",
+        "min": 2.6,
+        "max": 2.95,
+        "step": 0.01,
+        "label": "wheelbase",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.35,
+        "unit": "m",
+        "min": 0.33,
+        "max": 0.37,
+        "step": 0.01,
+        "label": "radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1.65,
+        "unit": "m",
+        "min": 1.57,
+        "max": 1.73,
+        "step": 0.01,
+        "label": "track",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/blue-sedan.png",
+    "stats": {
+      "faces": 167992,
+      "tris": 299812,
+      "watertight": true,
+      "size": [
+        4.570140158302808,
+        2.206695,
+        1.4550736771203212
+      ],
+      "parts": 103
+    },
+    "units": "m"
+  },
+  {
     "id": "brake-rotor",
     "title": "Brake rotor",
     "prompt": "Build a ventilated brake disc with two concentric bolt patterns.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "disc",
       "rotor",
@@ -237,6 +482,7 @@
     "title": "Brass desk lamp",
     "prompt": "A brass desk lamp with a weighted round base, a two-segment adjustable arm and a conical shade",
     "category": "product",
+    "detail": "standard",
     "tags": [
       "lamp",
       "desk",
@@ -295,10 +541,71 @@
     "units": "mm"
   },
   {
+    "id": "bronze-horse",
+    "title": "Cast bronze horse sculpture",
+    "prompt": "Cast bronze horse sculpture",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "sculpted_horse",
+      "character",
+      "horse",
+      "realistic horse"
+    ],
+    "notes": "Sculpted horse with individually finished, editable parts",
+    "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nsculpted_horse(size=dim0,widthScale=dim1,depthScale=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.4,
+        "max": 3,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.72,
+        "max": 1.35,
+        "step": 0.01,
+        "label": "width Scale",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.75,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "depth Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/bronze-horse.png",
+    "stats": {
+      "faces": 46506,
+      "tris": 92940,
+      "watertight": true,
+      "size": [
+        1.89392,
+        1.89392,
+        1.831686216
+      ],
+      "parts": 3
+    },
+    "units": "m"
+  },
+  {
     "id": "cable-spool",
     "title": "Cable spool",
     "prompt": "A bobbin with perforated end plates and a tubular core.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "spool",
       "winding",
@@ -334,10 +641,111 @@
     "units": "mm"
   },
   {
+    "id": "caldera-lake",
+    "title": "Caldera lake",
+    "prompt": "A tundra lake lies in a volcanic crater below a broken rim.",
+    "category": "landscape",
+    "detail": "high",
+    "tags": [
+      "crater",
+      "tundra",
+      "terrain",
+      "erosion"
+    ],
+    "notes": "A tundra lake lies in a volcanic crater below a broken rim. Keep the material boundaries and named assemblies independently editable.",
+    "script": "extent = 120 # @param extent m 80..400 \"Site width\" step=5 group=\"Terrain\"\nrelief = 23 # @param relief m 5..50 \"Relief\" step=1 group=\"Terrain\"\nseed = 64 # @param seed count 0..10000 \"Noise seed\" step=1 group=\"Terrain\"\nwarp = 0.16 # @param warp ratio 0..0.6 \"Domain warp\" step=0.01 group=\"Terrain\"\nerosion = 0.8 # @param erosion ratio 0..1 \"Erosion\" step=0.05 group=\"Terrain\"\nlevel = 5 # @param level m 0..16 \"Water level\" step=0.25 group=\"Water\"\ndensity = 0.9 # @param density ratio 0..1 \"Ground cover\" step=0.05 group=\"Biomes\"\nunits(\"m\")\nlandscape(size=extent,height=relief,seed=seed,warp=warp,erosion=erosion,shape=\"crater\",palette=\"tundra\",lake=level,river=0,scatter=density)",
+    "parameters": [
+      {
+        "name": "extent",
+        "value": 120,
+        "unit": "m",
+        "min": 80,
+        "max": 400,
+        "step": 5,
+        "label": "Site width",
+        "group": "Terrain"
+      },
+      {
+        "name": "relief",
+        "value": 23,
+        "unit": "m",
+        "min": 5,
+        "max": 50,
+        "step": 1,
+        "label": "Relief",
+        "group": "Terrain"
+      },
+      {
+        "name": "seed",
+        "value": 64,
+        "unit": "count",
+        "min": 0,
+        "max": 10000,
+        "step": 1,
+        "label": "Noise seed",
+        "group": "Terrain"
+      },
+      {
+        "name": "warp",
+        "value": 0.16,
+        "unit": "ratio",
+        "min": 0,
+        "max": 0.6,
+        "step": 0.01,
+        "label": "Domain warp",
+        "group": "Terrain"
+      },
+      {
+        "name": "erosion",
+        "value": 0.8,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Erosion",
+        "group": "Terrain"
+      },
+      {
+        "name": "level",
+        "value": 5,
+        "unit": "m",
+        "min": 0,
+        "max": 16,
+        "step": 0.25,
+        "label": "Water level",
+        "group": "Water"
+      },
+      {
+        "name": "density",
+        "value": 0.9,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Ground cover",
+        "group": "Biomes"
+      }
+    ],
+    "preview": "previews/caldera-lake.png",
+    "stats": {
+      "faces": 205044,
+      "tris": 225760,
+      "watertight": true,
+      "size": [
+        120.00000002328767,
+        120.00000002328767,
+        22.327316200000002
+      ],
+      "parts": 5
+    },
+    "units": "m"
+  },
+  {
     "id": "canal-crossing",
     "title": "Canal crossing",
     "prompt": "A simple road bridge on piers with rails and a blue canal.",
     "category": "architecture",
+    "detail": "standard",
     "tags": [
       "bridge",
       "canal",
@@ -377,6 +785,7 @@
     "title": "Cargo pickup",
     "prompt": "A toy pickup truck with an open load bed and chunky wheels.",
     "category": "vehicle",
+    "detail": "standard",
     "tags": [
       "truck",
       "car",
@@ -416,6 +825,7 @@
     "title": "Caster fork",
     "prompt": "Model a swivel caster with a red wheel and exposed axle.",
     "category": "assembly",
+    "detail": "standard",
     "tags": [
       "assembly",
       "caster",
@@ -451,10 +861,130 @@
     "units": "mm"
   },
   {
+    "id": "cellar-cask",
+    "title": "Oak barrel with steel hoops",
+    "prompt": "Oak barrel with steel hoops",
+    "category": "prop",
+    "detail": "ultra",
+    "tags": [
+      "barrel",
+      "prop",
+      "barrel",
+      "cask"
+    ],
+    "notes": "Coopered wooden oak/wine barrel with recessed chimes, plank heads, retaining hoops, rivets, bung plug, and optional spigot, or a ribbed 55-gallon steel drum.",
+    "script": "dim0 = 0.9 # @param dim0 m 0.5..1.3 \"height\" step=0.01 group=\"Form\"\ndim1 = 0.26 # @param dim1 m 0.18..0.48 \"end Radius\" step=0.01 group=\"Form\"\ndim2 = 0.055 # @param dim2 m 0..0.14 \"bulge\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nbarrel(height=dim0,endRadius=dim1,bulge=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 0.9,
+        "unit": "m",
+        "min": 0.5,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "height",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.26,
+        "unit": "m",
+        "min": 0.18,
+        "max": 0.48,
+        "step": 0.01,
+        "label": "end Radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.055,
+        "unit": "m",
+        "min": 0,
+        "max": 0.14,
+        "step": 0.01,
+        "label": "bulge",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/cellar-cask.png",
+    "stats": {
+      "faces": 3232,
+      "tris": 8520,
+      "watertight": true,
+      "size": [
+        0.63247,
+        0.63296,
+        0.9
+      ],
+      "parts": 16
+    },
+    "units": "m"
+  },
+  {
+    "id": "channel-bed",
+    "title": "Channel tufted bed with a folded throw",
+    "prompt": "Channel tufted bed with a folded throw",
+    "category": "furniture",
+    "detail": "ultra",
+    "tags": [
+      "bed",
+      "furniture",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the channel tufted bed with a folded throw with its fitted details and finishes.",
+    "script": "dim0 = 0.2 # @param dim0 m 0.1..0.36 \"platform height\" step=0.01 group=\"Form\"\ndim1 = 0.14 # @param dim1 m 0.04..0.28 \"leg height\" step=0.01 group=\"Form\"\ndim2 = 0.055 # @param dim2 m 0.03..0.12 \"frame thickness\" step=0.005 group=\"Form\"\nunits(\"m\")\n# part body\nbed(platformHeight=dim0,legHeight=dim1,frameThickness=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 0.2,
+        "unit": "m",
+        "min": 0.1,
+        "max": 0.36,
+        "step": 0.01,
+        "label": "platform height",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.14,
+        "unit": "m",
+        "min": 0.04,
+        "max": 0.28,
+        "step": 0.01,
+        "label": "leg height",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.055,
+        "unit": "m",
+        "min": 0.03,
+        "max": 0.12,
+        "step": 0.005,
+        "label": "frame thickness",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/channel-bed.png",
+    "stats": {
+      "faces": 18478,
+      "tris": 34836,
+      "watertight": true,
+      "size": [
+        1.782,
+        2.23025,
+        1.197
+      ],
+      "parts": 27
+    },
+    "units": "m"
+  },
+  {
     "id": "chess-rook",
     "title": "Chess rook",
     "prompt": "A tournament rook with a heavy foot and crenellated crown.",
     "category": "prop",
+    "detail": "standard",
     "tags": [
       "chess",
       "castle",
@@ -490,10 +1020,230 @@
     "units": "mm"
   },
   {
+    "id": "cirque",
+    "title": "Glacial cirque",
+    "prompt": "An alpine watershed with a cascading river, pine groves and snowy ridges.",
+    "category": "landscape",
+    "detail": "ultra",
+    "tags": [
+      "mountains",
+      "alpine",
+      "terrain",
+      "erosion"
+    ],
+    "notes": "An alpine watershed with a cascading river, pine groves and snowy ridges. Keep the material boundaries and named assemblies independently editable.",
+    "script": "extent = 120 # @param extent m 80..400 \"Site width\" step=5 group=\"Terrain\"\nrelief = 25 # @param relief m 5..50 \"Relief\" step=1 group=\"Terrain\"\nseed = 8 # @param seed count 0..10000 \"Noise seed\" step=1 group=\"Terrain\"\nwarp = 0.16 # @param warp ratio 0..0.6 \"Domain warp\" step=0.01 group=\"Terrain\"\nerosion = 0.8 # @param erosion ratio 0..1 \"Erosion\" step=0.05 group=\"Terrain\"\nlevel = 5 # @param level m 0..16 \"Water level\" step=0.25 group=\"Water\"\ndensity = 0.9 # @param density ratio 0..1 \"Ground cover\" step=0.05 group=\"Biomes\"\nunits(\"m\")\nlandscape(size=extent,height=relief,seed=seed,warp=warp,erosion=erosion,shape=\"mountains\",palette=\"alpine\",sea=level,river=1,scatter=density)",
+    "parameters": [
+      {
+        "name": "extent",
+        "value": 120,
+        "unit": "m",
+        "min": 80,
+        "max": 400,
+        "step": 5,
+        "label": "Site width",
+        "group": "Terrain"
+      },
+      {
+        "name": "relief",
+        "value": 25,
+        "unit": "m",
+        "min": 5,
+        "max": 50,
+        "step": 1,
+        "label": "Relief",
+        "group": "Terrain"
+      },
+      {
+        "name": "seed",
+        "value": 8,
+        "unit": "count",
+        "min": 0,
+        "max": 10000,
+        "step": 1,
+        "label": "Noise seed",
+        "group": "Terrain"
+      },
+      {
+        "name": "warp",
+        "value": 0.16,
+        "unit": "ratio",
+        "min": 0,
+        "max": 0.6,
+        "step": 0.01,
+        "label": "Domain warp",
+        "group": "Terrain"
+      },
+      {
+        "name": "erosion",
+        "value": 0.8,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Erosion",
+        "group": "Terrain"
+      },
+      {
+        "name": "level",
+        "value": 5,
+        "unit": "m",
+        "min": 0,
+        "max": 16,
+        "step": 0.25,
+        "label": "Water level",
+        "group": "Water"
+      },
+      {
+        "name": "density",
+        "value": 0.9,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Ground cover",
+        "group": "Biomes"
+      }
+    ],
+    "preview": "previews/cirque.png",
+    "stats": {
+      "faces": 385004,
+      "tris": 424836,
+      "watertight": true,
+      "size": [
+        120.0000000407767,
+        120.0000000407767,
+        26.5046832
+      ],
+      "parts": 6
+    },
+    "units": "m"
+  },
+  {
+    "id": "city-airliner",
+    "title": "Commercial passenger airliner",
+    "prompt": "Commercial passenger airliner",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "airliner",
+      "vehicle",
+      "airliner",
+      "commercial plane"
+    ],
+    "notes": "Twin- or quad-turbofan passenger airliner with ogive radome, cockpit wrap windows, instanced passenger cabin windows, swept wings with winglets, detailed turbofan nacelles, and bogie landing gear.",
+    "script": "dim0 = 38 # @param dim0 m 24..58 \"length\" step=0.01 group=\"Form\"\ndim1 = 36 # @param dim1 m 22..54 \"wingspan\" step=0.01 group=\"Form\"\ndim2 = 3.9 # @param dim2 m 2.8..5.6 \"fuselage diameter\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nairliner(length=dim0,wingspan=dim1,fuselage_diameter=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 38,
+        "unit": "m",
+        "min": 24,
+        "max": 58,
+        "step": 0.01,
+        "label": "length",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 36,
+        "unit": "m",
+        "min": 22,
+        "max": 54,
+        "step": 0.01,
+        "label": "wingspan",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 3.9,
+        "unit": "m",
+        "min": 2.8,
+        "max": 5.6,
+        "step": 0.01,
+        "label": "fuselage diameter",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/city-airliner.png",
+    "stats": {
+      "faces": 13431,
+      "tris": 34900,
+      "watertight": true,
+      "size": [
+        38.22,
+        37.28718,
+        12.516133319031688
+      ],
+      "parts": 93
+    },
+    "units": "m"
+  },
+  {
+    "id": "city-bike",
+    "title": "City bicycle with spoked rims",
+    "prompt": "City bicycle with spoked rims",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "bike",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the city bicycle with spoked rims with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\nbike(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/city-bike.png",
+    "stats": {
+      "faces": 5908,
+      "tris": 15112,
+      "watertight": true,
+      "size": [
+        1.85,
+        0.55,
+        1.025
+      ],
+      "parts": 64
+    },
+    "units": "m"
+  },
+  {
     "id": "city-shuttle",
     "title": "City shuttle",
     "prompt": "Model a small electric bus with a long window band.",
     "category": "vehicle",
+    "detail": "standard",
     "tags": [
       "bus",
       "vehicle",
@@ -529,10 +1279,331 @@
     "units": "m"
   },
   {
+    "id": "clothed-man",
+    "title": "Man in a navy field jacket",
+    "prompt": "Man in a navy field jacket",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "man",
+      "character",
+      "man",
+      "realistic man"
+    ],
+    "notes": "Clothed studio man with individually finished, editable parts",
+    "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nman(size=dim0,widthScale=dim1,depthScale=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.4,
+        "max": 3,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.72,
+        "max": 1.35,
+        "step": 0.01,
+        "label": "width Scale",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.75,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "depth Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/clothed-man.png",
+    "stats": {
+      "faces": 35722,
+      "tris": 41308,
+      "watertight": true,
+      "size": [
+        0.8839598,
+        0.3497852521213056,
+        1.7044449
+      ],
+      "parts": 27
+    },
+    "units": "m"
+  },
+  {
+    "id": "clothed-woman",
+    "title": "Woman in a burgundy field jacket",
+    "prompt": "Woman in a burgundy field jacket",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "woman",
+      "character",
+      "woman",
+      "realistic woman"
+    ],
+    "notes": "Clothed studio woman with individually finished, editable parts",
+    "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nwoman(size=dim0,widthScale=dim1,depthScale=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.4,
+        "max": 3,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.72,
+        "max": 1.35,
+        "step": 0.01,
+        "label": "width Scale",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.75,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "depth Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/clothed-woman.png",
+    "stats": {
+      "faces": 36050,
+      "tris": 41636,
+      "watertight": true,
+      "size": [
+        0.8413183,
+        0.3457557521213056,
+        1.6658753
+      ],
+      "parts": 27
+    },
+    "units": "m"
+  },
+  {
+    "id": "coastal-cruiser",
+    "title": "Offshore speedboat with planing hull",
+    "prompt": "Offshore speedboat with planing hull",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "speedboat",
+      "vehicle",
+      "speedboat",
+      "speed boat"
+    ],
+    "notes": "Deep-V planing sport cruiser with rub rail, swim platform and ladder, swept wrap-around windshield, teak sole, helm console with plotter and wheel, bucket seats, wakeboard tower, bow rails, cleats, and outboard or sterndrive propulsion.",
+    "script": "dim0 = 8.6 # @param dim0 m 5.5..14 \"length\" step=0.01 group=\"Form\"\ndim1 = 2.55 # @param dim1 m 1.9..3.8 \"beam\" step=0.01 group=\"Form\"\ndim2 = 1.28 # @param dim2 m 0.9..1.85 \"hull depth\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nspeedboat(length=dim0,beam=dim1,hull_depth=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 8.6,
+        "unit": "m",
+        "min": 5.5,
+        "max": 14,
+        "step": 0.01,
+        "label": "length",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 2.55,
+        "unit": "m",
+        "min": 1.9,
+        "max": 3.8,
+        "step": 0.01,
+        "label": "beam",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1.28,
+        "unit": "m",
+        "min": 0.9,
+        "max": 1.85,
+        "step": 0.01,
+        "label": "hull depth",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/coastal-cruiser.png",
+    "stats": {
+      "faces": 6048,
+      "tris": 15524,
+      "watertight": true,
+      "size": [
+        9.416219363695188,
+        2.6906735780132918,
+        2.9798000000000004
+      ],
+      "parts": 46
+    },
+    "units": "m"
+  },
+  {
+    "id": "coastal-racer",
+    "title": "Blue offshore speedboat",
+    "prompt": "Blue offshore speedboat",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "speedboat",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the blue offshore speedboat with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncompact_speedboat(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/coastal-racer.png",
+    "stats": {
+      "faces": 3578,
+      "tris": 6740,
+      "watertight": true,
+      "size": [
+        2.48,
+        6.895,
+        1.8019999999999998
+      ],
+      "parts": 11
+    },
+    "units": "m"
+  },
+  {
+    "id": "cobalt-tourer",
+    "title": "Cobalt grand tourer",
+    "prompt": "Long-wheelbase blue sports coupe with a fastback roof and twin exhausts.",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "gt",
+      "blue",
+      "vehicle",
+      "wheels",
+      "sports car"
+    ],
+    "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+    "script": "wb = 2.94 # @param wb m 2.78..3.10 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.69 # @param track m 1.61..1.77 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.14 # @param ride m 0.115..0.165 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.36 # @param radius m 0.35..0.37 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 0 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"gt\",color=\"blue\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+    "parameters": [
+      {
+        "name": "wb",
+        "value": 2.94,
+        "unit": "m",
+        "min": 2.78,
+        "max": 3.1,
+        "step": 0.01,
+        "label": "Wheelbase",
+        "group": "Chassis"
+      },
+      {
+        "name": "track",
+        "value": 1.69,
+        "unit": "m",
+        "min": 1.61,
+        "max": 1.77,
+        "step": 0.01,
+        "label": "Track width",
+        "group": "Chassis"
+      },
+      {
+        "name": "ride",
+        "value": 0.14,
+        "unit": "m",
+        "min": 0.115,
+        "max": 0.165,
+        "step": 0.005,
+        "label": "Ride height",
+        "group": "Chassis"
+      },
+      {
+        "name": "radius",
+        "value": 0.36,
+        "unit": "m",
+        "min": 0.35,
+        "max": 0.37,
+        "step": 0.005,
+        "label": "Tire radius",
+        "group": "Wheels"
+      },
+      {
+        "name": "wing",
+        "value": 0,
+        "unit": "count",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "label": "Rear wing",
+        "group": "Aero"
+      }
+    ],
+    "preview": "previews/cobalt-tourer.png",
+    "stats": {
+      "faces": 168150,
+      "tris": 299816,
+      "watertight": true,
+      "size": [
+        4.843001305682888,
+        2.261722,
+        1.30944721075233
+      ],
+      "parts": 103
+    },
+    "units": "m"
+  },
+  {
     "id": "compound-gear",
     "title": "Compound gear",
     "prompt": "Stack a small pinion on a large driven wheel.",
     "category": "gear-mechanism",
+    "detail": "standard",
     "tags": [
       "gear",
       "compound",
@@ -572,6 +1643,7 @@
     "title": "Control dial",
     "prompt": "A fluted rotary knob with an index notch and contrasting center.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "knob",
       "dial",
@@ -607,10 +1679,110 @@
     "units": "mm"
   },
   {
+    "id": "court-loggia",
+    "title": "Court loggia",
+    "prompt": "A limestone courtyard with two rows of columns, copper canopies, planters and benches.",
+    "category": "architecture",
+    "detail": "high",
+    "tags": [
+      "plaza",
+      "courtyard",
+      "columns",
+      "benches"
+    ],
+    "notes": "A limestone courtyard with two rows of columns, copper canopies, planters and benches. Keep the material boundaries and named assemblies independently editable.",
+    "script": "span = 12 # @param span m 10..16 \"Court width\" step=0.5 group=\"Layout\"\nunits(\"m\")\npaving = ground_slab(span,10,0.28) | color(0.68,0.62,0.5)\n_pier = column(0.21,3.4) | color(0.87,0.81,0.68)\ninst(_pier,at=[(i*2.2,j,0) for i in [-2,-1,0,1,2] for j in [-4,-2.4,2.4,4]],name=\"piers\")\nroofs = box(span,2.5,0.3,at=[(0,i*3.2,3.55) for i in [-1,1]]) | bevel(all,0.09,detail) | color(0.36,0.46,0.36)\n_bench = table(1.8,0.52,0.46) | color(0.52,0.27,0.11)\ninst(_bench,at=[(i*2.2,j*3.2,0) for i in [-1,0,1] for j in [-1,1]],name=\"benches\")\n_planter = plant(0.36,1.32) | color(0.23,0.41,0.18)\ninst(_planter,at=[(i*4.4,j*1.4,0) for i in [-1,1] for j in [-1,1]],name=\"planters\")",
+    "parameters": [
+      {
+        "name": "span",
+        "value": 12,
+        "unit": "m",
+        "min": 10,
+        "max": 16,
+        "step": 0.5,
+        "label": "Court width",
+        "group": "Layout"
+      }
+    ],
+    "preview": "previews/court-loggia.png",
+    "stats": {
+      "faces": 290,
+      "tris": 14624,
+      "watertight": true,
+      "size": [
+        12,
+        10,
+        3.9799999999999995
+      ],
+      "parts": 2
+    },
+    "units": "m"
+  },
+  {
+    "id": "courtyard-house",
+    "title": "Gabled garden house",
+    "prompt": "Gabled garden house",
+    "category": "architecture",
+    "detail": "ultra",
+    "tags": [
+      "house",
+      "architecture",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the gabled garden house with its fitted details and finishes.",
+    "script": "dim0 = 10.4 # @param dim0 m 4..24 \"width\" step=0.2 group=\"Form\"\ndim1 = 8.2 # @param dim1 m 4..20 \"depth\" step=0.2 group=\"Form\"\ndim2 = 2 # @param dim2 count 1..3 \"stories\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\nhouse(width=dim0,depth=dim1,stories=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 10.4,
+        "unit": "m",
+        "min": 4,
+        "max": 24,
+        "step": 0.2,
+        "label": "width",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 8.2,
+        "unit": "m",
+        "min": 4,
+        "max": 20,
+        "step": 0.2,
+        "label": "depth",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 2,
+        "unit": "count",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "label": "stories",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/courtyard-house.png",
+    "stats": {
+      "faces": 24746,
+      "tris": 29394,
+      "watertight": true,
+      "size": [
+        11.56,
+        11.475,
+        10.03001
+      ],
+      "parts": 108
+    },
+    "units": "m"
+  },
+  {
     "id": "crank-wheel",
     "title": "Crank wheel",
     "prompt": "Make an eccentric crank drive with an offset pin.",
     "category": "gear-mechanism",
+    "detail": "standard",
     "tags": [
       "crank",
       "linkage",
@@ -650,6 +1822,7 @@
     "title": "Desk clock",
     "prompt": "A round analog clock on a small rectangular stand.",
     "category": "product",
+    "detail": "standard",
     "tags": [
       "clock",
       "time",
@@ -688,6 +1861,7 @@
     "title": "Drawer cabinet",
     "prompt": "A low credenza with three oak drawer fronts and brass pulls.",
     "category": "furniture",
+    "detail": "standard",
     "tags": [
       "cabinet",
       "drawer",
@@ -722,10 +1896,70 @@
     "units": "mm"
   },
   {
+    "id": "drive-spindle",
+    "title": "Stepped drive shaft",
+    "prompt": "Stepped drive shaft",
+    "category": "mechanical",
+    "detail": "ultra",
+    "tags": [
+      "shaft",
+      "mechanical",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the stepped drive shaft with its fitted details and finishes.",
+    "script": "dim0 = 185 # @param dim0 mm 60..420 \"total length\" step=5 group=\"Form\"\ndim1 = 30 # @param dim1 mm 10..80 \"main diameter\" step=1 group=\"Form\"\ndim2 = 20 # @param dim2 mm 6..60 \"left step diameter\" step=1 group=\"Form\"\nunits(\"mm\")\n# part body\nshaft(totalLength=dim0,mainDiameter=dim1,leftStepDiameter=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 185,
+        "unit": "mm",
+        "min": 60,
+        "max": 420,
+        "step": 5,
+        "label": "total length",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 30,
+        "unit": "mm",
+        "min": 10,
+        "max": 80,
+        "step": 1,
+        "label": "main diameter",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 20,
+        "unit": "mm",
+        "min": 6,
+        "max": 60,
+        "step": 1,
+        "label": "left step diameter",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/drive-spindle.png",
+    "stats": {
+      "faces": 8806,
+      "tris": 10132,
+      "watertight": true,
+      "size": [
+        185,
+        42,
+        42
+      ],
+      "parts": 2
+    },
+    "units": "mm"
+  },
+  {
     "id": "dune-field",
     "title": "Dune field",
     "prompt": "Windswept sand dunes with a band of red stone.",
     "category": "landscape",
+    "detail": "standard",
     "tags": [
       "desert",
       "hills",
@@ -765,6 +1999,7 @@
     "title": "Field camera",
     "prompt": "A compact retro camera with a stepped lens and shutter release.",
     "category": "product",
+    "detail": "standard",
     "tags": [
       "camera",
       "photography",
@@ -799,10 +2034,111 @@
     "units": "mm"
   },
   {
+    "id": "field-kit",
+    "title": "Red mechanic’s toolbox",
+    "prompt": "Red mechanic’s toolbox",
+    "category": "prop",
+    "detail": "ultra",
+    "tags": [
+      "toolbox",
+      "prop",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the red mechanic’s toolbox with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ntoolbox(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/field-kit.png",
+    "stats": {
+      "faces": 2678,
+      "tris": 4244,
+      "watertight": true,
+      "size": [
+        0.54,
+        0.29300000000000004,
+        0.35100000000000003
+      ],
+      "parts": 10
+    },
+    "units": "m"
+  },
+  {
+    "id": "field-radio",
+    "title": "Field receiver",
+    "prompt": "A portable field radio with a recessed grille, bronze dials, carry handle and ridged tuning wheel.",
+    "category": "product",
+    "detail": "high",
+    "tags": [
+      "radio",
+      "product",
+      "speaker",
+      "vents",
+      "dial"
+    ],
+    "notes": "A portable field radio with a recessed grille, bronze dials, carry handle and ridged tuning wheel. Keep the material boundaries and named assemblies independently editable.",
+    "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nhousing = box(radius*5,50,90,z0=0) | bevel(all,6,2*detail) | color(0.16,0.33,0.31)\nface = box(130,76,4,z0=0) | bevel(vertical,4,detail) | cut(vent_slots(14,5,10) | scale(1,3.5,1) | move(-22,0,0)) | rot(90,0,0) | move(0,-25,45) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\nedge = panel_groove(128,74,1) | rot(90,0,0) | move(0,-29,45) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ncarry = handle(96,26,6) | move(0,0,90) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ndial = knurled_band(13,9) | rot(90,0,0) | move(39,-29,60) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ncap = cyl(11,10,segs=24*detail) | rot(90,0,0) | move(39,-34,60) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\nslider = rib_array(6,3,2) | rot(90,0,0) | move(39,-29,26) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_fix = screw_head(1.8,1.3) | rot(90,0,0) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ninst(_fix,at=[(i*59,-30,45+j*32) for i in [-1,1] for j in [-1,1]],name=\"fixings\")",
+    "parameters": [
+      {
+        "name": "radius",
+        "value": 30,
+        "unit": "mm",
+        "min": 28,
+        "max": 36,
+        "step": 1,
+        "label": "Outer radius",
+        "group": "Profile"
+      }
+    ],
+    "preview": "previews/field-radio.png",
+    "stats": {
+      "faces": 2940,
+      "tris": 5336,
+      "watertight": true,
+      "size": [
+        150,
+        64,
+        116
+      ],
+      "parts": 7
+    },
+    "units": "mm"
+  },
+  {
     "id": "flooded-foothills",
     "title": "Flooded foothills",
     "prompt": "Show a rolling valley partially flooded by a lake.",
     "category": "landscape",
+    "detail": "standard",
     "tags": [
       "lake",
       "valley",
@@ -842,6 +2178,7 @@
     "title": "Gallery hall",
     "prompt": "A small exhibition room with sculptures on three plinths.",
     "category": "interior",
+    "detail": "standard",
     "tags": [
       "gallery",
       "interior",
@@ -881,6 +2218,7 @@
     "title": "Garden cabin",
     "prompt": "A timber cabin with a gable roof, entry and chimney.",
     "category": "architecture",
+    "detail": "standard",
     "tags": [
       "house",
       "cabin",
@@ -916,10 +2254,190 @@
     "units": "m"
   },
   {
+    "id": "garden-cat",
+    "title": "Stone cat sculpture",
+    "prompt": "Stone cat sculpture",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "sculpted_cat",
+      "character",
+      "cat",
+      "realistic cat"
+    ],
+    "notes": "Sculpted cat with individually finished, editable parts",
+    "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nsculpted_cat(size=dim0,widthScale=dim1,depthScale=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.4,
+        "max": 3,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.72,
+        "max": 1.35,
+        "step": 0.01,
+        "label": "width Scale",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.75,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "depth Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/garden-cat.png",
+    "stats": {
+      "faces": 36750,
+      "tris": 73428,
+      "watertight": true,
+      "size": [
+        0.46816,
+        0.46816,
+        0.4593933578666667
+      ],
+      "parts": 3
+    },
+    "units": "m"
+  },
+  {
+    "id": "glass-tower",
+    "title": "Terraced office tower",
+    "prompt": "Terraced office tower",
+    "category": "architecture",
+    "detail": "ultra",
+    "tags": [
+      "tower",
+      "architecture",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the terraced office tower with its fitted details and finishes.",
+    "script": "dim0 = 24 # @param dim0 m 10..52 \"base width\" step=1 group=\"Form\"\ndim1 = 20 # @param dim1 m 10..48 \"base depth\" step=1 group=\"Form\"\ndim2 = 3 # @param dim2 count 1..6 \"podium floors\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ntower(baseWidth=dim0,baseDepth=dim1,podiumFloors=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 24,
+        "unit": "m",
+        "min": 10,
+        "max": 52,
+        "step": 1,
+        "label": "base width",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 20,
+        "unit": "m",
+        "min": 10,
+        "max": 48,
+        "step": 1,
+        "label": "base depth",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 3,
+        "unit": "count",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "label": "podium floors",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/glass-tower.png",
+    "stats": {
+      "faces": 4190,
+      "tris": 28064,
+      "watertight": true,
+      "size": [
+        30,
+        26.863999999999997,
+        98.44
+      ],
+      "parts": 16
+    },
+    "units": "m"
+  },
+  {
+    "id": "granite-outcrop",
+    "title": "Granite boulder and scree",
+    "prompt": "Granite boulder and scree",
+    "category": "nature",
+    "detail": "ultra",
+    "tags": [
+      "scan_rock",
+      "nature",
+      "scanned rock",
+      "realistic boulder"
+    ],
+    "notes": "Scanned granite boulder with individually finished, editable parts",
+    "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nscan_rock(size=dim0,widthScale=dim1,depthScale=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.4,
+        "max": 3,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.72,
+        "max": 1.35,
+        "step": 0.01,
+        "label": "width Scale",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.75,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "depth Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/granite-outcrop.png",
+    "stats": {
+      "faces": 96960,
+      "tris": 189960,
+      "watertight": true,
+      "size": [
+        1.4624293423008277,
+        1.8203028472222222,
+        0.998685795017
+      ],
+      "parts": 5
+    },
+    "units": "m"
+  },
+  {
     "id": "hall-bench",
     "title": "Hall bench",
     "prompt": "An oak slat bench with square metal legs.",
     "category": "furniture",
+    "detail": "standard",
     "tags": [
       "bench",
       "seat",
@@ -958,6 +2476,7 @@
     "title": "Harbor lantern",
     "prompt": "Make a vintage brass lantern with a wire cage and chimney.",
     "category": "prop",
+    "detail": "standard",
     "tags": [
       "lantern",
       "lamp",
@@ -996,6 +2515,7 @@
     "title": "Harbor tug",
     "prompt": "A small workboat with a stack, cabin and rubber fenders.",
     "category": "vehicle",
+    "detail": "standard",
     "tags": [
       "boat",
       "tug",
@@ -1035,6 +2555,7 @@
     "title": "Heat sink",
     "prompt": "Make a passive heatsink with thin parallel fins and four mounting holes.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "thermal",
       "heatsink",
@@ -1074,6 +2595,7 @@
     "title": "Hill pavilion",
     "prompt": "A classical open pavilion with columns and a triangular pediment.",
     "category": "architecture",
+    "detail": "standard",
     "tags": [
       "architecture",
       "temple",
@@ -1113,6 +2635,7 @@
     "title": "Hinge pair",
     "prompt": "Build two hinge leaves with interlocking knuckles and a pin.",
     "category": "assembly",
+    "detail": "standard",
     "tags": [
       "assembly",
       "hinge",
@@ -1148,10 +2671,91 @@
     "units": "mm"
   },
   {
+    "id": "index-coupling",
+    "title": "Index coupling",
+    "prompt": "A machined flanged coupling with knurled collar, washers and six through bolts.",
+    "category": "mechanical",
+    "detail": "high",
+    "tags": [
+      "bearing",
+      "flange",
+      "coupling",
+      "bolts"
+    ],
+    "notes": "A machined flanged coupling with knurled collar, washers and six through bolts. Keep the material boundaries and named assemblies independently editable.",
+    "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nflange = pipe(radius,12,7,segs=32*detail,z0=0) | bevel(all,0.45,detail) | cut(bolt_circle(6,radius-5,1.8,7)) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\nhub = pipe(18,12,19,segs=32*detail,z0=7) | bevel(top_rim,0.65,detail) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ngrip = knurled_band(21.4,10) | move(0,0,10) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\n_bolt = bolt(1.7,11) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_nut = hex_nut(1.75,3) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ninst(_bolt,at=[((radius-5)*cos(pi*i/3),(radius-5)*sin(pi*i/3),7) for i in range(6)],name=\"bolts\")\ninst(_nut,at=[((radius-5)*cos(pi*i/3),(radius-5)*sin(pi*i/3),-3) for i in range(6)],name=\"nuts\")\nseal = trim_ring(16,1.2) | move(0,0,26) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)",
+    "parameters": [
+      {
+        "name": "radius",
+        "value": 30,
+        "unit": "mm",
+        "min": 28,
+        "max": 36,
+        "step": 1,
+        "label": "Outer radius",
+        "group": "Profile"
+      }
+    ],
+    "preview": "previews/index-coupling.png",
+    "stats": {
+      "faces": 8744,
+      "tris": 14528,
+      "watertight": true,
+      "size": [
+        59.9836365647277,
+        59.9836365647277,
+        27.2
+      ],
+      "parts": 4
+    },
+    "units": "mm"
+  },
+  {
+    "id": "inspection-port",
+    "title": "Inspection port",
+    "prompt": "A hinged circular inspection hatch with concentric rims, rivets, sight glass and a lever.",
+    "category": "mechanical",
+    "detail": "high",
+    "tags": [
+      "mechanical",
+      "hinge",
+      "pressure",
+      "hatch"
+    ],
+    "notes": "A hinged circular inspection hatch with concentric rims, rivets, sight glass and a lever. Keep the material boundaries and named assemblies independently editable.",
+    "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nrim = pipe(radius,18,6,segs=32*detail,z0=0) | bevel(all,0.6,detail) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\nglass = cyl(18,4,segs=32*detail,z0=1) | mat(\"glass\",color=(0.32,0.59,0.7),alpha=0.5)\njoint = hinge(3,16) | move(0,-radius-2,3) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\nring = trim_ring(20,1.6) | move(0,0,6) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\npull = handle(16,7,2) | move(0,radius-5,6) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_pin = rivet(1.5,4) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\ninst(_pin,at=[((radius-4)*cos(pi*i/12),(radius-4)*sin(pi*i/12),6) for i in range(24)],name=\"studs\")",
+    "parameters": [
+      {
+        "name": "radius",
+        "value": 30,
+        "unit": "mm",
+        "min": 28,
+        "max": 36,
+        "step": 1,
+        "label": "Outer radius",
+        "group": "Profile"
+      }
+    ],
+    "preview": "previews/inspection-port.png",
+    "stats": {
+      "faces": 6634,
+      "tris": 23376,
+      "watertight": true,
+      "size": [
+        59.9781820863036,
+        64.9890910431518,
+        13
+      ],
+      "parts": 5
+    },
+    "units": "mm"
+  },
+  {
     "id": "instrument-pod",
     "title": "Instrument pod",
     "prompt": "Make a handheld instrument housing with a screen and three keys.",
     "category": "enclosure",
+    "detail": "standard",
     "tags": [
       "panel",
       "screen",
@@ -1187,10 +2791,129 @@
     "units": "mm"
   },
   {
+    "id": "interceptor",
+    "title": "Twin engine fighter jet",
+    "prompt": "Twin engine fighter jet",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "fighter_jet",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the twin engine fighter jet with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncompact_fighter_jet(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/interceptor.png",
+    "stats": {
+      "faces": 21590,
+      "tris": 42620,
+      "watertight": true,
+      "size": [
+        11.799999999999999,
+        15.181000000000001,
+        3.812959757107654
+      ],
+      "parts": 35
+    },
+    "units": "m"
+  },
+  {
+    "id": "kit-fox",
+    "title": "Stylized woodland fox",
+    "prompt": "Stylized woodland fox",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "creature",
+      "character",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the stylized woodland fox with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncreature(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/kit-fox.png",
+    "stats": {
+      "faces": 18724,
+      "tris": 36152,
+      "watertight": true,
+      "size": [
+        1.4836067145005765,
+        1.6131144022426973,
+        2.742338403903201
+      ],
+      "parts": 24
+    },
+    "units": "m"
+  },
+  {
     "id": "kitchen-bay",
     "title": "Kitchen bay",
     "prompt": "An L-shaped kitchen with an island and hanging lights.",
     "category": "interior",
+    "detail": "standard",
     "tags": [
       "kitchen",
       "island",
@@ -1230,6 +2953,7 @@
     "title": "Linear actuator",
     "prompt": "A hydraulic cylinder assembly with a clevis eye.",
     "category": "assembly",
+    "detail": "standard",
     "tags": [
       "assembly",
       "actuator",
@@ -1265,10 +2989,191 @@
     "units": "mm"
   },
   {
+    "id": "linen-suite",
+    "title": "Linen suite",
+    "prompt": "A furnished suite with linen bedding, paired nightstands, sconces and an occasional chair.",
+    "category": "interior",
+    "detail": "high",
+    "tags": [
+      "room",
+      "bedroom",
+      "furniture",
+      "linen",
+      "oak"
+    ],
+    "notes": "A furnished suite with linen bedding, paired nightstands, sconces and an occasional chair. Keep the material boundaries and named assemblies independently editable.",
+    "script": "width = 7 # @param width m 6..12 \"Room width\" step=0.1 group=\"Layout\"\ndepth = 5 # @param depth m 5..10 \"Room depth\" step=0.1 group=\"Layout\"\nrise = 3 # @param rise m 2.8..4 \"Ceiling height\" step=0.1 group=\"Layout\"\nunits(\"m\")\nfloor = ground_slab(width,depth,0.15) | mat(\"limestone\",color=(0.72,0.68,0.57))\nrear = open_wall(width,0.14,rise,2.2,1.45,0.9) | move(0,depth/2,0) | color(0.85,0.82,0.74)\nsash = window_frame(2.2,0.16,1.45) | move(0,depth/2,0.9) | color(0.25,0.28,0.27)\nglass = box(2.12,0.02,1.37) | move(0,depth/2,1.62) | mat(\"glazing\",color=(0.6,0.79,0.86),alpha=0.36)\nside = open_wall(depth,0.14,rise,1,2.2) | rot(0,0,90) | move(-width/2,0,0) | color(0.72,0.68,0.6)\nentry = door(0.98,0.08,2.18) | rot(0,0,90) | move(-width/2,0,0) | color(0.36,0.2,0.12)\nrunner = rug(3.4,2.65,0.018) | move(0,-0.4,0) | color(0.27,0.43,0.43)\nlight = lamp(0.26,1.65) | move(-2.3,1.6,0) | color(0.92,0.66,0.34)\nfern = plant(0.28,1.15) | move(2.4,1.9,0) | color(0.25,0.42,0.23)\n\nframe = bed(1.9,2.3,1.1) | move(0,0.45,0.018) | color(0.82,0.74,0.58)\npillows = box(0.77,0.41,0.16,at=[(i*0.43,1.18,0.74) for i in [-1,1]]) | bevel(all,0.072,detail*2) | color(0.94,0.92,0.85)\nstand = cabinet(0.68,0.52,0.63) | move(-1.5,1.28,0) | color(0.45,0.27,0.16)\ninst(stand,at=[(3,0,0)],name=\"nightstand\")\n_reading = lamp(0.17,0.52) | color(0.92,0.74,0.48)\ninst(_reading,at=[(i*1.5,1.28,0.63) for i in [-1,1]],name=\"reading\")\nseat = chair(0.58,0.54,0.94) | rot(0,0,-35) | move(2.4,-1.46,0) | color(0.69,0.31,0.17)",
+    "parameters": [
+      {
+        "name": "width",
+        "value": 7,
+        "unit": "m",
+        "min": 6,
+        "max": 12,
+        "step": 0.1,
+        "label": "Room width",
+        "group": "Layout"
+      },
+      {
+        "name": "depth",
+        "value": 5,
+        "unit": "m",
+        "min": 5,
+        "max": 10,
+        "step": 0.1,
+        "label": "Room depth",
+        "group": "Layout"
+      },
+      {
+        "name": "rise",
+        "value": 3,
+        "unit": "m",
+        "min": 2.8,
+        "max": 4,
+        "step": 0.1,
+        "label": "Ceiling height",
+        "group": "Layout"
+      }
+    ],
+    "preview": "previews/linen-suite.png",
+    "stats": {
+      "faces": 3553,
+      "tris": 6416,
+      "watertight": true,
+      "size": [
+        7.07,
+        5.08,
+        3.15
+      ],
+      "parts": 13
+    },
+    "units": "m"
+  },
+  {
+    "id": "little-drake",
+    "title": "Little green dragon",
+    "prompt": "Little green dragon",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "dragon",
+      "character",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the little green dragon with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ndragon(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/little-drake.png",
+    "stats": {
+      "faces": 18292,
+      "tris": 35144,
+      "watertight": true,
+      "size": [
+        1.9160832135252757,
+        1.6131144022426973,
+        2.742338403903201
+      ],
+      "parts": 24
+    },
+    "units": "m"
+  },
+  {
+    "id": "loading-dock",
+    "title": "Framed shipping crate",
+    "prompt": "Framed shipping crate",
+    "category": "prop",
+    "detail": "ultra",
+    "tags": [
+      "crate",
+      "prop",
+      "crate",
+      "wooden crate"
+    ],
+    "notes": "Framed shipping crate with individual siding planks, base skids, mitered diagonal/X-bracing, steel corner brackets, carrying handles, hinges, latch, and optional open lid.",
+    "script": "dim0 = 0.9 # @param dim0 m 0.35..2 \"width\" step=0.01 group=\"Form\"\ndim1 = 0.65 # @param dim1 m 0.35..1.6 \"depth\" step=0.01 group=\"Form\"\ndim2 = 0.6 # @param dim2 m 0.3..1.4 \"height\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\ncrate(width=dim0,depth=dim1,height=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 0.9,
+        "unit": "m",
+        "min": 0.35,
+        "max": 2,
+        "step": 0.01,
+        "label": "width",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.65,
+        "unit": "m",
+        "min": 0.35,
+        "max": 1.6,
+        "step": 0.01,
+        "label": "depth",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.6,
+        "unit": "m",
+        "min": 0.3,
+        "max": 1.4,
+        "step": 0.01,
+        "label": "height",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/loading-dock.png",
+    "stats": {
+      "faces": 6226,
+      "tris": 10980,
+      "watertight": true,
+      "size": [
+        1.0248274996176983,
+        0.6960000000000001,
+        0.6
+      ],
+      "parts": 69
+    },
+    "units": "m"
+  },
+  {
     "id": "lock-nut",
     "title": "Lock nut",
     "prompt": "A chamfered hex nut with a nylon insert collar.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "nut",
       "hex",
@@ -1308,6 +3213,7 @@
     "title": "Loft stairs",
     "prompt": "A wood stair run to a mezzanine against a colored wall.",
     "category": "interior",
+    "detail": "standard",
     "tags": [
       "loft",
       "staircase",
@@ -1343,10 +3249,70 @@
     "units": "m"
   },
   {
+    "id": "meadow-blooms",
+    "title": "Meadow wildflowers",
+    "prompt": "Meadow wildflowers",
+    "category": "nature",
+    "detail": "ultra",
+    "tags": [
+      "flowers",
+      "nature",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the meadow wildflowers with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\nflowers(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/meadow-blooms.png",
+    "stats": {
+      "faces": 14888,
+      "tris": 28904,
+      "watertight": true,
+      "size": [
+        0.5043324480453202,
+        0.5495657634563555,
+        0.5346675712312264
+      ],
+      "parts": 70
+    },
+    "units": "m"
+  },
+  {
     "id": "motor-foot",
     "title": "Motor foot",
     "prompt": "A four bolt rectangular motor mount with a central clearance hole.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "mount",
       "plate",
@@ -1382,10 +3348,249 @@
     "units": "mm"
   },
   {
+    "id": "mountain-pine",
+    "title": "Mountain pine with tiered branches",
+    "prompt": "Mountain pine with tiered branches",
+    "category": "nature",
+    "detail": "ultra",
+    "tags": [
+      "tree",
+      "nature",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the mountain pine with tiered branches with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ntree(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/mountain-pine.png",
+    "stats": {
+      "faces": 20406,
+      "tris": 28668,
+      "watertight": true,
+      "size": [
+        3.6728147976060175,
+        3.386980165811979,
+        5.3500000000000005
+      ],
+      "parts": 384
+    },
+    "units": "m"
+  },
+  {
+    "id": "oak-cask",
+    "title": "Oak barrel with steel hoops",
+    "prompt": "Oak barrel with steel hoops",
+    "category": "prop",
+    "detail": "ultra",
+    "tags": [
+      "barrel",
+      "prop",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the oak barrel with steel hoops with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncompact_barrel(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/oak-cask.png",
+    "stats": {
+      "faces": 12996,
+      "tris": 24048,
+      "watertight": true,
+      "size": [
+        0.6619999999999999,
+        0.6619999999999999,
+        0.94
+      ],
+      "parts": 22
+    },
+    "units": "m"
+  },
+  {
+    "id": "oak-library",
+    "title": "Oak reading room",
+    "prompt": "A reading room with an oak bookcase, teal rug, sofa and coffee table.",
+    "category": "interior",
+    "detail": "high",
+    "tags": [
+      "room",
+      "sofa",
+      "shelf",
+      "reading",
+      "lamp"
+    ],
+    "notes": "A reading room with an oak bookcase, teal rug, sofa and coffee table. Keep the material boundaries and named assemblies independently editable.",
+    "script": "width = 7 # @param width m 6..12 \"Room width\" step=0.1 group=\"Layout\"\ndepth = 5 # @param depth m 5..10 \"Room depth\" step=0.1 group=\"Layout\"\nrise = 3 # @param rise m 2.8..4 \"Ceiling height\" step=0.1 group=\"Layout\"\nunits(\"m\")\nfloor = ground_slab(width,depth,0.15) | mat(\"limestone\",color=(0.72,0.68,0.57))\nrear = open_wall(width,0.14,rise,2.2,1.45,0.9) | move(0,depth/2,0) | color(0.85,0.82,0.74)\nsash = window_frame(2.2,0.16,1.45) | move(0,depth/2,0.9) | color(0.25,0.28,0.27)\nglass = box(2.12,0.02,1.37) | move(0,depth/2,1.62) | mat(\"glazing\",color=(0.6,0.79,0.86),alpha=0.36)\nside = open_wall(depth,0.14,rise,1,2.2) | rot(0,0,90) | move(-width/2,0,0) | color(0.72,0.68,0.6)\nentry = door(0.98,0.08,2.18) | rot(0,0,90) | move(-width/2,0,0) | color(0.36,0.2,0.12)\nrunner = rug(3.4,2.65,0.018) | move(0,-0.4,0) | color(0.27,0.43,0.43)\nlight = lamp(0.26,1.65) | move(-2.3,1.6,0) | color(0.92,0.66,0.34)\nfern = plant(0.28,1.15) | move(2.4,1.9,0) | color(0.25,0.42,0.23)\n\nlounge = sofa(2.3,0.96,0.85) | move(0,0.8,0.018) | color(0.74,0.4,0.23)\ndesk = table(1.5,0.76,0.48) | move(0,-0.62,0.018) | color(0.47,0.28,0.17)\nbookcase = shelves(2,0.4,2.2) | rot(0,0,-90) | move(2.55,-0.3,0) | color(0.42,0.22,0.12)\n_book = box(0.27,0.064,0.32,z0=0) | bevel(all,0.01,detail) | color(0.51,0.19,0.11)\ninst(_book,at=[(2.55,i*0.086-1.1,0.127+j*0.4972) for i in range(15) for j in range(4)],name=\"books\")\n_cup = pipe(0.046,0.039,0.09,z0=0) | color(0.82,0.81,0.73)\nprops(_cup,4,0,-0.62,1.38,0.68,0.08,0.498,15)",
+    "parameters": [
+      {
+        "name": "width",
+        "value": 7,
+        "unit": "m",
+        "min": 6,
+        "max": 12,
+        "step": 0.1,
+        "label": "Room width",
+        "group": "Layout"
+      },
+      {
+        "name": "depth",
+        "value": 5,
+        "unit": "m",
+        "min": 5,
+        "max": 10,
+        "step": 0.1,
+        "label": "Room depth",
+        "group": "Layout"
+      },
+      {
+        "name": "rise",
+        "value": 3,
+        "unit": "m",
+        "min": 2.8,
+        "max": 4,
+        "step": 0.1,
+        "label": "Ceiling height",
+        "group": "Layout"
+      }
+    ],
+    "preview": "previews/oak-library.png",
+    "stats": {
+      "faces": 4134,
+      "tris": 15754,
+      "watertight": true,
+      "size": [
+        7.07,
+        5.08,
+        3.15
+      ],
+      "parts": 12
+    },
+    "units": "m"
+  },
+  {
+    "id": "open-bearing",
+    "title": "Open bearing with rolling elements",
+    "prompt": "Open bearing with rolling elements",
+    "category": "mechanical",
+    "detail": "ultra",
+    "tags": [
+      "bearing",
+      "mechanical",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the open bearing with rolling elements with its fitted details and finishes.",
+    "script": "dim0 = 25 # @param dim0 mm 6..110 \"inner diameter\" step=1 group=\"Form\"\ndim1 = 52 # @param dim1 mm 18..180 \"outer diameter\" step=1 group=\"Form\"\ndim2 = 15 # @param dim2 mm 5..48 \"width\" step=1 group=\"Form\"\nunits(\"mm\")\n# part body\nbearing(innerDiameter=dim0,outerDiameter=dim1,width=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 25,
+        "unit": "mm",
+        "min": 6,
+        "max": 110,
+        "step": 1,
+        "label": "inner diameter",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 52,
+        "unit": "mm",
+        "min": 18,
+        "max": 180,
+        "step": 1,
+        "label": "outer diameter",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 15,
+        "unit": "mm",
+        "min": 5,
+        "max": 48,
+        "step": 1,
+        "label": "width",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/open-bearing.png",
+    "stats": {
+      "faces": 10299,
+      "tris": 18450,
+      "watertight": true,
+      "size": [
+        52,
+        52,
+        15
+      ],
+      "parts": 12
+    },
+    "units": "mm"
+  },
+  {
     "id": "open-bookcase",
     "title": "Open bookcase",
     "prompt": "A tall open shelf with adjustable shelf count.",
     "category": "furniture",
+    "detail": "standard",
     "tags": [
       "shelf",
       "storage",
@@ -1420,10 +3625,171 @@
     "units": "mm"
   },
   {
+    "id": "orbital-rover",
+    "title": "Orbital rover",
+    "prompt": "A six wheel exploration rover with treaded wheels, optical mast, solar panels and sprung axles.",
+    "category": "vehicle",
+    "detail": "high",
+    "tags": [
+      "vehicle",
+      "rover",
+      "wheels",
+      "suspension"
+    ],
+    "notes": "A six wheel exploration rover with treaded wheels, optical mast, solar panels and sprung axles. Keep the material boundaries and named assemblies independently editable.",
+    "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nbody = box(226,105,46,z0=36) | bevel(all,9,detail*2) | color(0.8,0.52,0.18)\n_wheel = torus(radius-7,7,segs=24*detail,rings=12*detail) | rot(90,0,0) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_hub = cyl(radius-11,17,segs=24*detail) | bevel(all,1.3,detail) | rot(90,0,0) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\n\naxles = cyl(4,152,axis=y,at=[(i*80,0,radius) for i in [-1,0,1]]) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ninst(_wheel,at=[(80*i,68*j,radius) for i in [-1,0,1] for j in [-1,1]],name=\"wheels\")\ninst(_hub,at=[(80*i,68*j,radius) for i in [-1,0,1] for j in [-1,1]],name=\"hubs\")\nmast = cyl(4,60,z0=82,segs=24*detail) | move(80,0,0) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\noptics = box(19,54,21,at=(80,0,143)) | bevel(all,3,detail) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ncells = box(18,30,3,at=[(i*20-96,j*32,83.5) for i in range(8) for j in [-1,0,1]]) | bevel(all,0.5,detail) | color(0.11,0.2,0.32)",
+    "parameters": [
+      {
+        "name": "radius",
+        "value": 30,
+        "unit": "mm",
+        "min": 28,
+        "max": 36,
+        "step": 1,
+        "label": "Outer radius",
+        "group": "Profile"
+      }
+    ],
+    "preview": "previews/orbital-rover.png",
+    "stats": {
+      "faces": 3392,
+      "tris": 53360,
+      "watertight": true,
+      "size": [
+        226,
+        152,
+        127.5
+      ],
+      "parts": 5
+    },
+    "units": "mm"
+  },
+  {
+    "id": "park-lantern",
+    "title": "Cast iron street lamp",
+    "prompt": "Cast iron street lamp",
+    "category": "prop",
+    "detail": "ultra",
+    "tags": [
+      "street_lamp",
+      "prop",
+      "street lamp",
+      "lamp post"
+    ],
+    "notes": "Architectural street lamp post supporting Victorian lantern, gooseneck reflector, modern LED cantilever, and double-lantern styles with fluted shafts, anchor bolts, access hatch, and emissive optics.",
+    "script": "dim0 = 4 # @param dim0 m 2.2..8 \"total Height\" step=0.01 group=\"Form\"\ndim1 = 0.2 # @param dim1 m 0.12..0.34 \"base Radius\" step=0.01 group=\"Form\"\ndim2 = 0.8 # @param dim2 m 0.35..1.4 \"base Height\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nstreet_lamp(totalHeight=dim0,baseRadius=dim1,baseHeight=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 4,
+        "unit": "m",
+        "min": 2.2,
+        "max": 8,
+        "step": 0.01,
+        "label": "total Height",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.2,
+        "unit": "m",
+        "min": 0.12,
+        "max": 0.34,
+        "step": 0.01,
+        "label": "base Radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.8,
+        "unit": "m",
+        "min": 0.35,
+        "max": 1.4,
+        "step": 0.01,
+        "label": "base Height",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/park-lantern.png",
+    "stats": {
+      "faces": 3443,
+      "tris": 6604,
+      "watertight": true,
+      "size": [
+        0.44442,
+        0.44442,
+        4.0494
+      ],
+      "parts": 18
+    },
+    "units": "m"
+  },
+  {
+    "id": "patrol-fighter",
+    "title": "Swept-wing fighter with cockpit and twin nozzles",
+    "prompt": "Swept-wing fighter with cockpit and twin nozzles",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "fighter_jet",
+      "vehicle",
+      "fighter jet",
+      "jet"
+    ],
+    "notes": "Modern stealth/4.5-generation fighter jet with chine fuselage, bubble canopy over cockpit interior, swept wings, vectoring titanium nozzles, missiles, and retractable landing gear.",
+    "script": "dim0 = 16 # @param dim0 m 11..22 \"length\" step=0.01 group=\"Form\"\ndim1 = 11.4 # @param dim1 m 7.5..16 \"wingspan\" step=0.01 group=\"Form\"\ndim2 = 3.2 # @param dim2 m 2.2..4.4 \"fuselage width\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nfighter_jet(length=dim0,wingspan=dim1,fuselage_width=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 16,
+        "unit": "m",
+        "min": 11,
+        "max": 22,
+        "step": 0.01,
+        "label": "length",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 11.4,
+        "unit": "m",
+        "min": 7.5,
+        "max": 16,
+        "step": 0.01,
+        "label": "wingspan",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 3.2,
+        "unit": "m",
+        "min": 2.2,
+        "max": 4.4,
+        "step": 0.01,
+        "label": "fuselage width",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/patrol-fighter.png",
+    "stats": {
+      "faces": 10894,
+      "tris": 26096,
+      "watertight": true,
+      "size": [
+        17.60964,
+        11.7392,
+        5.4164890099299745
+      ],
+      "parts": 106
+    },
+    "units": "m"
+  },
+  {
     "id": "pedestal-table",
     "title": "Pedestal table",
     "prompt": "A circular cafe table with a flared foot.",
     "category": "furniture",
+    "detail": "standard",
     "tags": [
       "table",
       "cafe",
@@ -1462,6 +3828,7 @@
     "title": "Pour over dripper",
     "prompt": "Make a ceramic filter cone with a perforated base ring.",
     "category": "product",
+    "detail": "standard",
     "tags": [
       "coffee",
       "kitchen",
@@ -1496,10 +3863,70 @@
     "units": "mm"
   },
   {
+    "id": "precision-gear",
+    "title": "Involute gear with keyed hub",
+    "prompt": "Involute gear with keyed hub",
+    "category": "mechanical",
+    "detail": "ultra",
+    "tags": [
+      "spur_gear",
+      "mechanical",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the involute gear with keyed hub with its fitted details and finishes.",
+    "script": "dim0 = 28 # @param dim0 count 8..72 \"teeth\" step=1 group=\"Form\"\ndim1 = 3 # @param dim1 mm 0.8..10 \"module\" step=0.25 group=\"Form\"\ndim2 = 20 # @param dim2 deg 14.5..30 \"pressure angle deg\" step=0.5 group=\"Form\"\nunits(\"mm\")\n# part body\nspur_gear(teeth=dim0,module=dim1,pressureAngleDeg=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 28,
+        "unit": "count",
+        "min": 8,
+        "max": 72,
+        "step": 1,
+        "label": "teeth",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 3,
+        "unit": "mm",
+        "min": 0.8,
+        "max": 10,
+        "step": 0.25,
+        "label": "module",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 20,
+        "unit": "deg",
+        "min": 14.5,
+        "max": 30,
+        "step": 0.5,
+        "label": "pressure angle deg",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/precision-gear.png",
+    "stats": {
+      "faces": 6672,
+      "tris": 6672,
+      "watertight": true,
+      "size": [
+        89.97532,
+        89.97532,
+        26
+      ],
+      "parts": 1
+    },
+    "units": "mm"
+  },
+  {
     "id": "rangefinder",
     "title": "Rangefinder",
     "prompt": "Design a burnt orange rangefinder camera with a knurled telescopic lens, a ribbed grip and machined dials.",
     "category": "product",
+    "detail": "standard",
     "tags": [
       "camera",
       "rangefinder",
@@ -1569,6 +3996,7 @@
     "title": "Reading chair",
     "prompt": "A wide chair with a moss cushion and oak backrest.",
     "category": "furniture",
+    "detail": "standard",
     "tags": [
       "chair",
       "seat",
@@ -1607,6 +4035,7 @@
     "title": "Reading nook",
     "prompt": "A corner room with a window, daybed and side table.",
     "category": "interior",
+    "detail": "standard",
     "tags": [
       "room",
       "window",
@@ -1642,10 +4071,170 @@
     "units": "m"
   },
   {
+    "id": "red-gorge",
+    "title": "Red gorge",
+    "prompt": "A river cuts through striated red canyon walls and scattered boulders.",
+    "category": "landscape",
+    "detail": "high",
+    "tags": [
+      "canyon",
+      "desert",
+      "terrain",
+      "erosion"
+    ],
+    "notes": "A river cuts through striated red canyon walls and scattered boulders. Keep the material boundaries and named assemblies independently editable.",
+    "script": "extent = 120 # @param extent m 80..400 \"Site width\" step=5 group=\"Terrain\"\nrelief = 18 # @param relief m 5..50 \"Relief\" step=1 group=\"Terrain\"\nseed = 18 # @param seed count 0..10000 \"Noise seed\" step=1 group=\"Terrain\"\nwarp = 0.16 # @param warp ratio 0..0.6 \"Domain warp\" step=0.01 group=\"Terrain\"\nerosion = 0.8 # @param erosion ratio 0..1 \"Erosion\" step=0.05 group=\"Terrain\"\nlevel = 0 # @param level m 0..16 \"Water level\" step=0.25 group=\"Water\"\ndensity = 0.9 # @param density ratio 0..1 \"Ground cover\" step=0.05 group=\"Biomes\"\nunits(\"m\")\nlandscape(size=extent,height=relief,seed=seed,warp=warp,erosion=erosion,shape=\"canyon\",palette=\"desert\",sea=level,river=1,scatter=density)",
+    "parameters": [
+      {
+        "name": "extent",
+        "value": 120,
+        "unit": "m",
+        "min": 80,
+        "max": 400,
+        "step": 5,
+        "label": "Site width",
+        "group": "Terrain"
+      },
+      {
+        "name": "relief",
+        "value": 18,
+        "unit": "m",
+        "min": 5,
+        "max": 50,
+        "step": 1,
+        "label": "Relief",
+        "group": "Terrain"
+      },
+      {
+        "name": "seed",
+        "value": 18,
+        "unit": "count",
+        "min": 0,
+        "max": 10000,
+        "step": 1,
+        "label": "Noise seed",
+        "group": "Terrain"
+      },
+      {
+        "name": "warp",
+        "value": 0.16,
+        "unit": "ratio",
+        "min": 0,
+        "max": 0.6,
+        "step": 0.01,
+        "label": "Domain warp",
+        "group": "Terrain"
+      },
+      {
+        "name": "erosion",
+        "value": 0.8,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Erosion",
+        "group": "Terrain"
+      },
+      {
+        "name": "level",
+        "value": 0,
+        "unit": "m",
+        "min": 0,
+        "max": 16,
+        "step": 0.25,
+        "label": "Water level",
+        "group": "Water"
+      },
+      {
+        "name": "density",
+        "value": 0.9,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Ground cover",
+        "group": "Biomes"
+      }
+    ],
+    "preview": "previews/red-gorge.png",
+    "stats": {
+      "faces": 194282,
+      "tris": 214016,
+      "watertight": true,
+      "size": [
+        120,
+        120,
+        16.3123632
+      ],
+      "parts": 5
+    },
+    "units": "m"
+  },
+  {
+    "id": "red-stingray",
+    "title": "Red Corvette Stingray",
+    "prompt": "Red Corvette Stingray",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "front",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the red corvette stingray with its fitted details and finishes.",
+    "script": "dim0 = 2.72 # @param dim0 m 2.6..2.95 \"wheelbase\" step=0.01 group=\"Form\"\ndim1 = 0.35 # @param dim1 m 0.33..0.37 \"radius\" step=0.01 group=\"Form\"\ndim2 = 1.65 # @param dim2 m 1.57..1.73 \"track\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nvehicle(wheelbase=dim0,radius=dim1,track=dim2,style=\"front\",color=\"red\",spoiler=0)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 2.72,
+        "unit": "m",
+        "min": 2.6,
+        "max": 2.95,
+        "step": 0.01,
+        "label": "wheelbase",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.35,
+        "unit": "m",
+        "min": 0.33,
+        "max": 0.37,
+        "step": 0.01,
+        "label": "radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1.65,
+        "unit": "m",
+        "min": 1.57,
+        "max": 1.73,
+        "step": 0.01,
+        "label": "track",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/red-stingray.png",
+    "stats": {
+      "faces": 168164,
+      "tris": 299828,
+      "watertight": true,
+      "size": [
+        4.570140158302808,
+        2.206695,
+        1.2730736771203213
+      ],
+      "parts": 103
+    },
+    "units": "m"
+  },
+  {
     "id": "reduction-pair",
     "title": "Reduction pair",
     "prompt": "Two meshing spur gears with visible axle ends.",
     "category": "gear-mechanism",
+    "detail": "standard",
     "tags": [
       "transmission",
       "pair",
@@ -1681,10 +4270,71 @@
     "units": "mm"
   },
   {
+    "id": "rock-escarpment",
+    "title": "Weathered rock face",
+    "prompt": "Weathered rock face",
+    "category": "nature",
+    "detail": "ultra",
+    "tags": [
+      "scan_cliff",
+      "nature",
+      "scanned cliff",
+      "realistic cliff"
+    ],
+    "notes": "Scanned rock face with individually finished, editable parts",
+    "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nscan_cliff(size=dim0,widthScale=dim1,depthScale=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.4,
+        "max": 3,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.72,
+        "max": 1.35,
+        "step": 0.01,
+        "label": "width Scale",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.75,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "depth Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/rock-escarpment.png",
+    "stats": {
+      "faces": 108120,
+      "tris": 212280,
+      "watertight": true,
+      "size": [
+        5.547817033333333,
+        4.886988278231293,
+        4.667831108333333
+      ],
+      "parts": 5
+    },
+    "units": "m"
+  },
+  {
     "id": "round-junction-box",
     "title": "Round junction box",
     "prompt": "A circular junction box with four radial conduit sockets.",
     "category": "enclosure",
+    "detail": "standard",
     "tags": [
       "junction",
       "electrical",
@@ -1720,10 +4370,151 @@
     "units": "mm"
   },
   {
+    "id": "sage-sofa",
+    "title": "Upholstered sofa with throw pillows",
+    "prompt": "Upholstered sofa with throw pillows",
+    "category": "furniture",
+    "detail": "ultra",
+    "tags": [
+      "sofa",
+      "furniture",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the upholstered sofa with throw pillows with its fitted details and finishes.",
+    "script": "dim0 = 2.24 # @param dim0 m 1.3..3.6 \"width\" step=0.05 group=\"Form\"\ndim1 = 0.92 # @param dim1 m 0.72..1.25 \"depth\" step=0.02 group=\"Form\"\ndim2 = 0.43 # @param dim2 m 0.34..0.54 \"seat height\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nsofa(width=dim0,depth=dim1,seatHeight=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 2.24,
+        "unit": "m",
+        "min": 1.3,
+        "max": 3.6,
+        "step": 0.05,
+        "label": "width",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.92,
+        "unit": "m",
+        "min": 0.72,
+        "max": 1.25,
+        "step": 0.02,
+        "label": "depth",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.43,
+        "unit": "m",
+        "min": 0.34,
+        "max": 0.54,
+        "step": 0.01,
+        "label": "seat height",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/sage-sofa.png",
+    "stats": {
+      "faces": 11988,
+      "tris": 25320,
+      "watertight": true,
+      "size": [
+        2.24,
+        0.9346099999999999,
+        0.8745034136526721
+      ],
+      "parts": 21
+    },
+    "units": "m"
+  },
+  {
+    "id": "scarlet-midship",
+    "title": "Scarlet midship",
+    "prompt": "Red Corvette Stingray C8 style mid-engine sports car, ultra high detail, split lights, exhausts, ten-spoke alloys and rear wing.",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "sport",
+      "red",
+      "vehicle",
+      "wheels",
+      "sports car"
+    ],
+    "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+    "script": "wb = 2.72 # @param wb m 2.56..2.88 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.65 # @param track m 1.57..1.73 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.125 # @param ride m 0.100..0.150 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.35 # @param radius m 0.34..0.36 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 1 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"sport\",color=\"red\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+    "parameters": [
+      {
+        "name": "wb",
+        "value": 2.72,
+        "unit": "m",
+        "min": 2.56,
+        "max": 2.88,
+        "step": 0.01,
+        "label": "Wheelbase",
+        "group": "Chassis"
+      },
+      {
+        "name": "track",
+        "value": 1.65,
+        "unit": "m",
+        "min": 1.57,
+        "max": 1.73,
+        "step": 0.01,
+        "label": "Track width",
+        "group": "Chassis"
+      },
+      {
+        "name": "ride",
+        "value": 0.125,
+        "unit": "m",
+        "min": 0.1,
+        "max": 0.15,
+        "step": 0.005,
+        "label": "Ride height",
+        "group": "Chassis"
+      },
+      {
+        "name": "radius",
+        "value": 0.35,
+        "unit": "m",
+        "min": 0.34,
+        "max": 0.36,
+        "step": 0.005,
+        "label": "Tire radius",
+        "group": "Wheels"
+      },
+      {
+        "name": "wing",
+        "value": 1,
+        "unit": "count",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "label": "Rear wing",
+        "group": "Aero"
+      }
+    ],
+    "preview": "previews/scarlet-midship.png",
+    "stats": {
+      "faces": 168358,
+      "tris": 300088,
+      "watertight": true,
+      "size": [
+        4.570140158302808,
+        2.206695,
+        1.2730736771203213
+      ],
+      "parts": 106
+    },
+    "units": "m"
+  },
+  {
     "id": "sensor-tray",
     "title": "Sensor tray",
     "prompt": "An open electronics case with a recessed rim and four board supports.",
     "category": "enclosure",
+    "detail": "standard",
     "tags": [
       "sensor",
       "tray",
@@ -1763,6 +4554,7 @@
     "title": "Shoulder spacer",
     "prompt": "A bored stepped standoff with a black insulating foot.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "spacer",
       "standoff",
@@ -1802,6 +4594,7 @@
     "title": "Signal buoy",
     "prompt": "A floating channel marker with a lantern on top.",
     "category": "prop",
+    "detail": "standard",
     "tags": [
       "marine",
       "buoy",
@@ -1840,6 +4633,7 @@
     "title": "Signal tower",
     "prompt": "Make a striped lighthouse with a gallery deck and lantern.",
     "category": "architecture",
+    "detail": "standard",
     "tags": [
       "lighthouse",
       "tower",
@@ -1875,10 +4669,70 @@
     "units": "m"
   },
   {
+    "id": "silver-suv",
+    "title": "Silver SUV with alloy wheels",
+    "prompt": "Silver SUV with alloy wheels",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "suv",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the silver suv with alloy wheels with its fitted details and finishes.",
+    "script": "dim0 = 2.72 # @param dim0 m 2.6..2.95 \"wheelbase\" step=0.01 group=\"Form\"\ndim1 = 0.35 # @param dim1 m 0.33..0.37 \"radius\" step=0.01 group=\"Form\"\ndim2 = 1.65 # @param dim2 m 1.57..1.73 \"track\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nvehicle(wheelbase=dim0,radius=dim1,track=dim2,style=\"suv\",color=\"silver\",spoiler=0)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 2.72,
+        "unit": "m",
+        "min": 2.6,
+        "max": 2.95,
+        "step": 0.01,
+        "label": "wheelbase",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.35,
+        "unit": "m",
+        "min": 0.33,
+        "max": 0.37,
+        "step": 0.01,
+        "label": "radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1.65,
+        "unit": "m",
+        "min": 1.57,
+        "max": 1.73,
+        "step": 0.01,
+        "label": "track",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/silver-suv.png",
+    "stats": {
+      "faces": 166820,
+      "tris": 297656,
+      "watertight": true,
+      "size": [
+        4.588194428510205,
+        2.206695,
+        1.8435736771203213
+      ],
+      "parts": 102
+    },
+    "units": "m"
+  },
+  {
     "id": "six-lug-flange",
     "title": "Six lug flange",
     "prompt": "Make a round pipe flange with six bolt holes and a raised neck.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "pipe",
       "flange",
@@ -1918,6 +4772,7 @@
     "title": "Sleeve bearing",
     "prompt": "A bronze journal bushing with flange and an oil groove.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "bronze",
       "sleeve",
@@ -1957,6 +4812,7 @@
     "title": "Snow pass",
     "prompt": "A snow covered mountain chain with a line of exposed granite.",
     "category": "landscape",
+    "detail": "standard",
     "tags": [
       "snow",
       "mountains",
@@ -1996,6 +4852,7 @@
     "title": "Socket cap bolt",
     "prompt": "Model a short machine screw with a hex socket and captive washer.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "bolt",
       "screw",
@@ -2031,10 +4888,71 @@
     "units": "mm"
   },
   {
+    "id": "spreading-oak",
+    "title": "Mature broadleaf tree",
+    "prompt": "Mature broadleaf tree",
+    "category": "nature",
+    "detail": "ultra",
+    "tags": [
+      "broadleaf_tree",
+      "nature",
+      "broadleaf tree",
+      "oak"
+    ],
+    "notes": "Deciduous tree with flared root buttresses, tapered trunk, recursive da Vinci branching limbs, and airy clouds of lobed angled leaf-spray cards.",
+    "script": "dim0 = 10 # @param dim0 m 2.5..24 \"height\" step=0.01 group=\"Form\"\ndim1 = 0.34 # @param dim1 ratio 0.2..0.55 \"trunk Height Ratio\" step=0.01 group=\"Form\"\ndim2 = 0.42 # @param dim2 m 0.12..1.4 \"trunk Base Radius\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nbroadleaf_tree(height=dim0,trunkHeightRatio=dim1,trunkBaseRadius=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 10,
+        "unit": "m",
+        "min": 2.5,
+        "max": 24,
+        "step": 0.01,
+        "label": "height",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.34,
+        "unit": "ratio",
+        "min": 0.2,
+        "max": 0.55,
+        "step": 0.01,
+        "label": "trunk Height Ratio",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.42,
+        "unit": "m",
+        "min": 0.12,
+        "max": 1.4,
+        "step": 0.01,
+        "label": "trunk Base Radius",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/spreading-oak.png",
+    "stats": {
+      "faces": 1544,
+      "tris": 86164,
+      "watertight": true,
+      "size": [
+        11.93,
+        11.797,
+        11.858
+      ],
+      "parts": 54
+    },
+    "units": "m"
+  },
+  {
     "id": "spur-pinion",
     "title": "Spur pinion",
     "prompt": "An involute spur gear with a hub and lightening holes.",
     "category": "gear-mechanism",
+    "detail": "standard",
     "tags": [
       "gear",
       "pinion",
@@ -2070,10 +4988,130 @@
     "units": "mm"
   },
   {
+    "id": "studio-chair",
+    "title": "Modern reading chair",
+    "prompt": "Modern reading chair",
+    "category": "furniture",
+    "detail": "ultra",
+    "tags": [
+      "chair",
+      "furniture",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the modern reading chair with its fitted details and finishes.",
+    "script": "dim0 = 0.48 # @param dim0 m 0.32..0.78 \"seat width\" step=0.02 group=\"Form\"\ndim1 = 0.46 # @param dim1 m 0.32..0.74 \"seat depth\" step=0.02 group=\"Form\"\ndim2 = 0.45 # @param dim2 m 0.32..0.76 \"seat height\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nchair(seatWidth=dim0,seatDepth=dim1,seatHeight=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 0.48,
+        "unit": "m",
+        "min": 0.32,
+        "max": 0.78,
+        "step": 0.02,
+        "label": "seat width",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.46,
+        "unit": "m",
+        "min": 0.32,
+        "max": 0.74,
+        "step": 0.02,
+        "label": "seat depth",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.45,
+        "unit": "m",
+        "min": 0.32,
+        "max": 0.76,
+        "step": 0.01,
+        "label": "seat height",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/studio-chair.png",
+    "stats": {
+      "faces": 5308,
+      "tris": 11432,
+      "watertight": true,
+      "size": [
+        0.5133703390655744,
+        0.5603568348591855,
+        0.83338
+      ],
+      "parts": 15
+    },
+    "units": "m"
+  },
+  {
+    "id": "studio-portrait",
+    "title": "Sculpted portrait on a metal plinth",
+    "prompt": "Sculpted portrait on a metal plinth",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "portrait",
+      "character",
+      "bust",
+      "human head"
+    ],
+    "notes": "Sculpted human portrait with individually finished, editable parts",
+    "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nportrait(size=dim0,widthScale=dim1,depthScale=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.4,
+        "max": 3,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.72,
+        "max": 1.35,
+        "step": 0.01,
+        "label": "width Scale",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.75,
+        "max": 1.3,
+        "step": 0.01,
+        "label": "depth Scale",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/studio-portrait.png",
+    "stats": {
+      "faces": 27954,
+      "tris": 55164,
+      "watertight": true,
+      "size": [
+        0.339,
+        0.339,
+        0.3924507583333333
+      ],
+      "parts": 21
+    },
+    "units": "m"
+  },
+  {
     "id": "studio-speaker",
     "title": "Studio speaker",
     "prompt": "A compact desktop loudspeaker with two drivers.",
     "category": "product",
+    "detail": "standard",
     "tags": [
       "speaker",
       "audio",
@@ -2108,10 +5146,70 @@
     "units": "mm"
   },
   {
+    "id": "sunset-run",
+    "title": "Two fighter jets flying low through a rocky canyon over a river at sunset",
+    "prompt": "Two fighter jets flying low through a rocky canyon over a river at sunset",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "canyon_flight",
+      "vehicle",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the two fighter jets flying low through a rocky canyon over a river at sunset with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncanyon_flight(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/sunset-run.png",
+    "stats": {
+      "faces": 192150,
+      "tris": 242492,
+      "watertight": true,
+      "size": [
+        110,
+        212.71294,
+        46.834171500000004
+      ],
+      "parts": 317
+    },
+    "units": "m"
+  },
+  {
     "id": "survey-drone",
     "title": "Survey drone",
     "prompt": "Make a four rotor drone with guard rings and a camera pod.",
     "category": "vehicle",
+    "detail": "standard",
     "tags": [
       "drone",
       "quadcopter",
@@ -2151,6 +5249,7 @@
     "title": "Survey scope",
     "prompt": "Make a collapsible brass telescope with dark collars.",
     "category": "prop",
+    "detail": "standard",
     "tags": [
       "scope",
       "optical",
@@ -2186,10 +5285,348 @@
     "units": "mm"
   },
   {
+    "id": "tall-pine",
+    "title": "Pine tree with layered branches",
+    "prompt": "Pine tree with layered branches",
+    "category": "nature",
+    "detail": "ultra",
+    "tags": [
+      "pine_tree",
+      "nature",
+      "pine tree",
+      "pine"
+    ],
+    "notes": "Conifer tree with fluted tapered trunk, exposed root buttresses, whorled drooping boughs, secondary twigs, layered serrated needle-fan cards, and hanging pinecones.",
+    "script": "dim0 = 11 # @param dim0 m 2..28 \"height\" step=0.01 group=\"Form\"\ndim1 = 0.34 # @param dim1 m 0.08..1.2 \"trunk Base Radius\" step=0.01 group=\"Form\"\ndim2 = 0.14 # @param dim2 ratio 0.06..0.35 \"trunk Taper\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\npine_tree(height=dim0,trunkBaseRadius=dim1,trunkTaper=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 11,
+        "unit": "m",
+        "min": 2,
+        "max": 28,
+        "step": 0.01,
+        "label": "height",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.34,
+        "unit": "m",
+        "min": 0.08,
+        "max": 1.2,
+        "step": 0.01,
+        "label": "trunk Base Radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.14,
+        "unit": "ratio",
+        "min": 0.06,
+        "max": 0.35,
+        "step": 0.01,
+        "label": "trunk Taper",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/tall-pine.png",
+    "stats": {
+      "faces": 7034,
+      "tris": 39040,
+      "watertight": true,
+      "size": [
+        3.9439999999999995,
+        3.9400000000000004,
+        11.021
+      ],
+      "parts": 169
+    },
+    "units": "m"
+  },
+  {
+    "id": "task-light",
+    "title": "Pivoting task lamp",
+    "prompt": "Pivoting task lamp",
+    "category": "furniture",
+    "detail": "ultra",
+    "tags": [
+      "desk_lamp",
+      "furniture",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the pivoting task lamp with its fitted details and finishes.",
+    "script": "dim0 = 0.095 # @param dim0 m 0.055..0.16 \"base radius\" step=0.005 group=\"Form\"\ndim1 = 0.032 # @param dim1 m 0.015..0.065 \"base height\" step=0.002 group=\"Form\"\ndim2 = 0.01 # @param dim2 m 0.002..0.025 \"base rounding\" step=0.002 group=\"Form\"\nunits(\"m\")\n# part body\ndesk_lamp(baseRadius=dim0,baseHeight=dim1,baseRounding=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 0.095,
+        "unit": "m",
+        "min": 0.055,
+        "max": 0.16,
+        "step": 0.005,
+        "label": "base radius",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0.032,
+        "unit": "m",
+        "min": 0.015,
+        "max": 0.065,
+        "step": 0.002,
+        "label": "base height",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 0.01,
+        "unit": "m",
+        "min": 0.002,
+        "max": 0.025,
+        "step": 0.002,
+        "label": "base rounding",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/task-light.png",
+    "stats": {
+      "faces": 1920,
+      "tris": 3432,
+      "watertight": true,
+      "size": [
+        0.28668210142578826,
+        0.5442622666236026,
+        0.5662715599129827
+      ],
+      "parts": 11
+    },
+    "units": "m"
+  },
+  {
+    "id": "tidal-island",
+    "title": "Tidal island",
+    "prompt": "A forest island with a swept coastline and a timber lookout at its summit.",
+    "category": "landscape",
+    "detail": "high",
+    "tags": [
+      "island",
+      "forest",
+      "terrain",
+      "erosion"
+    ],
+    "notes": "A forest island with a swept coastline and a timber lookout at its summit. Keep the material boundaries and named assemblies independently editable.",
+    "script": "extent = 120 # @param extent m 80..400 \"Site width\" step=5 group=\"Terrain\"\nrelief = 17 # @param relief m 5..50 \"Relief\" step=1 group=\"Terrain\"\nseed = 41 # @param seed count 0..10000 \"Noise seed\" step=1 group=\"Terrain\"\nwarp = 0.16 # @param warp ratio 0..0.6 \"Domain warp\" step=0.01 group=\"Terrain\"\nerosion = 0.8 # @param erosion ratio 0..1 \"Erosion\" step=0.05 group=\"Terrain\"\nlevel = 4 # @param level m 0..16 \"Water level\" step=0.25 group=\"Water\"\ndensity = 0.9 # @param density ratio 0..1 \"Ground cover\" step=0.05 group=\"Biomes\"\nunits(\"m\")\nlandscape(size=extent,height=relief,seed=seed,warp=warp,erosion=erosion,shape=\"island\",palette=\"forest\",sea=level,river=0,scatter=density)\ndeck = box(6,4,1,z0=ground(0,0)) | mat(\"cedar\",color=(0.55,0.32,0.16))\nposts = cyl(0.18,3,at=[(i*2.65,j*1.66,ground(0,0)+2.5) for i in [-1,1] for j in [-1,1]]) | color(0.3,0.15,0.08)\ncanopy = box(7,5,0.35,z0=ground(0,0)+4) | bevel(all,0.08,detail) | color(0.79,0.32,0.15)",
+    "parameters": [
+      {
+        "name": "extent",
+        "value": 120,
+        "unit": "m",
+        "min": 80,
+        "max": 400,
+        "step": 5,
+        "label": "Site width",
+        "group": "Terrain"
+      },
+      {
+        "name": "relief",
+        "value": 17,
+        "unit": "m",
+        "min": 5,
+        "max": 50,
+        "step": 1,
+        "label": "Relief",
+        "group": "Terrain"
+      },
+      {
+        "name": "seed",
+        "value": 41,
+        "unit": "count",
+        "min": 0,
+        "max": 10000,
+        "step": 1,
+        "label": "Noise seed",
+        "group": "Terrain"
+      },
+      {
+        "name": "warp",
+        "value": 0.16,
+        "unit": "ratio",
+        "min": 0,
+        "max": 0.6,
+        "step": 0.01,
+        "label": "Domain warp",
+        "group": "Terrain"
+      },
+      {
+        "name": "erosion",
+        "value": 0.8,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Erosion",
+        "group": "Terrain"
+      },
+      {
+        "name": "level",
+        "value": 4,
+        "unit": "m",
+        "min": 0,
+        "max": 16,
+        "step": 0.25,
+        "label": "Water level",
+        "group": "Water"
+      },
+      {
+        "name": "density",
+        "value": 0.9,
+        "unit": "ratio",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "label": "Ground cover",
+        "group": "Biomes"
+      }
+    ],
+    "preview": "previews/tidal-island.png",
+    "stats": {
+      "faces": 193858,
+      "tris": 213944,
+      "watertight": true,
+      "size": [
+        120.00000002328767,
+        120.00000002328767,
+        22.23788014045091
+      ],
+      "parts": 8
+    },
+    "units": "m"
+  },
+  {
+    "id": "timber-crate",
+    "title": "Reinforced timber crate",
+    "prompt": "Reinforced timber crate",
+    "category": "prop",
+    "detail": "ultra",
+    "tags": [
+      "crate",
+      "prop",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the reinforced timber crate with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncompact_crate(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/timber-crate.png",
+    "stats": {
+      "faces": 7384,
+      "tris": 11632,
+      "watertight": true,
+      "size": [
+        1.22,
+        0.881,
+        0.8
+      ],
+      "parts": 28
+    },
+    "units": "m"
+  },
+  {
+    "id": "trail-scout",
+    "title": "Stylized explorer with a scarf",
+    "prompt": "Stylized explorer with a scarf",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "humanoid",
+      "character",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the stylized explorer with a scarf with its fitted details and finishes.",
+    "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\nhumanoid(size=dim0,yaw=dim1,density=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 1,
+        "unit": "m",
+        "min": 0.5,
+        "max": 2,
+        "step": 0.01,
+        "label": "size",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 0,
+        "unit": "deg",
+        "min": -180,
+        "max": 180,
+        "step": 0.01,
+        "label": "yaw",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 8,
+        "unit": "count",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "label": "density",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/trail-scout.png",
+    "stats": {
+      "faces": 21100,
+      "tris": 40256,
+      "watertight": true,
+      "size": [
+        1.44,
+        1.221,
+        2.567
+      ],
+      "parts": 29
+    },
+    "units": "m"
+  },
+  {
     "id": "travel-trunk",
     "title": "Travel trunk",
     "prompt": "Model a leather travel chest with bands and a brass clasp.",
     "category": "prop",
+    "detail": "standard",
     "tags": [
       "trunk",
       "luggage",
@@ -2228,6 +5665,7 @@
     "title": "Twin rail saddle",
     "prompt": "Build a sliding saddle plate with parallel bearing sleeves.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "linear",
       "rail",
@@ -2263,10 +5701,92 @@
     "units": "mm"
   },
   {
+    "id": "utility-pickup",
+    "title": "Short-bed pickup",
+    "prompt": "Forest green pickup truck with a high cab, bed liner and six-spoke wheels.",
+    "category": "vehicle",
+    "detail": "ultra",
+    "tags": [
+      "truck",
+      "green",
+      "vehicle",
+      "wheels",
+      "truck"
+    ],
+    "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+    "script": "wb = 3.36 # @param wb m 3.20..3.52 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.81 # @param track m 1.73..1.89 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.26 # @param ride m 0.235..0.285 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.41 # @param radius m 0.40..0.42 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 0 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"truck\",color=\"green\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+    "parameters": [
+      {
+        "name": "wb",
+        "value": 3.36,
+        "unit": "m",
+        "min": 3.2,
+        "max": 3.52,
+        "step": 0.01,
+        "label": "Wheelbase",
+        "group": "Chassis"
+      },
+      {
+        "name": "track",
+        "value": 1.81,
+        "unit": "m",
+        "min": 1.73,
+        "max": 1.89,
+        "step": 0.01,
+        "label": "Track width",
+        "group": "Chassis"
+      },
+      {
+        "name": "ride",
+        "value": 0.26,
+        "unit": "m",
+        "min": 0.235,
+        "max": 0.285,
+        "step": 0.005,
+        "label": "Ride height",
+        "group": "Chassis"
+      },
+      {
+        "name": "radius",
+        "value": 0.41,
+        "unit": "m",
+        "min": 0.4,
+        "max": 0.42,
+        "step": 0.005,
+        "label": "Tire radius",
+        "group": "Wheels"
+      },
+      {
+        "name": "wing",
+        "value": 0,
+        "unit": "count",
+        "min": 0,
+        "max": 1,
+        "step": 1,
+        "label": "Rear wing",
+        "group": "Aero"
+      }
+    ],
+    "preview": "previews/utility-pickup.png",
+    "stats": {
+      "faces": 162568,
+      "tris": 293824,
+      "watertight": true,
+      "size": [
+        5.212256330540525,
+        2.4470169999999998,
+        2.159614878912376
+      ],
+      "parts": 103
+    },
+    "units": "m"
+  },
+  {
     "id": "v-belt-sheave",
     "title": "V belt sheave",
     "prompt": "A turned V-groove pulley with a projecting hub.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "pulley",
       "sheave",
@@ -2306,6 +5826,7 @@
     "title": "Vacuum flask",
     "prompt": "A matte water bottle with a brushed metal cap.",
     "category": "product",
+    "detail": "standard",
     "tags": [
       "flask",
       "bottle",
@@ -2344,6 +5865,7 @@
     "title": "Vacuum port",
     "prompt": "A barbed hose adapter on a hex wrench base.",
     "category": "mechanical",
+    "detail": "standard",
     "tags": [
       "hose",
       "pipe",
@@ -2379,10 +5901,70 @@
     "units": "mm"
   },
   {
+    "id": "valley-crossing",
+    "title": "Cable stayed bridge",
+    "prompt": "Cable stayed bridge",
+    "category": "architecture",
+    "detail": "ultra",
+    "tags": [
+      "bridge",
+      "architecture",
+      "parametric"
+    ],
+    "notes": "Adjust the grouped dimensions to rebuild the cable stayed bridge with its fitted details and finishes.",
+    "script": "dim0 = 84 # @param dim0 m 20..180 \"span length\" step=2 group=\"Form\"\ndim1 = 12.6 # @param dim1 m 4..28 \"deck width\" step=0.4 group=\"Form\"\ndim2 = 1.45 # @param dim2 m 0.5..3.4 \"deck thickness\" step=0.1 group=\"Form\"\nunits(\"m\")\n# part body\nbridge(spanLength=dim0,deckWidth=dim1,deckThickness=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 84,
+        "unit": "m",
+        "min": 20,
+        "max": 180,
+        "step": 2,
+        "label": "span length",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 12.6,
+        "unit": "m",
+        "min": 4,
+        "max": 28,
+        "step": 0.4,
+        "label": "deck width",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1.45,
+        "unit": "m",
+        "min": 0.5,
+        "max": 3.4,
+        "step": 0.1,
+        "label": "deck thickness",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/valley-crossing.png",
+    "stats": {
+      "faces": 5114,
+      "tris": 13526,
+      "watertight": true,
+      "size": [
+        95.98,
+        15.799999999999999,
+        39.5
+      ],
+      "parts": 93
+    },
+    "units": "m"
+  },
+  {
     "id": "vented-controller",
     "title": "Vented controller",
     "prompt": "A low controller box with a slotted lid and a status light.",
     "category": "enclosure",
+    "detail": "standard",
     "tags": [
       "electronics",
       "case",
@@ -2422,6 +6004,7 @@
     "title": "Volcanic cay",
     "prompt": "A green island rising from shallow teal water with a rocky beach.",
     "category": "landscape",
+    "detail": "standard",
     "tags": [
       "island",
       "coast",
@@ -2451,6 +6034,66 @@
         24.06,
         24.06,
         6.448341303422062
+      ],
+      "parts": 3
+    },
+    "units": "m"
+  },
+  {
+    "id": "working-dog",
+    "title": "Standing dog with articulated legs",
+    "prompt": "Standing dog with articulated legs",
+    "category": "character",
+    "detail": "ultra",
+    "tags": [
+      "quadruped_dog",
+      "character",
+      "dog",
+      "canine"
+    ],
+    "notes": "Anatomical quadruped dog with breed-tuned ribcage depth, abdominal tuck, Z-angled hindlegs, sculpted muzzle and nose pad, selectable ears and tail carriage, claws, leather collar with brass buckle/tag, and optional chest harness with grab rail.",
+    "script": "dim0 = 0.58 # @param dim0 m 0.24..0.9 \"shoulder height\" step=0.01 group=\"Form\"\ndim1 = 1.18 # @param dim1 ratio 0.95..1.45 \"body length ratio\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.85..1.25 \"chest depth ratio\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nquadruped_dog(shoulder_height=dim0,body_length_ratio=dim1,chest_depth_ratio=dim2)",
+    "parameters": [
+      {
+        "name": "dim0",
+        "value": 0.58,
+        "unit": "m",
+        "min": 0.24,
+        "max": 0.9,
+        "step": 0.01,
+        "label": "shoulder height",
+        "group": "Form"
+      },
+      {
+        "name": "dim1",
+        "value": 1.18,
+        "unit": "ratio",
+        "min": 0.95,
+        "max": 1.45,
+        "step": 0.01,
+        "label": "body length ratio",
+        "group": "Form"
+      },
+      {
+        "name": "dim2",
+        "value": 1,
+        "unit": "ratio",
+        "min": 0.85,
+        "max": 1.25,
+        "step": 0.01,
+        "label": "chest depth ratio",
+        "group": "Form"
+      }
+    ],
+    "preview": "previews/working-dog.png",
+    "stats": {
+      "faces": 115314,
+      "tris": 115646,
+      "watertight": false,
+      "size": [
+        1.2246410904419422,
+        0.3144986562511325,
+        0.7561002258384787
       ],
       "parts": 3
     },

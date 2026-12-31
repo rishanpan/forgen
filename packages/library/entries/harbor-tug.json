@@ -3,6 +3,7 @@
   "title": "Harbor tug",
   "prompt": "A small workboat with a stack, cabin and rubber fenders.",
   "category": "vehicle",
+  "detail": "standard",
   "tags": [
     "boat",
     "tug",

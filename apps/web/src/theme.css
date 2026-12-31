@@ -834,33 +834,58 @@ footer.row {
   padding: 32px max(5vw, 20px);
   min-height: 100dvh;
 }
-.auth section {
-  max-width: 390px;
+.auth > section {
+  width: min(100%, 390px);
+  overflow-wrap: anywhere;
   margin: 12vh auto 0;
 }
-.auth h1 {
+.auth section > h1 {
   font-size: 32px;
   margin-bottom: 32px;
 }
-.auth p {
-  font-size: 14px;
-  text-align: center;
-  margin-bottom: 14px;
+.auth section > p {
+  font-size: 15px;
+  color: var(--dim);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.auth section > p code {
+  font: 13px var(--mono);
+  color: var(--text);
+}
+.auth section > .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .auth .primary {
   min-height: 46px;
 }
-.password {
-  position: relative;
+.auth .cl-rootBox,
+.auth .cl-cardBox {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
-.password .icon {
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  transform: translateY(-50%);
+.auth .cl-card {
+  padding: clamp(16px, 5vw, 32px);
 }
-.password input:not([type="file"]) {
-  padding-right: 44px;
+.auth .cl-formFieldInput,
+.auth .cl-formButtonPrimary,
+.auth .cl-socialButtonsBlockButton {
+  min-height: 44px;
+}
+.settings .stack {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .auth .cl-formFieldInput {
+    font-size: 16px;
+  }
+  .auth {
+    padding: 20px 12px;
+  }
 }
 .settings {
   max-width: 960px;
@@ -1005,7 +1030,7 @@ footer.row {
     flex: 0 0 auto;
     max-width: 45%;
   }
-  .auth section {
+  .auth > section {
     margin-top: 9vh;
   }
   .project .caption {
@@ -1082,5 +1107,52 @@ footer.row {
   .filters select {
     width: 100%;
     max-width: 100%;
+  }
+}
+.build-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.build-options select,
+.build-options button {
+  color: var(--dim);
+  font: 500 13px/1.3 var(--font-sans);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  padding: 6px 8px;
+  min-height: 34px;
+  background: var(--raised);
+  max-width: 100%;
+}
+.build-options select {
+  width: auto;
+  padding-right: 4px;
+  cursor: pointer;
+}
+.build-options button:not(:disabled) {
+  color: var(--accent);
+}
+.build-options :is(select, button):hover {
+  border-color: var(--accent);
+}
+.composer .build-options {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+}
+@media (max-width: 500px) {
+  .build-options {
+    gap: 5px;
+  }
+  .build-options select,
+  .build-options button {
+    font-size: 12px;
+    min-height: 38px;
+    padding: 5px;
+  }
+  .prompt .build-options select {
+    flex: 1 1 auto;
   }
 }

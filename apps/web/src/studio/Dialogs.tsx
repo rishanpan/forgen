@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 import type { HistoryItem, Job, Version, Proposal } from "@forgen/shared";
 import { Modal, Button, Failure, Loading } from "@/components/ui";
-import { api, url, request } from "@/lib/api";
+import { Preview } from "@/components/Preview";
+import { api, request } from "@/lib/api";
 import { cn, formatLabel, formats, time } from "@/lib/utils";
 export function Diff({ diff }: { diff: string }) {
   return (
@@ -42,11 +43,7 @@ function Compare({
       <div className="comparison">
         {[before, after].map((src, i) => (
           <figure key={i}>
-            <img
-              crossOrigin="use-credentials"
-              src={url(src)}
-              alt={i ? "Proposed model" : "Current model"}
-            />
+            <Preview path={src} alt={i ? "Proposed model" : "Current model"} />
             <figcaption>{i ? "Preview" : "Current"}</figcaption>
           </figure>
         ))}
@@ -70,8 +67,24 @@ export function Review({
   busy: boolean;
   error: unknown;
 }) {
+  const partial = proposal.checks.some((check) => !check.applied);
   return (
     <Modal wide title="Review edit" close={close} busy={busy}>
+      {partial && (
+        <p role="alert">
+          Some changes could not be applied. Review the result before accepting.
+        </p>
+      )}
+      <ul className="edit-checks" aria-label="Requested changes">
+        {proposal.checks.map(({ label, applied }, index) => (
+          <li key={index}>
+            <strong data-applied={applied}>
+              {applied ? "Applied" : "Not applied"}
+            </strong>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
       <Compare
         before={current.preview}
         after={proposal.preview}
@@ -91,7 +104,7 @@ export function Review({
           Reject
         </Button>
         <Button busy={busy} onClick={() => decide(true)}>
-          Accept edit
+          {partial ? "Accept partial edit" : "Accept edit"}
         </Button>
       </div>
     </Modal>
@@ -123,12 +136,7 @@ export function HistoryList({
             aria-pressed={chosen === item.id}
             onClick={() => select(item.id)}
           >
-            <img
-              alt=""
-              loading="lazy"
-              src={url(item.preview)}
-              crossOrigin="use-credentials"
-            />
+            <Preview alt="" loading="lazy" path={item.preview} />
             <span>
               <strong>
                 v{items.length - i} · {item.label}
@@ -194,10 +202,10 @@ export function HistoryDialog({
               {diff.isPending && <Loading />}
             </>
           ) : (
-            <img
+            <Preview
               className="old-preview"
-              src={url(version.preview)}
-              crossOrigin="use-credentials"
+              path={version.preview}
+
               alt={version.label}
             />
           )}
@@ -238,6 +246,14 @@ export function ExportDialog({
   version: Version;
   close: () => void;
 }) {
+  const terrain = /^\s*landscape\s*\(/m.test(version.script);
+  const extreme = version.metadata.detail === "extreme";
+  const [game, setGame] = useState(extreme),
+    [pivot, setPivot] = useState("base"),
+    [budget, setBudget] = useState(20000),
+    [merge, setMerge] = useState(false),
+    [resolution, setResolution] = useState(extreme ? 2049 : 1025),
+    [counts, setCounts] = useState<number[]>();
   const [format, setFormat] = useState<string>("glb"),
     [part, setPart] = useState(""),
     [units, setUnits] = useState<string>(version.metadata.units),
@@ -258,6 +274,7 @@ export function ExportDialog({
     },
     [link],
   );
+  const ext = game ? (terrain ? "zip" : "glb") : format;
   const busy = !!job && !error && !link;
   async function begin() {
     const signal = (controller.current = new AbortController()).signal;
@@ -266,8 +283,9 @@ export function ExportDialog({
     setJob({ status: "queued", id: "", download: null });
     try {
       let state = await api<Job>(path + "/export", {
-        format,
-        ...(part ? { part } : { scene: true }),
+        format: ext,
+        game: game ? { pivot, budget, merge, resolution } : undefined,
+        ...(!game && part ? { part } : { scene: true }),
         versionId: version.id,
         units,
         transparent,
@@ -287,12 +305,22 @@ export function ExportDialog({
       ).blob();
       signal.throwIfAborted();
       setJob(state);
+      if (game && !terrain) {
+        const n = new DataView(await blob.slice(0, 20).arrayBuffer()).getUint32(
+          12,
+          true,
+        );
+        const doc = JSON.parse(await blob.slice(20, n + 20).text());
+        signal.throwIfAborted();
+        setCounts(doc.asset.extras.counts);
+      }
       setLink(URL.createObjectURL(blob));
     } catch (e) {
       if (!signal.aborted) fail(e);
     }
   }
   function reset() {
+    setCounts(undefined);
     setJob(undefined);
     setLink("");
     fail(undefined);
@@ -301,58 +329,173 @@ export function ExportDialog({
     <Modal title="Export model" close={close}>
       <fieldset disabled={busy} className="stack" onChange={reset}>
         <label>
-          Format
+          Preset
           <select
-            aria-label="Format"
-            value={format}
-            onChange={(e) => setFormat(e.target.value)}
+            value={game ? "game" : "print"}
+            onChange={(e) => setGame(e.target.value === "game")}
           >
-            {formats.map((f) => (
-              <option key={f} value={f}>
-                {formatLabel(f)}
-              </option>
-            ))}
+            <option value="game">Game asset</option>
+            <option value="print">Print/CAD</option>
           </select>
         </label>
-        <label>
-          Geometry
-          <select value={part} onChange={(e) => setPart(e.target.value)}>
-            <option value="">Entire scene</option>
-            {selected && (
-              <option value={selected}>Selected · {selected}</option>
+        {game ? (
+          terrain ? (
+            <>
+              <label>
+                Terrain heightmap
+                <select
+                  value={resolution}
+                  onChange={(e) => setResolution(+e.target.value)}
+                >
+                  {[513, 1025, 2049, 4097].map((n) => (
+                    <option key={n} value={n}>
+                      {n} × {n} · 16-bit
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p className="hint">
+                ZIP with tiled meshes at four detail levels, heightmaps, biome
+                layers, normals, water, flow, moisture and foliage transforms.
+                Export custom landmarks separately.
+              </p>
+              {extreme && (
+                <p className="hint">
+                  64 tiles · 1,529 × 1,529 source samples. Larger heightmaps
+                  interpolate the source.
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <label>
+                LOD0 triangle budget
+                <select
+                  value={budget}
+                  onChange={(e) => setBudget(+e.target.value)}
+                >
+                  {[5000, 20000, 100000, 0].map((n) => (
+                    <option key={n} value={n}>
+                      {n ? n.toLocaleString() : "Unlimited"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Pivot
+                <select
+                  value={pivot}
+                  onChange={(e) => setPivot(e.target.value)}
+                >
+                  <option value="base">Base center</option>
+                  <option value="center">Object center</option>
+                </select>
+              </label>
+              <label className="row">
+                <input
+                  type="checkbox"
+                  checked={merge}
+                  onChange={(e) => setMerge(e.target.checked)}
+                />
+                Merge by material
+              </label>
+              <div className="lod-report" role="status">
+                <p>{counts ? "Exported triangles" : "Target triangles"}</p>
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i}>
+                    LOD{i}
+                    <strong>
+                      {(
+                        counts?.[i] ??
+                        Math.floor(
+                          Math.min(budget || Infinity, version.stats.tris) /
+                            2 ** i,
+                        )
+                      ).toLocaleString()}
+                    </strong>
+                  </div>
+                ))}
+              </div>
+              <p className="hint">
+                GLB · meters · Y up. Includes UVs, base-color textures and a
+                collision mesh. LOD0 opens by default.
+              </p>
+            </>
+          )
+        ) : (
+          <>
+            {extreme && (
+              <p className="hint">
+                Print/CAD uses the closed 192 × 192 preview surface. Choose Game
+                asset for all 64 tiles.
+              </p>
             )}
-          </select>
-        </label>
-        {!["png", "glb", "gltf", "usdz"].includes(format) && (
-          <label>
-            Units
-            <select value={units} onChange={(e) => setUnits(e.target.value)}>
-              {["mm", "cm", "m", "um", "in", "ft"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>
-        )}
-        {format === "png" && (
-          <label className="row">
-            <input
-              type="checkbox"
-              checked={transparent}
-              onChange={(e) => setTransparent(e.target.checked)}
-            />
-            Transparent background
-          </label>
+            <label>
+              Format
+              <select
+                aria-label="Format"
+                value={format}
+                onChange={(e) => setFormat(e.target.value)}
+              >
+                {formats.map((f) => (
+                  <option key={f} value={f}>
+                    {formatLabel(f)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Geometry
+              <select value={part} onChange={(e) => setPart(e.target.value)}>
+                <option value="">Entire scene</option>
+                {selected && (
+                  <option value={selected}>Selected · {selected}</option>
+                )}
+              </select>
+            </label>
+            {!["png", "glb", "gltf", "usdz"].includes(format) && (
+              <label>
+                Units
+                <select
+                  value={units}
+                  onChange={(e) => setUnits(e.target.value)}
+                >
+                  {["mm", "cm", "m", "um", "in", "ft"].map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {version.stats.tris > 80000 && (
+              <p className="hint">
+                Full resolution · {version.stats.tris.toLocaleString()}{" "}
+                triangles. STEP, SVG and 3MF can exceed the output limit. Use
+                GLB, binary STL or export a single part. Keep source units for
+                dense assemblies except STL.
+              </p>
+            )}
+            {format === "png" && (
+              <label className="row">
+                <input
+                  type="checkbox"
+                  checked={transparent}
+                  onChange={(e) => setTransparent(e.target.checked)}
+                />
+                Transparent background
+              </label>
+            )}
+          </>
         )}
       </fieldset>
       {!!error && <Failure error={error} />}
       {link ? (
         <a
           className="btn primary"
-          download={"forgen-model." + format}
+          download={(ext === "zip" ? "forgen-world." : "forgen-model.") + ext}
           href={link}
         >
           <Download />
-          Download {formatLabel(format)}
+          Download {ext === "zip" ? "terrain ZIP" : formatLabel(ext)}
         </a>
       ) : (
         <Button busy={busy} onClick={begin}>

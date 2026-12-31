@@ -3,6 +3,7 @@
   "title": "Six lug flange",
   "prompt": "Make a round pipe flange with six bolt holes and a raised neck.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "pipe",
     "flange",

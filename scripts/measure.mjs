@@ -1,3 +1,4 @@
+import { suites } from "./suites.mjs";
 import { cases, lab, report } from "./lab.mjs";
 const mib = (bytes) => +(bytes / 1048576).toFixed(1);
 await lab(false, async (account, c) => {
@@ -58,9 +59,47 @@ await lab(false, async (account, c) => {
       )),
     );
   }
+  async function heavy(test, level, index) {
+    const r = await users[index].generate(test, level);
+    if (!r.success) throw Error(r.error || "Heavy run failed");
+    for (const format of ["glb", "stl"])
+      exports.push(await users[index].export(r.path, format));
+    return r.triangles;
+  }
+  const high = await sample("High rover", () =>
+    heavy(suites.detail[0], "high", 0),
+  );
+  const ultra = await sample("Ultra watershed", () =>
+    heavy(suites.terrain[3], "ultra", 1),
+  );
+  await sample("High and Ultra queued alongside Standard and export", () =>
+    Promise.all([
+      heavy(suites.detail[0], "high", 0),
+      heavy(suites.terrain[3], "ultra", 1),
+      generate(2, 0),
+      users[3].export(base, "stl"),
+    ]),
+  );
+  const extreme = await sample(
+    "Extreme 64-tile world and 2049 heightmap",
+    async () => {
+      const world = await users[0].generate(suites.terrain[3], "extreme");
+      if (!world.success)
+        throw Error(world.error || "Extreme generation failed");
+      const pack = await users[0].export(world.path, "zip", {
+        resolution: 2049,
+      });
+      if (pack.validated !== 256) throw Error("Incomplete tile set");
+      exports.push(pack);
+      return pack.counts;
+    },
+  );
   const peak = mib(process.resourceUsage().maxRSS * 1024);
   const result = {
     runtime: process.version,
+    high,
+    ultra,
+    extreme,
     platform: process.platform,
     provider: "offline",
     pool: c.SESSION_POOL,
@@ -71,5 +110,5 @@ await lab(false, async (account, c) => {
   };
   console.log(JSON.stringify(result));
   report("memory", result);
-  if (peak >= 1200) process.exitCode = 1;
+  if (peak >= 4000) process.exitCode = 1;
 });

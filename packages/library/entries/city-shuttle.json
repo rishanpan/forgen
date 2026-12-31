@@ -3,6 +3,7 @@
   "title": "City shuttle",
   "prompt": "Model a small electric bus with a long window band.",
   "category": "vehicle",
+  "detail": "standard",
   "tags": [
     "bus",
     "vehicle",

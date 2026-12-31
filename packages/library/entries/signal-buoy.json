@@ -3,6 +3,7 @@
   "title": "Signal buoy",
   "prompt": "A floating channel marker with a lantern on top.",
   "category": "prop",
+  "detail": "standard",
   "tags": [
     "marine",
     "buoy",

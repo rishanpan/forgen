@@ -3,6 +3,7 @@
   "title": "Sensor tray",
   "prompt": "An open electronics case with a recessed rim and four board supports.",
   "category": "enclosure",
+  "detail": "standard",
   "tags": [
     "sensor",
     "tray",

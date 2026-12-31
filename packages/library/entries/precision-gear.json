@@ -1,0 +1,59 @@
+{
+  "id": "precision-gear",
+  "title": "Involute gear with keyed hub",
+  "prompt": "Involute gear with keyed hub",
+  "category": "mechanical",
+  "detail": "ultra",
+  "tags": [
+    "spur_gear",
+    "mechanical",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the involute gear with keyed hub with its fitted details and finishes.",
+  "script": "dim0 = 28 # @param dim0 count 8..72 \"teeth\" step=1 group=\"Form\"\ndim1 = 3 # @param dim1 mm 0.8..10 \"module\" step=0.25 group=\"Form\"\ndim2 = 20 # @param dim2 deg 14.5..30 \"pressure angle deg\" step=0.5 group=\"Form\"\nunits(\"mm\")\n# part body\nspur_gear(teeth=dim0,module=dim1,pressureAngleDeg=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 28,
+      "unit": "count",
+      "min": 8,
+      "max": 72,
+      "step": 1,
+      "label": "teeth",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 3,
+      "unit": "mm",
+      "min": 0.8,
+      "max": 10,
+      "step": 0.25,
+      "label": "module",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 20,
+      "unit": "deg",
+      "min": 14.5,
+      "max": 30,
+      "step": 0.5,
+      "label": "pressure angle deg",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/precision-gear.png",
+  "stats": {
+    "faces": 6672,
+    "tris": 6672,
+    "watertight": true,
+    "size": [
+      89.97532,
+      89.97532,
+      26
+    ],
+    "parts": 1
+  },
+  "units": "mm"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "cellar-cask",
+  "title": "Oak barrel with steel hoops",
+  "prompt": "Oak barrel with steel hoops",
+  "category": "prop",
+  "detail": "ultra",
+  "tags": [
+    "barrel",
+    "prop",
+    "barrel",
+    "cask"
+  ],
+  "notes": "Coopered wooden oak/wine barrel with recessed chimes, plank heads, retaining hoops, rivets, bung plug, and optional spigot, or a ribbed 55-gallon steel drum.",
+  "script": "dim0 = 0.9 # @param dim0 m 0.5..1.3 \"height\" step=0.01 group=\"Form\"\ndim1 = 0.26 # @param dim1 m 0.18..0.48 \"end Radius\" step=0.01 group=\"Form\"\ndim2 = 0.055 # @param dim2 m 0..0.14 \"bulge\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nbarrel(height=dim0,endRadius=dim1,bulge=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 0.9,
+      "unit": "m",
+      "min": 0.5,
+      "max": 1.3,
+      "step": 0.01,
+      "label": "height",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.26,
+      "unit": "m",
+      "min": 0.18,
+      "max": 0.48,
+      "step": 0.01,
+      "label": "end Radius",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 0.055,
+      "unit": "m",
+      "min": 0,
+      "max": 0.14,
+      "step": 0.01,
+      "label": "bulge",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/cellar-cask.png",
+  "stats": {
+    "faces": 3232,
+    "tris": 8520,
+    "watertight": true,
+    "size": [
+      0.63247,
+      0.63296,
+      0.9
+    ],
+    "parts": 16
+  },
+  "units": "m"
+}

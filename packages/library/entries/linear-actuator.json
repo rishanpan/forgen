@@ -3,6 +3,7 @@
   "title": "Linear actuator",
   "prompt": "A hydraulic cylinder assembly with a clevis eye.",
   "category": "assembly",
+  "detail": "standard",
   "tags": [
     "assembly",
     "actuator",

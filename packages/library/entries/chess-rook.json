@@ -3,6 +3,7 @@
   "title": "Chess rook",
   "prompt": "A tournament rook with a heavy foot and crenellated crown.",
   "category": "prop",
+  "detail": "standard",
   "tags": [
     "chess",
     "castle",

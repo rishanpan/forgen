@@ -1,3 +1,7 @@
+import { useReferences } from "@/components/References";
+import { DetailSelect } from "@/components/Detail";
+import { types } from "@/lib/utils";
+import type { Detail } from "@forgen/shared";
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import {
@@ -6,14 +10,12 @@ import {
   ArrowUp,
   ChevronLeft,
   ChevronRight,
-  Paperclip,
   Shuffle,
-  X,
   Box,
 } from "lucide-react";
 import { Shell, Brand, useStart } from "@/components/Shell";
 import { Button, Failure, Icon } from "@/components/ui";
-import { formats, formatLabel, readImage } from "@/lib/utils";
+import { formats, formatLabel } from "@/lib/utils";
 
 const slides = [
   [
@@ -37,23 +39,30 @@ const picks = [
   ["alpine-spine", "Alpine spine", "Landscape"],
   ["spur-pinion", "Spur pinion", "Engineering"],
   ["reading-nook", "Reading nook", "Interior"],
-  ["cargo-pickup", "Cargo pickup", "Vehicle"],
+  ["scarlet-midship", "Scarlet midship", "Vehicle"],
   ["hill-pavilion", "Hill pavilion", "Architecture"],
   ["harbor-lantern", "Harbor lantern", "Prop"],
   ["survey-drone", "Survey drone", "Vehicle"],
 ];
 export default function Landing() {
   const [slide, setSlide] = useState(0),
+    [detail, setDetail] = useState<Detail>("standard"),
+    [category, setCategory] = useState(types[0]),
     [prompt, setPrompt] = useState(""),
-    [image, setImage] = useState<string>(),
     [example, setExample] = useState(0);
-  const file = useRef<HTMLInputElement>(null),
-    field = useRef<HTMLTextAreaElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
   const { busy, error, start, setError } = useStart();
+  const refs = useReferences(setError);
   const [slug, title, desc] = slides[slide];
   function submit() {
     if (!prompt.trim()) return field.current?.focus();
-    void start({ prompt: prompt.trim(), image });
+    if (!refs.reading)
+      void start({
+        prompt: prompt.trim(),
+        images: refs.images,
+        category,
+        detail,
+      });
   }
   return (
     <Shell marketing>
@@ -69,6 +78,7 @@ export default function Landing() {
             chat, then export a watertight solid.
           </p>
           <form
+            {...refs.handlers}
             className="prompt"
             onSubmit={(e) => {
               e.preventDefault();
@@ -93,45 +103,28 @@ export default function Landing() {
                 }
               }}
             />
-            <div className="row">
-              <input
-                type="file"
-                hidden
-                ref={file}
-                accept="image/png,image/jpeg,image/webp"
-                aria-label="Reference image"
-                onChange={async (e) => {
-                  const f = e.target.files?.[0];
-                  e.target.value = "";
-                  if (f)
-                    try {
-                      setImage(await readImage(f));
-                      setError(undefined);
-                    } catch (err) {
-                      setError(err);
-                    }
+            <div className="build-options">
+              <select
+                aria-label="Model kind"
+                value={category}
+                onChange={(e) => {
+                  setCategory(e.target.value);
+                  if (e.target.value !== "Landscape" && detail === "extreme")
+                    setDetail("ultra");
                 }}
+              >
+                {types.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+              <DetailSelect
+                landscape={category === "Landscape"}
+                value={detail}
+                onChange={setDetail}
               />
-              {image ? (
-                <button
-                  className="attach"
-                  type="button"
-                  onClick={() => setImage(undefined)}
-                >
-                  <img src={image} alt="Reference" />
-                  <X />
-                  Remove
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="attach"
-                  onClick={() => file.current?.click()}
-                >
-                  <Paperclip />
-                  Reference
-                </button>
-              )}
+            </div>
+            <div className="row">
+              {refs.controls}
               <Button busy={busy} type="submit" className="push">
                 Create model
                 <ArrowUp />

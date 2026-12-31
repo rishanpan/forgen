@@ -3,6 +3,7 @@
   "title": "Survey scope",
   "prompt": "Make a collapsible brass telescope with dark collars.",
   "category": "prop",
+  "detail": "standard",
   "tags": [
     "scope",
     "optical",

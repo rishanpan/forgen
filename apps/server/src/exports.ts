@@ -1,6 +1,7 @@
 import type { Slots } from "./limits";
 import { randomUUID } from "node:crypto";
 import {
+  quality,
   type exportInput,
   type Job,
   type Metadata,
@@ -67,6 +68,18 @@ export class Exports {
     if (active.n >= this.c.USER_CONCURRENCY)
       throw new Problem(429, "Export limit reached");
     const version = this.models.version(ctx, input.versionId);
+    if (
+      input.game &&
+      input.format === "zip" &&
+      !/^\s*landscape\s*\(/m.test(version.script)
+    )
+      throw new Problem(422, "Terrain packages require a landscape.");
+    if (
+      input.game &&
+      input.format === "glb" &&
+      version.metadata.detail === "extreme"
+    )
+      throw new Problem(422, "Choose the terrain package for Extreme worlds.");
     const key = randomUUID();
     const release = this.slots.acquire(ctx.owner);
     try {
@@ -91,55 +104,79 @@ export class Exports {
     this.tail = this.tail.then(async () => {
       try {
         if (!update("running")) return;
-        const bytes = await this.models.pool.use("export", async (s) => {
-          await tx(s, "reset");
-          const result = await evalScript(
-            s,
-            version.script,
-            version.metadata.units,
-          );
-          summarize(result);
-          if (input.part && !Object.hasOwn(result.parts, input.part))
-            throw Error("Unknown part");
-          if (
-            input.units &&
-            input.units !== version.metadata.units &&
-            !["png", "glb", "gltf", "usdz"].includes(input.format)
-          ) {
-            if (!input.part && /\binsts=\d+/.test(result.text)) {
-              return s.call<Uint8Array>({
-                method: "convertInstances",
-                unit: input.units,
+        const detail = version.metadata.detail ?? "standard";
+        const bytes = input.game
+          ? await this.models.worker("game", "extreme", (s) =>
+              s.call<Uint8Array>({
+                method: "game",
+                game: input.game,
                 format: input.format,
+                detail,
+                unit: version.metadata.units,
+                ...(input.format === "zip"
+                  ? { code: version.script }
+                  : { bytes: this.models.geometry(ctx, version) }),
+              }),
+            )
+          : input.format === "glb" && !input.part
+            ? this.models.geometry(ctx, version)
+            : await this.models.worker("export", detail, async (s) => {
+                if (input.format === "zip")
+                  throw Error("Missing terrain settings");
+                await tx(s, "reset");
+                const result = await evalScript(
+                  s,
+                  version.script,
+                  version.metadata.units,
+                  detail,
+                  quality[detail].tris,
+                );
+                summarize(result);
+                if (input.part && !Object.hasOwn(result.parts, input.part))
+                  throw Error("Unknown part");
+                if (
+                  input.units &&
+                  input.units !== version.metadata.units &&
+                  !["png", "glb", "gltf", "usdz"].includes(input.format)
+                ) {
+                  if (!input.part && /\binsts=\d+/.test(result.text)) {
+                    return s.call<Uint8Array>({
+                      method: "convertInstances",
+                      tag: version.metadata.units,
+                      unit: input.units,
+                      format: input.format,
+                    });
+                  }
+                  const factor =
+                    meters[version.metadata.units] / meters[input.units];
+                  const names = input.part
+                    ? [input.part]
+                    : Object.keys(result.parts);
+                  const code = [
+                    'units("' + input.units + '")',
+                    ...names.map(
+                      (n) =>
+                        n +
+                        " = " +
+                        n +
+                        " | scale(" +
+                        [factor, factor, factor].join(",") +
+                        ")",
+                    ),
+                  ].join("\n");
+                  summarize(await evalScript(s, code));
+                }
+                if (input.format === "png")
+                  return renderPng(s, {
+                    part: input.part,
+                    view: input.view,
+                    size: input.size,
+                    transparent: input.transparent,
+                  });
+                return input.part
+                  ? exportPart(s, input.part, input.format)
+                  : exportScene(s, input.format);
               });
-            }
-            const factor = meters[version.metadata.units] / meters[input.units];
-            const names = input.part ? [input.part] : Object.keys(result.parts);
-            const code = [
-              'units("' + input.units + '")',
-              ...names.map(
-                (n) =>
-                  n +
-                  " = " +
-                  n +
-                  " | scale(" +
-                  [factor, factor, factor].join(",") +
-                  ")",
-              ),
-            ].join("\n");
-            summarize(await evalScript(s, code));
-          }
-          if (input.format === "png")
-            return renderPng(s, {
-              part: input.part,
-              view: input.view,
-              size: input.size,
-              transparent: input.transparent,
-            });
-          return input.part
-            ? exportPart(s, input.part, input.format)
-            : exportScene(s, input.format);
-        });
         this.models.write(ctx, key, input.format, bytes);
         update("done");
       } catch {

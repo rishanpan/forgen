@@ -1,0 +1,40 @@
+{
+  "id": "banquet",
+  "title": "Banquet setting",
+  "prompt": "An oval walnut dining set with eight chairs, ceramic dishes and stemware.",
+  "category": "furniture",
+  "detail": "high",
+  "tags": [
+    "table",
+    "chairs",
+    "dining",
+    "oak"
+  ],
+  "notes": "An oval walnut dining set with eight chairs, ceramic dishes and stemware. Keep the material boundaries and named assemblies independently editable.",
+  "script": "span = 3.8 # @param span m 3.6..5 \"Table length\" step=0.1 group=\"Furniture\"\nunits(\"m\")\ntop = table(span,1.32,0.76) | color(0.48,0.29,0.16)\n_seat = chair(0.56,0.55,0.91) | color(0.32,0.41,0.39)\ninst(_seat,at=[(i*0.89,j*0.97,0) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],rot=[(0,0,90-90*j) for i in range(4) for j in [-1,1]],name=\"seats\")\n_dish = revolve([(0,0),(0.1,0),(0.15,0.026),(0.148,0.032),(0.09,0.012),(0,0.012)],segs=24*detail) | color(0.92,0.88,0.78)\ninst(_dish,at=[(i*0.89,j*0.42,0.76) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],name=\"plates\")\n_glass = revolve([(0,0),(0.04,0),(0.04,0.004),(0.005,0.012),(0.005,0.09),(0.05,0.13),(0.045,0.2),(0.041,0.2),(0.04,0.13),(0,0.1)],segs=24*detail) | mat(\"crystal\",color=(0.65,0.8,0.83),alpha=0.55)\ninst(_glass,at=[(i*0.89+0.21,j*0.38,0.76) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],name=\"glasses\")",
+  "parameters": [
+    {
+      "name": "span",
+      "value": 3.8,
+      "unit": "m",
+      "min": 3.6,
+      "max": 5,
+      "step": 0.1,
+      "label": "Table length",
+      "group": "Furniture"
+    }
+  ],
+  "preview": "previews/banquet.png",
+  "stats": {
+    "faces": 695,
+    "tris": 17596,
+    "watertight": true,
+    "size": [
+      3.8,
+      1.32,
+      0.76
+    ],
+    "parts": 1
+  },
+  "units": "m"
+}

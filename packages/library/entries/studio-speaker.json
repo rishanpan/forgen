@@ -3,6 +3,7 @@
   "title": "Studio speaker",
   "prompt": "A compact desktop loudspeaker with two drivers.",
   "category": "product",
+  "detail": "standard",
   "tags": [
     "speaker",
     "audio",

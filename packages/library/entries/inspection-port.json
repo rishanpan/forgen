@@ -1,0 +1,40 @@
+{
+  "id": "inspection-port",
+  "title": "Inspection port",
+  "prompt": "A hinged circular inspection hatch with concentric rims, rivets, sight glass and a lever.",
+  "category": "mechanical",
+  "detail": "high",
+  "tags": [
+    "mechanical",
+    "hinge",
+    "pressure",
+    "hatch"
+  ],
+  "notes": "A hinged circular inspection hatch with concentric rims, rivets, sight glass and a lever. Keep the material boundaries and named assemblies independently editable.",
+  "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nrim = pipe(radius,18,6,segs=32*detail,z0=0) | bevel(all,0.6,detail) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\nglass = cyl(18,4,segs=32*detail,z0=1) | mat(\"glass\",color=(0.32,0.59,0.7),alpha=0.5)\njoint = hinge(3,16) | move(0,-radius-2,3) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\nring = trim_ring(20,1.6) | move(0,0,6) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\npull = handle(16,7,2) | move(0,radius-5,6) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_pin = rivet(1.5,4) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\ninst(_pin,at=[((radius-4)*cos(pi*i/12),(radius-4)*sin(pi*i/12),6) for i in range(24)],name=\"studs\")",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 30,
+      "unit": "mm",
+      "min": 28,
+      "max": 36,
+      "step": 1,
+      "label": "Outer radius",
+      "group": "Profile"
+    }
+  ],
+  "preview": "previews/inspection-port.png",
+  "stats": {
+    "faces": 6634,
+    "tris": 23376,
+    "watertight": true,
+    "size": [
+      59.9781820863036,
+      64.9890910431518,
+      13
+    ],
+    "parts": 5
+  },
+  "units": "mm"
+}

@@ -3,6 +3,7 @@
   "title": "Signal tower",
   "prompt": "Make a striped lighthouse with a gallery deck and lantern.",
   "category": "architecture",
+  "detail": "standard",
   "tags": [
     "lighthouse",
     "tower",

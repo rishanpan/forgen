@@ -1,0 +1,60 @@
+{
+  "id": "loading-dock",
+  "title": "Framed shipping crate",
+  "prompt": "Framed shipping crate",
+  "category": "prop",
+  "detail": "ultra",
+  "tags": [
+    "crate",
+    "prop",
+    "crate",
+    "wooden crate"
+  ],
+  "notes": "Framed shipping crate with individual siding planks, base skids, mitered diagonal/X-bracing, steel corner brackets, carrying handles, hinges, latch, and optional open lid.",
+  "script": "dim0 = 0.9 # @param dim0 m 0.35..2 \"width\" step=0.01 group=\"Form\"\ndim1 = 0.65 # @param dim1 m 0.35..1.6 \"depth\" step=0.01 group=\"Form\"\ndim2 = 0.6 # @param dim2 m 0.3..1.4 \"height\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\ncrate(width=dim0,depth=dim1,height=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 0.9,
+      "unit": "m",
+      "min": 0.35,
+      "max": 2,
+      "step": 0.01,
+      "label": "width",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.65,
+      "unit": "m",
+      "min": 0.35,
+      "max": 1.6,
+      "step": 0.01,
+      "label": "depth",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 0.6,
+      "unit": "m",
+      "min": 0.3,
+      "max": 1.4,
+      "step": 0.01,
+      "label": "height",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/loading-dock.png",
+  "stats": {
+    "faces": 6226,
+    "tris": 10980,
+    "watertight": true,
+    "size": [
+      1.0248274996176983,
+      0.6960000000000001,
+      0.6
+    ],
+    "parts": 69
+  },
+  "units": "m"
+}

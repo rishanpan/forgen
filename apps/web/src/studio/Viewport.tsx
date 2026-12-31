@@ -1,3 +1,16 @@
+import "@/render/render.css";
+import { RenderPanel } from "@/render/RenderPanel";
+import { RenderScene } from "@/render/RenderScene";
+import { releaseMaterialProceduralMaps } from "@/render/materials";
+import {
+  QUALITY_PRESETS,
+  isPostProcessingNeeded,
+  resolveEffectiveLayers,
+} from "@/render/presets";
+import { useRenderStore } from "@/render/store";
+import type { RenderSceneHandle } from "@/render/types";
+import { TerrainStream } from "./TerrainStream";
+import { mapNodes } from "@forgen/engine";
 import {
   useEffect,
   useLayoutEffect,
@@ -16,7 +29,7 @@ import {
   Grid,
 } from "@react-three/drei";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { studioView } from "./lighting";
 import * as T from "three";
 import {
   Axis3D,
@@ -40,11 +53,13 @@ import { num, pretty } from "@/lib/utils";
 import { toMeters, useView, type Tool, type View } from "./state";
 import type { SceneData } from "./geometry";
 import type { Vec } from "@forgen/shared";
+
 export type Transform = (
   tool: Exclude<Tool, "select">,
   delta: Vec,
   center: Vec,
 ) => void;
+
 type Props = {
   data?: SceneData;
   onTransform: Transform;
@@ -54,6 +69,7 @@ type Props = {
   canUndo: boolean;
   canRedo: boolean;
 };
+
 type Piece = {
   mesh: T.Mesh;
   name: string;
@@ -61,30 +77,46 @@ type Piece = {
   center: T.Vector3;
   instance: boolean;
 };
+
 const direction: Record<View, Vec> = {
-  iso: [0.72, 0.49, 1.22],
+  iso: studioView,
   front: [0, 0, 1],
   right: [1, 0, 0],
   top: [0, 1, 0.00001],
 };
+
+const baseEmissiveHex = new WeakMap<T.Material, number>();
+
 async function loadModel(data: SceneData) {
+  const nodes = mapNodes(data.bytes);
+  const byIndex = new Map(nodes.map((n) => [n.index, n]));
+  const byName = new Map(nodes.map((n) => [n.node, n]));
   const doc = await new GLTFLoader().parseAsync(data.bytes.slice().buffer, "");
   doc.scene.updateMatrixWorld(true);
   const pieces: Piece[] = [];
   const bounds = new T.Box3();
+  const repeats = new Map<string, { objects: T.Mesh[]; name: string }>();
   doc.scene.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
     const index = doc.parser.associations.get(o)?.nodes;
     const n =
-      data.nodes.find((x) => x.index === index) ??
-      data.nodes.find((x) => x.node === o.name);
+      (index !== undefined ? byIndex.get(index) : undefined) ??
+      byName.get(o.name);
+    if (n?.instance) {
+      const name = n.part === n.node ? n.part.replace(/_\d+$/, "") : n.part;
+      const key = o.geometry.uuid + ":" + name;
+      const batch = repeats.get(key) ?? { objects: [], name };
+      batch.objects.push(o);
+      repeats.set(key, batch);
+      return;
+    }
     const geometry = o.geometry.clone().applyMatrix4(o.matrixWorld);
     geometry.computeBoundingBox();
     const center = geometry.boundingBox!.getCenter(new T.Vector3());
     bounds.union(geometry.boundingBox!);
     geometry.translate(-center.x, -center.y, -center.z);
-    const mat = o.material.clone() as T.MeshStandardMaterial;
-    mat.envMapIntensity = 0.82;
+    const mat = (o.material as T.MeshStandardMaterial).clone();
+    mat.envMapIntensity = 0.92;
     const mesh = new T.Mesh(geometry, mat);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -97,33 +129,46 @@ async function loadModel(data: SceneData) {
       instance: !!n?.instance,
     });
   });
+  for (const { objects, name } of repeats.values()) {
+    const first = objects[0];
+    const mesh = new T.InstancedMesh(
+      first.geometry,
+      (first.material as T.MeshStandardMaterial).clone(),
+      objects.length,
+    );
+    objects.forEach((o, i) => mesh.setMatrixAt(i, o.matrixWorld));
+    mesh.computeBoundingBox();
+    bounds.union(mesh.boundingBox!);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    pieces.push({
+      mesh,
+      name,
+      center: mesh.boundingBox!.getCenter(new T.Vector3()),
+      instance: true,
+      index: pieces.length,
+    });
+  }
   if (!pieces.length) throw Error("No visible geometry in the model.");
-  return { pieces, bounds, units: data.units, bytes: data.bytes };
+  return {
+    pieces,
+    bounds,
+    units: data.units,
+    bytes: data.bytes,
+    world: data.world,
+  };
 }
+
 type Model = Awaited<ReturnType<typeof loadModel>>;
-function Lighting() {
-  const { gl, scene } = useThree();
+
+function ClippingSetup() {
+  const { gl } = useThree();
   useEffect(() => {
     gl.localClippingEnabled = true;
-    const pmrem = new T.PMREMGenerator(gl),
-      room = new RoomEnvironment(),
-      map = pmrem.fromScene(room, 0.04);
-    scene.environment = map.texture;
-    room.dispose();
-    pmrem.dispose();
-    return () => {
-      scene.environment = null;
-      map.dispose();
-    };
-  }, [gl, scene]);
-  return (
-    <>
-      <hemisphereLight intensity={0.65} args={["#fff8eb", "#9c9a91"]} />
-      <directionalLight position={[4, 7, 4]} intensity={1.9} />
-      <directionalLight position={[-4, 3, -5]} intensity={2.3} />
-    </>
-  );
+  }, [gl]);
+  return null;
 }
+
 function PieceView({
   piece,
   clip,
@@ -151,7 +196,11 @@ function PieceView({
     mat.wireframe = mode === "Wireframe";
     mat.clippingPlanes = clip;
     mat.side = clip.length ? T.DoubleSide : T.FrontSide;
-    mat.emissive.set(hover && !active ? 0x302619 : 0);
+    if (!baseEmissiveHex.has(mat)) {
+      baseEmissiveHex.set(mat, mat.emissive.getHex());
+    }
+    const baseHex = baseEmissiveHex.get(mat) ?? 0;
+    mat.emissive.set(hover && !active ? 0x302619 : baseHex);
     mat.needsUpdate = true;
     invalidate();
   }, [mesh, mode, clip, hover, active, invalidate]);
@@ -240,6 +289,7 @@ function PieceView({
     </>
   );
 }
+
 function Compass({ host }: { host: RefObject<HTMLCanvasElement | null> }) {
   useFrame(({ camera }) => {
     const ctx = host.current?.getContext("2d");
@@ -267,20 +317,28 @@ function Compass({ host }: { host: RefObject<HTMLCanvasElement | null> }) {
   });
   return null;
 }
+
 function World({
   model,
+  tiles,
+  reportTiles,
   onTransform,
   disabled,
   compass,
   drag,
+  sceneHandleRef,
 }: {
   model?: Model;
+  tiles: string;
+  reportTiles: (v: string) => void;
   onTransform: Transform;
   disabled: boolean;
   compass: RefObject<HTMLCanvasElement | null>;
   drag: RefObject<boolean>;
+  sceneHandleRef: RefObject<RenderSceneHandle | null>;
 }) {
-  const { fit, view, ortho, grid, section, axes, zoomStep } = useView();
+  const { fit, view, ortho, grid, section, axes, zoomStep, selected } =
+    useView();
   const { size, camera, invalidate } = useThree();
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const frame = useRef({ distance: 1, zoom: 1, step: zoomStep });
@@ -302,6 +360,18 @@ function World({
   const init = useRef(false);
   const modelRef = useRef(model);
   const fitRef = useRef("");
+
+  const visiblePieces = useMemo(
+    () =>
+      (model?.pieces ?? []).filter(
+        (p) =>
+          !model?.world ||
+          !tiles.startsWith("64 tiles") ||
+          !["land_0_0", "river", "lake", "sea"].includes(p.name),
+      ),
+    [model, tiles],
+  );
+
   useLayoutEffect(() => {
     const c = controls.current;
     if (!c) return;
@@ -344,6 +414,7 @@ function World({
     c.update();
     invalidate();
   }, [camera, size, model, fit, view, ortho, span, center, invalidate]);
+
   useEffect(() => {
     const c = controls.current;
     const delta = zoomStep - frame.current.step;
@@ -361,11 +432,7 @@ function World({
     c.update();
     invalidate();
   }, [zoomStep, camera, ortho, invalidate]);
-  const light = useMemo(() => {
-    const target = new T.Object3D();
-    target.position.copy(center);
-    return target;
-  }, [center]);
+
   return (
     <>
       <OrbitControls
@@ -389,33 +456,33 @@ function World({
             useView.setState({ zoom });
         }}
       />
-      <Lighting />
-      <primitive object={light} />
-      <directionalLight
-        target={light}
-        position={[center.x - span, center.y + span * 2, center.z + span]}
-        intensity={1.7}
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-span}
-        shadow-camera-right={span}
-        shadow-camera-top={span}
-        shadow-camera-bottom={-span}
-        shadow-camera-near={0.001 * span}
-        shadow-camera-far={6 * span}
-        shadow-normalBias={span * 0.002}
-        shadow-radius={5}
+      <ClippingSetup />
+      <RenderScene
+        pieces={visiblePieces}
+        center={center}
+        span={span}
+        ground={ground}
+        selectedPartName={selected}
+        sceneHandleRef={sceneHandleRef}
+        onOrbitTargetSync={(target) => {
+          const c = controls.current;
+          if (!c) return;
+          c.target.copy(target);
+          c.update();
+        }}
       />
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[center.x, ground - span * 0.004, center.z]}
         receiveShadow
+        userData={{ forgenHelper: true }}
       >
         <planeGeometry args={[span * 8, span * 8]} />
         <shadowMaterial transparent opacity={0.26} />
       </mesh>
       {grid && (
         <Grid
+          userData={{ forgenHelper: true }}
           args={[span * 12, span * 12]}
           position={[center.x, ground - span * 0.003, center.z]}
           cellSize={span * 0.1}
@@ -429,7 +496,15 @@ function World({
           fadeStrength={1.7}
         />
       )}
-      {model?.pieces.map((p) => (
+      {model?.world && (
+        <TerrainStream
+          code={model.world}
+          report={reportTiles}
+          scale={unit}
+          clip={clip}
+        />
+      )}
+      {visiblePieces.map((p) => (
         <PieceView
           key={p.index}
           piece={p}
@@ -444,12 +519,14 @@ function World({
     </>
   );
 }
+
 const tools = [
   ["select", "Select (V)", MousePointer2],
   ["translate", "Move (G)", Move3D],
   ["rotate", "Rotate (R)", Rotate3D],
   ["scale", "Scale (S)", Scaling],
 ] as const;
+
 export function Toolbar(props: Props) {
   const v = useView();
   return (
@@ -540,14 +617,55 @@ export function Toolbar(props: Props) {
     </div>
   );
 }
+
 export default function Viewport(props: Props) {
   const { data } = props;
-  const v = useView(),
-    compass = useRef<HTMLCanvasElement>(null),
-    drag = useRef(false);
-  const [model, show] = useState<Model>(),
-    [error, fail] = useState<unknown>(),
-    [tries, retry] = useState(0);
+  const v = useView();
+  const compass = useRef<HTMLCanvasElement>(null);
+  const drag = useRef(false);
+  const sceneHandleRef = useRef<RenderSceneHandle | null>(null);
+  const [tiles, reportTiles] = useState("");
+  const [model, show] = useState<Model>();
+  const [error, fail] = useState<unknown>();
+  const [tries, retry] = useState(0);
+
+  const qualityId = useRenderStore((s) => s.quality);
+  const initialized = useRef(false);
+  const [software, detectSoftware] = useState<boolean>();
+  useLayoutEffect(() => {
+    if (software === undefined) {
+      useRenderStore.getState().setQuality("draft");
+      return;
+    }
+    if (!data || initialized.current) return;
+    initialized.current = true;
+    const store = useRenderStore.getState();
+    store.setQuality(
+      software && store.adaptiveEnabled
+        ? "draft"
+        : data.detail === "extreme"
+          ? "ultra"
+          : data.detail,
+    );
+    if (data.nodes.some((n) => n.part.includes("canyon_rock")))
+      store.setEnvPreset("sunset");
+  }, [data, software]);
+
+  const layerOverrides = useRenderStore((s) => s.layerOverrides);
+  const adaptiveDisabled = useRenderStore((s) => s.adaptiveDisabled);
+  const layers = useMemo(
+    () => resolveEffectiveLayers(qualityId, layerOverrides, adaptiveDisabled),
+    [qualityId, layerOverrides, adaptiveDisabled],
+  );
+  const toneMapping = useRenderStore((s) => s.toneMapping);
+  const particlePreset = useRenderStore((s) => s.particlePreset);
+  const quality = QUALITY_PRESETS[qualityId];
+
+  const continuousLoop =
+    isPostProcessingNeeded(layers, quality) ||
+    (layers.particles && particlePreset !== "off") ||
+    layers.reflections;
+
   useEffect(() => {
     let disposed = false;
     if (!data) {
@@ -567,15 +685,20 @@ export default function Viewport(props: Props) {
       disposed = true;
     };
   }, [data, tries]);
+
   useEffect(
     () => () => {
       for (const p of model?.pieces ?? []) {
+        if (p.mesh instanceof T.InstancedMesh) p.mesh.dispose();
         p.mesh.geometry.dispose();
-        (p.mesh.material as T.Material).dispose();
+        const mat = p.mesh.material as T.Material;
+        releaseMaterialProceduralMaps(mat);
+        mat.dispose();
       }
     },
     [model],
   );
+
   return (
     <div
       className="viewport"
@@ -583,15 +706,31 @@ export default function Viewport(props: Props) {
     >
       <Canvas
         key={String(v.ortho)}
+        onCreated={({ gl }) => {
+          const c = gl.getContext(),
+            ext = c.getExtension("WEBGL_debug_renderer_info");
+          detectSoftware(
+            !ext ||
+              /swiftshader|llvmpipe|software rasterizer|softpipe|lavapipe/i.test(
+                c.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+              ),
+          );
+        }}
         orthographic={v.ortho}
-        frameloop="demand"
-        dpr={[1, 1.75]}
+        frameloop={
+          continuousLoop &&
+          (!software || (layers.particles && particlePreset !== "off"))
+            ? "always"
+            : "demand"
+        }
+        dpr={[1, quality.maxDpr]}
         shadows="soft"
         camera={{ fov: 38, position: [2, 2, 3] }}
         gl={{
           antialias: true,
           alpha: true,
-          toneMapping: T.ACESFilmicToneMapping,
+          toneMapping:
+            toneMapping === "agx" ? T.AgXToneMapping : T.ACESFilmicToneMapping,
         }}
         onPointerMissed={() => {
           if (!drag.current) v.select("");
@@ -600,10 +739,13 @@ export default function Viewport(props: Props) {
       >
         <World
           model={model}
+          tiles={tiles}
+          reportTiles={reportTiles}
           onTransform={props.onTransform}
           disabled={props.disabled}
           compass={compass}
           drag={drag}
+          sceneHandleRef={sceneHandleRef}
         />
       </Canvas>
       {error != null && (
@@ -612,9 +754,20 @@ export default function Viewport(props: Props) {
       {data && (
         <>
           <Toolbar {...props} />
+          <RenderPanel
+            sceneHandle={sceneHandleRef}
+            selectedPartName={v.selected}
+          />
           <div className="stats mono">
             <span>
-              {data.stats.parts} parts · {num(data.stats.tris)} tris
+              {data.detail[0].toUpperCase() + data.detail.slice(1)} ·{" "}
+              {data.world ? (
+                tiles
+              ) : (
+                <>
+                  {data.stats.parts} parts · {num(data.stats.tris)} tris
+                </>
+              )}
             </span>
             <span>
               {data.stats.size.map((n) => num(+n.toFixed(2))).join(" × ")}{" "}

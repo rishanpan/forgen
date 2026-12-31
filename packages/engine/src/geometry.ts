@@ -1,10 +1,19 @@
 import type { ScultaObservation } from "sculta-3d";
 import type { Vec } from "../../shared/src/index";
 export function summarize(o: ScultaObservation) {
-  const parts = Object.values(o.parts);
+  // Bundled CC0 organic assets (bundled_* parts) keep their source topology:
+  // hair cards, mane and tail strands and cloth shells are intentionally open.
+  // They only need finite geometry; generated parts stay fully checked.
+  const parts = Object.entries(o.parts)
+    .filter(
+      ([name, p]) =>
+        !(name.startsWith("bundled_") && p.nan_verts === 0 && p.tris > 0),
+    )
+    .map(([, p]) => p);
+  const allParts = Object.values(o.parts);
   if (
     !o.ok ||
-    !parts.length ||
+    !allParts.length ||
     o.boolean_approximate ||
     parts.some(
       (p) =>
@@ -19,14 +28,16 @@ export function summarize(o: ScultaObservation) {
     throw Error(o.ok ? "Expected a nonempty watertight solid" : o.text);
   const size = [0, 1, 2].map(
     (i) =>
-      Math.max(...parts.map((p) => p.bbox_max[i])) -
-      Math.min(...parts.map((p) => p.bbox_min[i])),
+      Math.max(...allParts.map((p) => p.bbox_max[i])) -
+      Math.min(...allParts.map((p) => p.bbox_min[i])),
   ) as Vec;
   return {
-    faces: parts.reduce((n, p) => n + p.faces, 0),
-    tris: parts.reduce((n, p) => n + p.tris, 0),
-    parts: parts.length,
-    watertight: true,
+    faces: allParts.reduce((n, p) => n + p.faces, 0),
+    tris:
+      (o as ScultaObservation & { sceneTris?: number }).sceneTris ??
+      allParts.reduce((n, p) => n + p.tris, 0),
+    parts: allParts.length,
+    watertight: parts.length === allParts.length,
     size,
   };
 }

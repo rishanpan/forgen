@@ -1,5 +1,6 @@
 {$FORGEN_API_HOST} {
 	@standard {
+		path /api/* /healthz /readyz
 		not path /api/projects/*/generate /api/projects/*/edit /api/projects/*/runs/*
 	}
 	encode @standard zstd gzip
@@ -10,6 +11,7 @@
 		-Server
 	}
 	reverse_proxy localhost:8787 {
+		flush_interval -1
 		transport http {
 			dial_timeout 5s
 			response_header_timeout 16m

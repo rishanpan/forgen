@@ -1,0 +1,81 @@
+{
+  "id": "cobalt-tourer",
+  "title": "Cobalt grand tourer",
+  "prompt": "Long-wheelbase blue sports coupe with a fastback roof and twin exhausts.",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "gt",
+    "blue",
+    "vehicle",
+    "wheels",
+    "sports car"
+  ],
+  "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+  "script": "wb = 2.94 # @param wb m 2.78..3.10 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.69 # @param track m 1.61..1.77 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.14 # @param ride m 0.115..0.165 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.36 # @param radius m 0.35..0.37 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 0 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"gt\",color=\"blue\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+  "parameters": [
+    {
+      "name": "wb",
+      "value": 2.94,
+      "unit": "m",
+      "min": 2.78,
+      "max": 3.1,
+      "step": 0.01,
+      "label": "Wheelbase",
+      "group": "Chassis"
+    },
+    {
+      "name": "track",
+      "value": 1.69,
+      "unit": "m",
+      "min": 1.61,
+      "max": 1.77,
+      "step": 0.01,
+      "label": "Track width",
+      "group": "Chassis"
+    },
+    {
+      "name": "ride",
+      "value": 0.14,
+      "unit": "m",
+      "min": 0.115,
+      "max": 0.165,
+      "step": 0.005,
+      "label": "Ride height",
+      "group": "Chassis"
+    },
+    {
+      "name": "radius",
+      "value": 0.36,
+      "unit": "m",
+      "min": 0.35,
+      "max": 0.37,
+      "step": 0.005,
+      "label": "Tire radius",
+      "group": "Wheels"
+    },
+    {
+      "name": "wing",
+      "value": 0,
+      "unit": "count",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "label": "Rear wing",
+      "group": "Aero"
+    }
+  ],
+  "preview": "previews/cobalt-tourer.png",
+  "stats": {
+    "faces": 168150,
+    "tris": 299816,
+    "watertight": true,
+    "size": [
+      4.843001305682888,
+      2.261722,
+      1.30944721075233
+    ],
+    "parts": 103
+  },
+  "units": "m"
+}

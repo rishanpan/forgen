@@ -3,6 +3,7 @@
   "title": "Cargo pickup",
   "prompt": "A toy pickup truck with an open load bed and chunky wheels.",
   "category": "vehicle",
+  "detail": "standard",
   "tags": [
     "truck",
     "car",

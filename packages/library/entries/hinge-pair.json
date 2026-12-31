@@ -3,6 +3,7 @@
   "title": "Hinge pair",
   "prompt": "Build two hinge leaves with interlocking knuckles and a pin.",
   "category": "assembly",
+  "detail": "standard",
   "tags": [
     "assembly",
     "hinge",

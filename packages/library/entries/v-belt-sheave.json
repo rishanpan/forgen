@@ -3,6 +3,7 @@
   "title": "V belt sheave",
   "prompt": "A turned V-groove pulley with a projecting hub.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "pulley",
     "sheave",

@@ -3,6 +3,7 @@
   "title": "Round junction box",
   "prompt": "A circular junction box with four radial conduit sockets.",
   "category": "enclosure",
+  "detail": "standard",
   "tags": [
     "junction",
     "electrical",

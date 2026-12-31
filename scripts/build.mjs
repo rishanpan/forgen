@@ -1,3 +1,4 @@
+import { buildViewer } from "./viewer.mjs";
 import { existsSync } from "node:fs";
 import { build } from "esbuild";
 import { cp, mkdir, copyFile, rm } from "node:fs/promises";
@@ -37,9 +38,12 @@ await build({
   },
 });
 await copyFile(require.resolve("sculta-3d/sculta.wasm"), "dist/sculta.wasm");
+await cp("packages/engine/assets/bundled", "dist/bundled", { recursive: true });
+await cp("packages/engine/assets/bundled", "apps/web/public/bundled", { recursive: true });
 await copyFile("NOTICE", "dist/NOTICE");
 await cp("packages/library/previews", "dist/library/previews", {
   recursive: true,
 });
 if (existsSync("packages/library/index.json"))
   await cp("packages/library/index.json", "dist/library/index.json");
+await buildViewer("dist");

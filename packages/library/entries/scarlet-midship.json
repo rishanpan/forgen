@@ -1,0 +1,81 @@
+{
+  "id": "scarlet-midship",
+  "title": "Scarlet midship",
+  "prompt": "Red Corvette Stingray C8 style mid-engine sports car, ultra high detail, split lights, exhausts, ten-spoke alloys and rear wing.",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "sport",
+    "red",
+    "vehicle",
+    "wheels",
+    "sports car"
+  ],
+  "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+  "script": "wb = 2.72 # @param wb m 2.56..2.88 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.65 # @param track m 1.57..1.73 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.125 # @param ride m 0.100..0.150 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.35 # @param radius m 0.34..0.36 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 1 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"sport\",color=\"red\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+  "parameters": [
+    {
+      "name": "wb",
+      "value": 2.72,
+      "unit": "m",
+      "min": 2.56,
+      "max": 2.88,
+      "step": 0.01,
+      "label": "Wheelbase",
+      "group": "Chassis"
+    },
+    {
+      "name": "track",
+      "value": 1.65,
+      "unit": "m",
+      "min": 1.57,
+      "max": 1.73,
+      "step": 0.01,
+      "label": "Track width",
+      "group": "Chassis"
+    },
+    {
+      "name": "ride",
+      "value": 0.125,
+      "unit": "m",
+      "min": 0.1,
+      "max": 0.15,
+      "step": 0.005,
+      "label": "Ride height",
+      "group": "Chassis"
+    },
+    {
+      "name": "radius",
+      "value": 0.35,
+      "unit": "m",
+      "min": 0.34,
+      "max": 0.36,
+      "step": 0.005,
+      "label": "Tire radius",
+      "group": "Wheels"
+    },
+    {
+      "name": "wing",
+      "value": 1,
+      "unit": "count",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "label": "Rear wing",
+      "group": "Aero"
+    }
+  ],
+  "preview": "previews/scarlet-midship.png",
+  "stats": {
+    "faces": 168358,
+    "tris": 300088,
+    "watertight": true,
+    "size": [
+      4.570140158302808,
+      2.206695,
+      1.2730736771203213
+    ],
+    "parts": 106
+  },
+  "units": "m"
+}

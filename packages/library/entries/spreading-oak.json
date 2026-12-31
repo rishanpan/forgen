@@ -1,0 +1,60 @@
+{
+  "id": "spreading-oak",
+  "title": "Mature broadleaf tree",
+  "prompt": "Mature broadleaf tree",
+  "category": "nature",
+  "detail": "ultra",
+  "tags": [
+    "broadleaf_tree",
+    "nature",
+    "broadleaf tree",
+    "oak"
+  ],
+  "notes": "Deciduous tree with flared root buttresses, tapered trunk, recursive da Vinci branching limbs, and airy clouds of lobed angled leaf-spray cards.",
+  "script": "dim0 = 10 # @param dim0 m 2.5..24 \"height\" step=0.01 group=\"Form\"\ndim1 = 0.34 # @param dim1 ratio 0.2..0.55 \"trunk Height Ratio\" step=0.01 group=\"Form\"\ndim2 = 0.42 # @param dim2 m 0.12..1.4 \"trunk Base Radius\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nbroadleaf_tree(height=dim0,trunkHeightRatio=dim1,trunkBaseRadius=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 10,
+      "unit": "m",
+      "min": 2.5,
+      "max": 24,
+      "step": 0.01,
+      "label": "height",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.34,
+      "unit": "ratio",
+      "min": 0.2,
+      "max": 0.55,
+      "step": 0.01,
+      "label": "trunk Height Ratio",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 0.42,
+      "unit": "m",
+      "min": 0.12,
+      "max": 1.4,
+      "step": 0.01,
+      "label": "trunk Base Radius",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/spreading-oak.png",
+  "stats": {
+    "faces": 1544,
+    "tris": 86164,
+    "watertight": true,
+    "size": [
+      11.93,
+      11.797,
+      11.858
+    ],
+    "parts": 54
+  },
+  "units": "m"
+}

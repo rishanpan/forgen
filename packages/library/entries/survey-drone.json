@@ -3,6 +3,7 @@
   "title": "Survey drone",
   "prompt": "Make a four rotor drone with guard rings and a camera pod.",
   "category": "vehicle",
+  "detail": "standard",
   "tags": [
     "drone",
     "quadcopter",

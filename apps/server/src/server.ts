@@ -1,13 +1,15 @@
+import { registerMcp, connectorCors } from "./mcp";
+import { catalogStore } from "./portable";
 import { Streams } from "./streams";
 import Fastify, { type FastifyRequest } from "fastify";
-import cookie from "@fastify/cookie";
+
 import helmet from "@fastify/helmet";
 import cors from "@fastify/cors";
 import { z } from "zod";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createReadStream, mkdirSync } from "node:fs";
-import { auth } from "./auth";
+import { auth, type Lookup } from "./auth";
 import { type Config, Problem, missing } from "./config";
 import { openDb } from "./db";
 import { Meter, Slots, rate } from "./limits";
@@ -17,6 +19,7 @@ import { Exports } from "./exports";
 import {
   SessionPool,
   getSpec,
+  getTopic,
   scriptDiff,
   locatePart,
 } from "../../../packages/engine/src/index";
@@ -117,22 +120,24 @@ function checkImage(uri?: string) {
 export async function createServer(
   c: Config,
   assets = fileURLToPath(new URL("./library/", import.meta.url)),
+  accountLookup?: Lookup,
 ) {
   mkdirSync(c.DATA_DIR, { mode: 0o700, recursive: true });
   const app = Fastify({
     logger: c.NODE_ENV !== "test",
     logController: new Fastify.LogController({ disableRequestLogging: true }),
-    bodyLimit: 3 * 1024 * 1024,
+    bodyLimit: 12 * 1024 * 1024,
     trustProxy: "loopback",
     requestTimeout: 30000,
     connectionTimeout: 0,
   });
   const db = openDb(c.DATABASE_PATH);
   const pool = new SessionPool(c.SESSION_POOL, 90000, {
-    timeoutMs: c.EVAL_TIMEOUT_MS,
+    timeoutMs: Math.max(c.EVAL_TIMEOUT_MS, 24000),
     maxOutputBytes: c.MAX_OUTPUT_BYTES,
   });
-  const library = new Library(db, assets),
+  const catalog = catalogStore(db),
+    library = new Library(catalog, assets),
     models = new Models(db, pool, c),
     meter = new Meter(db, c),
     slots = new Slots(c.USER_CONCURRENCY, Math.min(4, c.SESSION_POOL));
@@ -147,6 +152,22 @@ export async function createServer(
       meter,
       c,
       await pool.use("spec", getSpec),
+      await pool.use("spec", async (s) =>
+        Object.fromEntries(
+          await Promise.all(
+            [
+              "scene",
+              "patterns",
+              "deform",
+              "curves",
+              "stdlib",
+              "limits",
+              "uv",
+              "remesh",
+            ].map(async (topic) => [topic, await getTopic(s, topic)]),
+          ),
+        ),
+      ),
     );
   models.cleanup();
   models.sweep();
@@ -160,9 +181,11 @@ export async function createServer(
   timer.unref();
   app.addHook("onClose", async () => {
     clearInterval(timer);
+    await mcp.drain();
     await jobs.drain();
     pool.close();
     await studio.close();
+    if (catalog !== db) catalog.close();
     db.close();
   });
   app.setErrorHandler((e, req, res) => {
@@ -216,17 +239,55 @@ export async function createServer(
       "Request completed",
     ),
   );
-  await app.register(cookie);
+
   await app.register(helmet, {
     crossOriginResourcePolicy: { policy: "cross-origin" },
   });
+  connectorCors(app, c);
   await app.register(cors, {
-    origin: c.WEB_ORIGIN,
-    credentials: true,
-    methods: ["GET", "POST", "DELETE", "PATCH", "OPTIONS"],
-    allowedHeaders: ["content-type", "x-csrf-token"],
+    delegator: (req, done) => {
+      const path = req.url.split("?")[0];
+      const remote =
+        path === c.MCP_PATH ||
+        path.startsWith("/.well-known/") ||
+        path.startsWith("/files/");
+      done(
+        null,
+        remote
+          ? {
+              origin: [c.WEB_ORIGIN, ...c.MCP_ORIGINS],
+              methods: ["GET", "POST", "OPTIONS", "DELETE"],
+              allowedHeaders: [
+                "authorization",
+                "content-type",
+                "accept",
+                "mcp-protocol-version",
+                "mcp-session-id",
+                "last-event-id",
+                "mcp-method",
+                "mcp-name",
+                "mcp-header",
+              ],
+              exposedHeaders: [
+                "WWW-Authenticate",
+                "MCP-Session-Id",
+                "MCP-Protocol-Version",
+              ],
+            }
+          : {
+              origin: c.WEB_ORIGIN,
+              methods: ["GET", "POST", "DELETE", "PATCH", "OPTIONS"],
+              allowedHeaders: ["content-type", "authorization"],
+            },
+      );
+    },
   });
-  await auth(app, db, c);
+  const owner = auth(app, db, c, accountLookup);
+  const mcp = registerMcp(
+    app,
+    { db, c, models, slots, jobs, studio, meter, allow },
+    owner,
+  );
   app.addHook("preValidation", async (req) => {
     const path = req.routeOptions.url;
     if (
@@ -275,6 +336,7 @@ export async function createServer(
       id: e.id,
       title: e.title,
       category: e.category,
+      detail: e.detail,
       tags: e.tags,
       prompt: e.prompt,
       stats: e.stats,
@@ -356,6 +418,8 @@ export async function createServer(
         : undefined;
       const m = await models.evaluate(context, {
         script: body.script,
+        detail: body.detail ?? previous?.detail,
+        kind: body.kind ?? previous?.kind,
         units: body.units ?? previous?.units,
         camera: body.camera ?? previous?.camera,
       });
@@ -382,11 +446,13 @@ export async function createServer(
   });
   for (const [kind, ext, mime] of [
     ["preview", "png", "image/png"],
+    ["lod", "lod", "model/gltf-binary"],
     ["glb", "glb", "model/gltf-binary"],
   ]) {
     app.get(v + "/:key/" + kind, async (req, res) => {
       const context = keyed(req);
-      models.version(context, context.key);
+      const saved = models.version(context, context.key);
+      if (ext === "lod" && !saved.metadata.lod) missing();
       return res
         .type(mime)
         .send(createReadStream(models.file(context, context.key, ext)));
@@ -432,6 +498,11 @@ export async function createServer(
     meter.check(owner);
     rate(db, "generate:" + owner, c.GENERATIONS_PER_HOUR, 3600000);
   }
+  app.delete(p + "/runs/:key", async (req, res) => {
+    const context = keyed(req);
+    streams.stop(context, context.key);
+    return res.code(204).send();
+  });
   app.get(p + "/runs/:key", async (req, res) => {
     const context = keyed(req);
     models.project(context);
@@ -448,6 +519,12 @@ export async function createServer(
       if (body.parentId !== undefined)
         models.assertHead(context, body.parentId);
       checkImage(body.image);
+      if (body.image && body.images?.length)
+        throw new Problem(400, "Choose one reference field");
+      body.images?.forEach(checkImage);
+      if (body.detail === "extreme" && body.kind !== "landscape")
+        throw new Problem(422, "Extreme is available for landscapes only.");
+      models.checkLevel(body.detail);
       allow(req.owner);
       const s = streams.start(context, res, body.runId);
       try {
@@ -455,7 +532,8 @@ export async function createServer(
           ...context,
           ...body,
           signal: s.signal,
-          progress: (step, iteration) => s.emit({ step, iteration }),
+          progress: (step, iteration, estimate) =>
+            s.emit({ step, iteration, ...estimate }),
         });
         s.signal.throwIfAborted();
         const version = models.save(
@@ -484,6 +562,7 @@ export async function createServer(
         previous = models.version(context);
       if (body.parentId !== undefined)
         models.assertHead(context, body.parentId);
+      body.images?.forEach(checkImage);
       if (body.part)
         try {
           locatePart(previous.script, body.part);
@@ -491,6 +570,9 @@ export async function createServer(
           throw new Problem(422, "Selected part not found");
         }
       allow(req.owner);
+      if (body.detail === "extreme" && previous.metadata.kind !== "landscape")
+        throw new Problem(422, "Extreme is available for landscapes only.");
+      models.checkLevel(body.detail ?? previous.metadata.detail ?? "standard");
       const stream = body.runId
         ? streams.start(context, res, body.runId)
         : null;
@@ -500,17 +582,23 @@ export async function createServer(
         const model = await studio.run({
           ...context,
           previous,
+          detail: body.detail ?? previous.metadata.detail ?? "standard",
+          kind: previous.metadata.kind ?? "model",
+          budget: body.budget,
           camera: body.camera,
-          prompt: JSON.stringify({
-            instruction: body.instruction,
-            part: body.part,
-            parameters: body.parameters,
-          }),
+          prompt: body.instruction,
+          images: body.images,
+          part: body.part,
+          inspector: body.parameters,
           signal: stream?.signal ?? controller.signal,
-          progress: (step, iteration) => stream?.emit({ step, iteration }),
+          progress: (step, iteration, estimate) =>
+            stream?.emit({ step, iteration, ...estimate }),
         });
         (stream?.signal ?? controller.signal).throwIfAborted();
-        if (model.script === previous.script)
+        if (
+          model.script === previous.script &&
+          model.metadata.detail === previous.metadata.detail
+        )
           throw new Problem(422, "Edit did not change the script");
         const proposed = models.propose(
           context,

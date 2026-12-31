@@ -30,3 +30,16 @@ export function portable(path: string): Store {
     },
   };
 }
+
+// Early Node 22 builds omit FTS5 from node:sqlite. Only the rebuildable
+// reference index needs it. Use the release's existing libSQL engine in RAM.
+export function catalogStore(db: Store): Store {
+  const row = db
+    .prepare("SELECT sqlite_compileoption_used('ENABLE_FTS5') enabled")
+    .get() as { enabled: number };
+  if (row.enabled) return db;
+  const Catalog = createRequire(import.meta.url)("libsql") as new (
+    file: string,
+  ) => Store;
+  return new Catalog(":memory:");
+}

@@ -1,3 +1,4 @@
+import { buildViewer } from "./viewer.mjs";
 import { build, transformSync } from "esbuild";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -43,20 +44,25 @@ const opts = {
     js: 'import {createRequire as __req} from "node:module"; const require=__req(import.meta.url);',
   },
 };
-// Keep the workflow framework separate so application updates can be inspected independently.
+// Persist run summaries without shipping provider adapters or model registries.
 const vendor = await build({
   ...opts,
   stdin: {
-    contents: [
-      'export {Mastra} from "@mastra/core/mastra";',
-      'export {createStep,createWorkflow} from "@mastra/core/workflows";',
-      'export {LibSQLStore} from "@mastra/libsql";',
-    ].join("\n"),
+    contents: 'export {LibSQLStore} from "@mastra/libsql";',
     resolveDir: process.cwd(),
   },
   outfile: join(out, "workflows.mjs"),
   external: ["libsql", "*/auth/ee/fga-check.js"],
 });
+// Omit the filesystem search examples in the transitive workspace help text.
+const storageBundle = join(out, "workflows.mjs");
+writeFileSync(
+  storageBundle,
+  readFileSync(storageBundle, "utf8").replace(
+    /\n\nUsage:\n- Basic search: \{ pattern:[^`]*?contextLines: 2 \}(?=`)/,
+    "",
+  ),
+);
 // Verify the bundled native driver actually matches this build runtime.
 const probe = new (require("better-sqlite3"))(":memory:");
 probe.close();
@@ -66,7 +72,7 @@ const api = await build({
   entryPoints: ["apps/server/src/index.ts", "packages/engine/src/worker.ts"],
   entryNames: "[name]",
   outdir: out,
-  external: ["better-sqlite3", "argon2"],
+  external: ["better-sqlite3"],
   plugins: [
     {
       name: "workflow-dependency",
@@ -107,7 +113,16 @@ function collect(bundle) {
   }
 }
 collect(api);
+collect(await buildViewer(out));
 collect(vendor);
+for (const dependency of [
+  "n8ao",
+  "three-gpu-pathtracer",
+  "three-mesh-bvh",
+  "postprocessing",
+]) {
+  notice(realpathSync(join("apps/web/node_modules", dependency)));
+}
 // Resolve each native loader from its parent to respect pnpm's pinned transitive versions.
 function native(name, files, from = process.cwd()) {
   const entry = createRequire(resolve(from, "package.json")).resolve(name);
@@ -155,12 +170,6 @@ native(
   ["index.js"],
   native("bindings", ["bindings.js"], db),
 );
-const hash = native("argon2", [
-  "argon2.cjs",
-  "prebuilds/linux-x64/argon2.glibc.node",
-]);
-native("@phc/format", ["index.js"], hash);
-native("node-gyp-build", ["index.js", "node-gyp-build.js"], hash);
 const client = createRequire(
   realpathSync("node_modules/@mastra/libsql/package.json"),
 ).resolve("@libsql/client");
@@ -195,17 +204,53 @@ write(join(base, "package.json"), {
 });
 for (const f of ["LICENSE", "NOTICE"]) cpSync(f, join(base, f));
 cpSync(require.resolve("sculta-3d/sculta.wasm"), join(out, "sculta.wasm"));
+cpSync("packages/engine/assets/bundled", join(out, "bundled"), { recursive: true });
 for (const f of ["previews", "index.json"])
   cpSync(join("packages/library", f), join(out, "library", f), {
     recursive: true,
   });
 cpSync("deploy", "release/deploy", { recursive: true });
+cpSync("docs/mcp.md", "release/deploy/mcp.md");
+cpSync("docs/realism.md", "release/deploy/realism.md");
 cpSync(".env.example", "release/environment.example");
-cpSync("scripts/configure.mjs", "release/configure.mjs");
+await build({
+  entryPoints: ["scripts/configure.mjs"],
+  outfile: "release/configure.mjs",
+  platform: "node",
+  target: "node22",
+  format: "esm",
+  bundle: true,
+});
 execFileSync("pnpm", ["build:web"], {
   stdio: "inherit",
-  env: { ...process.env, NETLIFY: "", VITE_API_URL: "" },
+  env: {
+    ...process.env,
+    NETLIFY: "",
+    VITE_API_URL: "",
+    VITE_SITE_URL: "",
+    VITE_CLERK_PUBLISHABLE_KEY: "",
+  },
 });
 cpSync("apps/web/dist", "release/frontend/dist", { recursive: true });
 writeFileSync("release/frontend/dist/_redirects", "/* /index.html 200\n");
 console.log("Release staged in release/");
+const { createHash } = await import("node:crypto");
+const sums = [];
+function visit(path) {
+  for (const entry of readdirSync(join("release", path), {
+    withFileTypes: true,
+  }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+    const target = join(path, entry.name);
+    if (entry.isDirectory()) visit(target);
+    else
+      sums.push(
+        createHash("sha256")
+          .update(readFileSync(join("release", target)))
+          .digest("hex") +
+          "  " +
+          target,
+      );
+  }
+}
+visit("");
+writeFileSync("release/SHA256SUMS", sums.join("\n") + "\n");

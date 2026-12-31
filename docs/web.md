@@ -2,7 +2,7 @@
 
 ## Running the client
 
-Use the workspace commands in the root README. The app reads the root environment file through Vite. Only the API origin belongs in the public build. Keep every credential on the API host. The development proxy forwards requests under /api to the local service on port 8787. The Node build and web build have separate output directories.
+Use the workspace commands in the root README. The app reads the root environment file through Vite. The API origin, Clerk publishable key and optional site URL are public. Keep every credential on the API host. The development proxy forwards requests under /api to the local service on port 8787. The Node build and web build have separate output directories.
 
 The studio requires a browser with WebGL 2, module workers, WebAssembly and streaming fetch. Projects and versions live on the server. A prompt can wait in tab storage during sign-up. Returning to a project in the same tab can resume a running operation by its ID. The activity thread, scene visibility, locks and camera adjustments are local to the current workspace. Save script changes with Apply script before navigating elsewhere.
 
@@ -26,10 +26,28 @@ The WebP gallery contains studio renders made from the verified meshes. A new li
 
 Use the Netlify site name `forgen-studio` for the intended origin `https://forgen-studio.netlify.app`. Connect the workspace root and use netlify.toml. The build runs pnpm build:web and publishes apps/web/dist. Set VITE_API_URL to the API's exact HTTPS origin without a path or trailing slash. Rebuild after changing it. The generated _headers file includes that origin in connect-src and img-src. Static assets use content hashes, the WASM response has the WebAssembly MIME type and the SPA fallback handles deep links.
 
-Set WEB_ORIGIN on the API to `https://forgen-studio.netlify.app` for production. Cross-site use requires COOKIE_SAME_SITE set to none. The server issues host-only Secure and HttpOnly cookies and restricts credentialed CORS to that one origin. Browsers may block third-party cookies even with these flags. For the broadest compatibility, use HTTPS subdomains of one registrable domain for the API and web app. Configure SMTP on the API for registration verification and password recovery.
+Set WEB_ORIGIN on the API to `https://forgen-studio.netlify.app`. Set VITE_CLERK_PUBLISHABLE_KEY on Netlify. The build decodes the exact Clerk Frontend API origin and includes it in the script, connection and frame policies. Cloudflare challenges can load scripts and frames. Profile images use the Clerk image host. VITE_SITE_URL overrides the default Open Graph site URL. See [Clerk configuration](../deploy/install.md) for instance changes.
 
-After deploying, check a direct project URL, sign-in, a credentialed session request, a worker load and an export. Keep runtime storage and backups outside the static site. See [API deployment](../deploy/install.md).
+Forgen asks Clerk for a token for each private fetch, including images, GLBs, exports and resumed streams. Public previews use anonymous requests. The last consumer of a preview releases its object URL. Test a direct project URL, sign-in, a worker load, stream replay and an export with third-party cookies blocked.
+
+### Netlify badge and HUD
+
+Netlify injects `/.netlify/scripts/hud?variant=public` at the edge. Under **Project configuration → General → Powered by Netlify badge**, turn off the badge and save if the plan permits. Check the served HTML in a private window. Closing it in your browser affects only that browser. A private project's pre-launch toolbar is separate. Netlify documents no per-deploy switch in netlify.toml for this injection. If the plan requires the badge, the inline frame can remain blocked. Keep script-src strict. See [Netlify's badge settings](https://docs.netlify.com/manage/projects/powered-by-netlify-badge/).
+
+## Gallery renders
+
+Install Playwright Chromium and run `pnpm render:library` from the root after `pnpm verify`. The renderer re-evaluates missing entries, checks mesh statistics against the index and uses the viewport lighting and camera direction. It writes transparent 1440 × 1152 WebPs. Remove an outdated WebP before rerendering that model. Commit the image with the verified entry and transparent PNG.
 
 ## Browser checks
 
-Run pnpm test:e2e with ports 4173 and 8787 free. The test command builds the API and a web bundle in e2e mode. It starts two local servers using an isolated temporary database and ephemeral signing values. Only the model provider HTTP boundary uses synthetic response fixtures. These are deterministic test data. No provider access, paid requests or SMTP delivery are needed. Set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH only to use an existing compatible browser. Run pnpm build:web again before publishing manually because the test build targets loopback.
+Install both browsers with `pnpm --filter @forgen/web exec playwright install --with-deps chromium webkit`. Run `pnpm test:e2e` with ports 4173, 8787 and 8788 free. The isolated .e2e build connects to a local signer and a temporary database. Each request gets a newly signed session. Provider and user lookup responses are local fixtures. Use PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH for a compatible installed browser. Production builds write to dist separately. After `pnpm release`, run `pnpm check:bundle` to verify the adapter is absent and test bearer access, configuration, generation and exports.
+
+## Detail and viewport quality
+
+The landing prompt preserves kind and detail through sign-in. The composer estimates the price and time of each level and accepts edits at a selected detail. Add detail raises the current level by at least one step. Review the proposed changes before accepting. Cancel stops the active request and leaves the saved head unchanged.
+
+Open a project to load the stored GLB and saved checks. Legacy versions refresh their checks in the background. Large versions open with a lighter mesh when available. Full quality switches to the original GLB. Repeated meshes are drawn as instance groups. The status line reports the source triangle count for solids. In Extreme it reports tile readiness. A dedicated worker builds the grid once and transfers typed arrays. The viewport retains the saved proxy until all coarse tiles arrive, then replaces individual meshes as the camera moves. Closing the scene terminates the worker and disposes its GPU resources. Terrain and room parameters are grouped in the inspector by their source annotations.
+
+Set FORGEN_SCREENSHOTS=1 when running the browser suite to refresh the desktop and phone captures in docs/screenshots.
+
+See [Game assets](game.md) for export presets, vehicle controls and terrain import.

@@ -1,0 +1,41 @@
+{
+  "id": "field-radio",
+  "title": "Field receiver",
+  "prompt": "A portable field radio with a recessed grille, bronze dials, carry handle and ridged tuning wheel.",
+  "category": "product",
+  "detail": "high",
+  "tags": [
+    "radio",
+    "product",
+    "speaker",
+    "vents",
+    "dial"
+  ],
+  "notes": "A portable field radio with a recessed grille, bronze dials, carry handle and ridged tuning wheel. Keep the material boundaries and named assemblies independently editable.",
+  "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nhousing = box(radius*5,50,90,z0=0) | bevel(all,6,2*detail) | color(0.16,0.33,0.31)\nface = box(130,76,4,z0=0) | bevel(vertical,4,detail) | cut(vent_slots(14,5,10) | scale(1,3.5,1) | move(-22,0,0)) | rot(90,0,0) | move(0,-25,45) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\nedge = panel_groove(128,74,1) | rot(90,0,0) | move(0,-29,45) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ncarry = handle(96,26,6) | move(0,0,90) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ndial = knurled_band(13,9) | rot(90,0,0) | move(39,-29,60) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ncap = cyl(11,10,segs=24*detail) | rot(90,0,0) | move(39,-34,60) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\nslider = rib_array(6,3,2) | rot(90,0,0) | move(39,-29,26) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_fix = screw_head(1.8,1.3) | rot(90,0,0) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ninst(_fix,at=[(i*59,-30,45+j*32) for i in [-1,1] for j in [-1,1]],name=\"fixings\")",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 30,
+      "unit": "mm",
+      "min": 28,
+      "max": 36,
+      "step": 1,
+      "label": "Outer radius",
+      "group": "Profile"
+    }
+  ],
+  "preview": "previews/field-radio.png",
+  "stats": {
+    "faces": 2940,
+    "tris": 5336,
+    "watertight": true,
+    "size": [
+      150,
+      64,
+      116
+    ],
+    "parts": 7
+  },
+  "units": "mm"
+}

@@ -3,31 +3,30 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { expect, it } from "vitest";
-import { verify } from "argon2";
-import { hashPassword, randomToken, digest } from "../apps/server/src/auth";
+import { localIssuer } from "../scripts/local-issuer.mjs";
 import { config } from "../apps/server/src/config";
 import { openDb } from "../apps/server/src/db";
 import { cost, Meter, Slots } from "../apps/server/src/limits";
 const env = {
-  SESSION_SECRET: randomToken(),
-  OPENROUTER_API_KEY: randomToken(),
+  ...localIssuer().env,
+  OPENROUTER_API_KEY: crypto.randomUUID(),
   WEB_ORIGIN: "https://forgen-studio.netlify.app",
 };
 it("fails fast without revealing configuration values", () => {
-  expect(() => config({})).toThrow("SESSION_SECRET");
-  expect(() => config({ ...env, SESSION_SECRET: " ".repeat(64) })).toThrow(
-    "SESSION_SECRET",
-  );
-  expect(() => config({ ...env, SMTP_USER: randomToken() })).toThrow(
-    "Incomplete SMTP",
-  );
-});
-it("stores Argon2id hashes and separates token signatures", async () => {
-  const value = randomToken(),
-    encoded = await hashPassword(value);
-  expect(encoded).toMatch(/^\$argon2id\$/);
-  expect(await verify(encoded, value)).toBe(true);
-  expect(digest(value, "test")).not.toBe(digest(value, "csrf:test"));
+  expect(() => config({})).toThrow("CLERK_ISSUER");
+  expect(() =>
+    config({ ...env, NODE_ENV: "production", CLERK_JWT_KEY: "" }),
+  ).toThrow("CLERK_JWT_KEY");
+  expect(() =>
+    config({
+      ...env,
+      CLERK_JWT_KEY: "",
+      CLERK_SECRET_KEY: crypto.randomUUID(),
+    }),
+  ).not.toThrow();
+  expect(() =>
+    config({ ...env, CLERK_JWKS_URL: "http://example.org" }),
+  ).toThrow("CLERK_JWKS_URL");
 });
 it("settles reservations once and blocks competing daily, monthly and global calls", () => {
   const db = openDb(":memory:");

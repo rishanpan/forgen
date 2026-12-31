@@ -3,6 +3,7 @@
   "title": "Motor foot",
   "prompt": "A four bolt rectangular motor mount with a central clearance hole.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "mount",
     "plate",

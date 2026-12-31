@@ -179,7 +179,7 @@ it("verifies all seed scripts and every extension in real WASM", async () => {
       JSON.parse(readFileSync("packages/library/entries/" + file, "utf8")),
     );
     expect(entries.length).toBeGreaterThanOrEqual(60);
-    expect(new Set(entries.map((e) => e.category)).size).toBe(11);
+    expect(new Set(entries.map((e) => e.category)).size).toBe(13);
     for (const m of macroDocs.matchAll(/def (\w+)\(/g))
       expect(
         entries.some((e) => e.script.includes(m[1] + "(")),
@@ -189,6 +189,7 @@ it("verifies all seed scripts and every extension in real WASM", async () => {
       const { id, title, category, prompt, tags, notes, script } = item;
       const { verified, png } = await verifyEntry(s, {
         id,
+        detail: item.detail,
         title,
         category,
         prompt,
@@ -197,6 +198,10 @@ it("verifies all seed scripts and every extension in real WASM", async () => {
         script,
       });
       expect(verified, id).toEqual(item);
+      const gallery = readFileSync("apps/web/public/objects/" + id + ".webp");
+      expect(gallery.toString("ascii", 8, 12), id).toBe("WEBP");
+      expect(gallery.readUInt32LE(4) + 8, id).toBe(gallery.length);
+      expect(png[25], id).toBe(6);
       expect(
         Buffer.from(png).equals(
           readFileSync("packages/library/" + item.preview),

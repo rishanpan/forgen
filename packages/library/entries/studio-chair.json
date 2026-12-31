@@ -1,0 +1,59 @@
+{
+  "id": "studio-chair",
+  "title": "Modern reading chair",
+  "prompt": "Modern reading chair",
+  "category": "furniture",
+  "detail": "ultra",
+  "tags": [
+    "chair",
+    "furniture",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the modern reading chair with its fitted details and finishes.",
+  "script": "dim0 = 0.48 # @param dim0 m 0.32..0.78 \"seat width\" step=0.02 group=\"Form\"\ndim1 = 0.46 # @param dim1 m 0.32..0.74 \"seat depth\" step=0.02 group=\"Form\"\ndim2 = 0.45 # @param dim2 m 0.32..0.76 \"seat height\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nchair(seatWidth=dim0,seatDepth=dim1,seatHeight=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 0.48,
+      "unit": "m",
+      "min": 0.32,
+      "max": 0.78,
+      "step": 0.02,
+      "label": "seat width",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.46,
+      "unit": "m",
+      "min": 0.32,
+      "max": 0.74,
+      "step": 0.02,
+      "label": "seat depth",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 0.45,
+      "unit": "m",
+      "min": 0.32,
+      "max": 0.76,
+      "step": 0.01,
+      "label": "seat height",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/studio-chair.png",
+  "stats": {
+    "faces": 5308,
+    "tris": 11432,
+    "watertight": true,
+    "size": [
+      0.5133703390655744,
+      0.5603568348591855,
+      0.83338
+    ],
+    "parts": 15
+  },
+  "units": "m"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "channel-bed",
+  "title": "Channel tufted bed with a folded throw",
+  "prompt": "Channel tufted bed with a folded throw",
+  "category": "furniture",
+  "detail": "ultra",
+  "tags": [
+    "bed",
+    "furniture",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the channel tufted bed with a folded throw with its fitted details and finishes.",
+  "script": "dim0 = 0.2 # @param dim0 m 0.1..0.36 \"platform height\" step=0.01 group=\"Form\"\ndim1 = 0.14 # @param dim1 m 0.04..0.28 \"leg height\" step=0.01 group=\"Form\"\ndim2 = 0.055 # @param dim2 m 0.03..0.12 \"frame thickness\" step=0.005 group=\"Form\"\nunits(\"m\")\n# part body\nbed(platformHeight=dim0,legHeight=dim1,frameThickness=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 0.2,
+      "unit": "m",
+      "min": 0.1,
+      "max": 0.36,
+      "step": 0.01,
+      "label": "platform height",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.14,
+      "unit": "m",
+      "min": 0.04,
+      "max": 0.28,
+      "step": 0.01,
+      "label": "leg height",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 0.055,
+      "unit": "m",
+      "min": 0.03,
+      "max": 0.12,
+      "step": 0.005,
+      "label": "frame thickness",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/channel-bed.png",
+  "stats": {
+    "faces": 18478,
+    "tris": 34836,
+    "watertight": true,
+    "size": [
+      1.782,
+      2.23025,
+      1.197
+    ],
+    "parts": 27
+  },
+  "units": "m"
+}

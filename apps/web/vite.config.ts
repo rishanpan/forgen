@@ -1,3 +1,4 @@
+import { webConfig } from "../../scripts/web-config.mjs";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -21,39 +22,26 @@ function standaloneEditor() {
 }
 const root = fileURLToPath(new URL("../../", import.meta.url));
 export default defineConfig(({ mode }) => {
-  const origin =
-    mode === "e2e"
-      ? "http://localhost:8787"
-      : loadEnv(mode, root, "VITE_").VITE_API_URL || "";
-  if (
-    origin &&
-    (!/^https?:\/\//.test(origin) || new URL(origin).origin !== origin)
-  )
-    throw Error("VITE_API_URL must be an origin without a trailing slash");
-  if (
-    mode === "production" &&
-    process.env.NETLIFY &&
-    !origin.startsWith("https://")
-  )
-    throw Error("Set VITE_API_URL to the HTTPS API origin");
-  const csp = [
-    "default-src 'self'",
-    "script-src 'self' 'wasm-unsafe-eval'",
-    "style-src 'self' 'unsafe-inline'",
-    "font-src 'self' data:",
-    "img-src 'self' blob: data: " + origin,
-    "connect-src 'self' blob: data: " + origin,
-    "worker-src 'self' blob:",
-    "object-src 'none'",
-    "base-uri 'none'",
-    "frame-ancestors 'none'",
-    "form-action 'self'",
-  ].join("; ");
+  const test = mode === "e2e";
+  const { page, csp } = webConfig(
+    test
+      ? { VITE_API_URL: "http://localhost:8787" }
+      : loadEnv(mode, root, "VITE_"),
+    !!process.env.NETLIFY && mode === "production",
+  );
   return {
-    define: { "import.meta.env.VITE_API_URL": JSON.stringify(origin) },
     envDir: root,
     resolve: {
-      alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+      alias: {
+        ...(test
+          ? {
+              "@/lib/identity": fileURLToPath(
+                new URL("./e2e/identity.tsx", import.meta.url),
+              ),
+            }
+          : {}),
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
+      },
     },
     plugins: [
       standaloneEditor(),
@@ -61,6 +49,9 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       {
         name: "forgen-headers",
+        transformIndexHtml(html) {
+          return page(html);
+        },
         transform(code, id) {
           // Strip trailing GLSL notes from the embedded line material.
           if (id.endsWith("/lines/LineMaterial.js"))
@@ -91,6 +82,7 @@ export default defineConfig(({ mode }) => {
     ],
     worker: { format: "es", plugins: () => [standaloneEditor()] },
     build: {
+      outDir: test ? ".e2e" : "dist",
       license: { fileName: "licenses/dependencies.md" },
       target: "es2022",
       sourcemap: false,
@@ -102,6 +94,9 @@ export default defineConfig(({ mode }) => {
       proxy: { "/api": "http://localhost:8787" },
     },
     preview: {
+      proxy: test
+        ? { "/__forgen_test_token": "http://localhost:8788" }
+        : undefined,
       port: 4173,
       strictPort: true,
       headers: { "Content-Security-Policy": csp },

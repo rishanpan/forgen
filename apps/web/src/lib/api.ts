@@ -1,6 +1,5 @@
 import { QueryClient, useQuery } from "@tanstack/react-query";
 import type {
-  SessionInfo,
   Usage,
   Project,
   Version,
@@ -9,12 +8,18 @@ import type {
   CatalogItem,
 } from "@forgen/shared";
 const origin =
-  import.meta.env.VITE_API_URL ||
   (typeof document !== "undefined" &&
     document.querySelector<HTMLMetaElement>('meta[name="forgen-api"]')
       ?.content) ||
   "";
-export const url = (path: string) => origin + path;
+let getToken: () => Promise<string | null> = async () => null;
+export function bindToken(read: typeof getToken) {
+  getToken = read;
+  return () => {
+    if (getToken === read) getToken = async () => null;
+  };
+}
+const url = (path: string) => origin + path;
 export const client = new QueryClient({
   defaultOptions: {
     queries: {
@@ -40,20 +45,28 @@ export async function request(
   method = body === undefined ? "GET" : "POST",
   signal?: AbortSignal,
 ) {
-  const csrf = client.getQueryData<SessionInfo | null>(["session"])?.csrf;
+  if (!path.startsWith("/api/") || path.includes("\\"))
+    throw new ApiError("Invalid API path", 400);
+  const publicAsset =
+    method === "GET" && /^\/api\/library(?:[/?]|$)/.test(path);
+  const token = publicAsset
+    ? null
+    : await getToken().catch(() => {
+        throw new ApiError("Session unavailable. Sign in again.", 401);
+      });
+  if (!publicAsset && !token) throw new ApiError("Sign in to continue", 401);
   const response = await fetch(url(path), {
-    credentials: "include",
+    credentials: "omit",
+    redirect: "error",
     method,
     signal,
     body: body === undefined ? undefined : JSON.stringify(body),
     headers: {
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
-      ...(method !== "GET" && csrf ? { "X-CSRF-Token": csrf } : {}),
+      ...(token ? { Authorization: "Bearer " + token } : {}),
     },
   });
   if (!response.ok) {
-    if (response.status === 401 && !path.startsWith("/api/auth/"))
-      client.setQueryData(["session"], null);
     const json = await response.json().catch(() => null);
     throw new ApiError(
       json?.error ?? "The service is unavailable. Try again.",
@@ -70,11 +83,6 @@ export async function api<T = void>(
   const response = await request(path, body, method);
   return response.status === 204 ? (undefined as T) : response.json();
 }
-export async function session() {
-  return api<SessionInfo | null>("/api/auth/status");
-}
-export const useSession = () =>
-  useQuery({ queryKey: ["session"], queryFn: session, staleTime: 180000 });
 export const useUsage = () =>
   useQuery({
     queryKey: ["usage"],
@@ -102,9 +110,11 @@ export const refresh = () => {
 export type Start = {
   prompt?: string;
   image?: string;
+  images?: string[];
   example?: string;
   name?: string;
   category?: string;
+  detail?: import("@forgen/shared").Detail;
 };
 export async function createProject(start: Start) {
   const entry = start.example
@@ -120,6 +130,15 @@ export async function createProject(start: Start) {
     try {
       await api<Version>("/api/projects/" + p.id + "/versions", {
         script: entry.script,
+        detail: entry.detail,
+        kind:
+          entry.category === "landscape"
+            ? "landscape"
+            : ["architecture", "interior"].includes(entry.category)
+              ? "space"
+              : ["mechanical", "gear-mechanism"].includes(entry.category)
+                ? "engineering"
+                : "model",
         units: entry.units,
         parentId: null,
         label: entry.title,
@@ -137,7 +156,12 @@ export async function createProject(start: Start) {
     } catch {
       sessionStorage.setItem(
         "forgen.prompt." + p.id,
-        JSON.stringify({ ...start, image: undefined, missingReference: true }),
+        JSON.stringify({
+          ...start,
+          image: undefined,
+          images: undefined,
+          missingReference: true,
+        }),
       );
     }
   }

@@ -12,7 +12,7 @@ import { Parameters, PartTree } from "@/studio/Inspector";
 import { HistoryList, ExportDialog } from "@/studio/Dialogs";
 import { useView, gizmoScript } from "@/studio/state";
 import Auth from "@/pages/Auth";
-import { client } from "@/lib/api";
+import { bindToken, client } from "@/lib/api";
 
 afterEach(() => {
   cleanup();
@@ -151,10 +151,17 @@ it("offers ten formats and submits the selected part with matching export option
     .mockResolvedValue(
       Response.json({ error: "Export is busy" }, { status: 429 }),
     );
+  bindToken(async () => "local");
   vi.stubGlobal("fetch", transport);
   mount(
     <ExportDialog
-      version={{ metadata: { units: "mm" }, id: "one" } as Version}
+      version={
+        {
+          metadata: { units: "mm" },
+          stats: { tris: 213944 },
+          id: "one",
+        } as Version
+      }
       selected="rim"
       path="/api/projects/camera"
       close={vi.fn()}
@@ -163,6 +170,7 @@ it("offers ten formats and submits the selected part with matching export option
   expect(
     screen.getByLabelText("Format").querySelectorAll("option"),
   ).toHaveLength(10);
+  expect(screen.getByText(/STEP, SVG and 3MF/)).toBeVisible();
   await u.selectOptions(screen.getByLabelText("Format"), "stl");
   await u.selectOptions(screen.getByLabelText("Geometry"), "rim");
   await u.click(screen.getByText("Prepare export"));
@@ -175,17 +183,50 @@ it("offers ten formats and submits the selected part with matching export option
     versionId: "one",
   });
 });
-it.each(["signup", "signin", "forgot", "reset", "verify"] as const)(
-  "renders correct credentials and constraints for %s",
-  async (mode) => {
+it.each(["signup", "signin"] as const)(
+  "explains the missing publishable key on %s",
+  (mode) => {
     mount(<Auth mode={mode} />);
-    if (["signup", "signin", "forgot"].includes(mode))
-      expect(screen.getByLabelText("Email address")).toBeRequired();
-    if (["signup", "signin", "reset"].includes(mode)) {
-      const password = screen.getByLabelText("Password");
-      expect(password).toHaveAttribute("minlength", "12");
-      await user().click(screen.getByLabelText("Show password"));
-      expect(password).toHaveAttribute("type", "text");
-    } else expect(screen.queryByLabelText("Password")).toBeNull();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "VITE_CLERK_PUBLISHABLE_KEY",
+    );
   },
 );
+
+it("shares a private preview, then revokes the URL after the last viewer leaves", async () => {
+  const { Preview } = await import("@/components/Preview");
+  const make = vi.fn(() => "blob:preview"),
+    revoke = vi.fn();
+  class TestURL extends URL {
+    static createObjectURL = make;
+    static revokeObjectURL = revoke;
+  }
+  vi.stubGlobal("URL", TestURL);
+  const transport = vi.fn(
+    async (_path: string, _options: RequestInit) =>
+      new Response(new Blob(["image"])),
+  );
+  vi.stubGlobal("fetch", transport);
+  const read = vi.fn(async () => "private");
+  const cleanupToken = bindToken(read);
+  const image = <Preview path="/api/projects/one/preview" alt="Model" />;
+  const first = mount(image),
+    second = mount(image);
+  await vi.waitFor(() => expect(make).toHaveBeenCalledTimes(1));
+  expect(transport).toHaveBeenCalledTimes(1);
+  expect(transport.mock.calls[0][1]).toMatchObject({
+    credentials: "omit",
+    headers: { Authorization: "Bearer private" },
+  });
+  first.unmount();
+  expect(revoke).not.toHaveBeenCalled();
+  second.unmount();
+  await vi.waitFor(() => expect(revoke).toHaveBeenCalledWith("blob:preview"));
+  mount(<Preview path="/api/library/lamp/preview" alt="Lamp" />);
+  await vi.waitFor(() => expect(transport).toHaveBeenCalledTimes(2));
+  expect(transport.mock.calls[1][1].headers).not.toHaveProperty(
+    "Authorization",
+  );
+  expect(read).toHaveBeenCalledTimes(1);
+  cleanupToken();
+});

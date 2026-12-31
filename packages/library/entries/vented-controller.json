@@ -3,6 +3,7 @@
   "title": "Vented controller",
   "prompt": "A low controller box with a slotted lid and a status light.",
   "category": "enclosure",
+  "detail": "standard",
   "tags": [
     "electronics",
     "case",

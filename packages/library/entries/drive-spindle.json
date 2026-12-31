@@ -1,0 +1,59 @@
+{
+  "id": "drive-spindle",
+  "title": "Stepped drive shaft",
+  "prompt": "Stepped drive shaft",
+  "category": "mechanical",
+  "detail": "ultra",
+  "tags": [
+    "shaft",
+    "mechanical",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the stepped drive shaft with its fitted details and finishes.",
+  "script": "dim0 = 185 # @param dim0 mm 60..420 \"total length\" step=5 group=\"Form\"\ndim1 = 30 # @param dim1 mm 10..80 \"main diameter\" step=1 group=\"Form\"\ndim2 = 20 # @param dim2 mm 6..60 \"left step diameter\" step=1 group=\"Form\"\nunits(\"mm\")\n# part body\nshaft(totalLength=dim0,mainDiameter=dim1,leftStepDiameter=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 185,
+      "unit": "mm",
+      "min": 60,
+      "max": 420,
+      "step": 5,
+      "label": "total length",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 30,
+      "unit": "mm",
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "label": "main diameter",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 20,
+      "unit": "mm",
+      "min": 6,
+      "max": 60,
+      "step": 1,
+      "label": "left step diameter",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/drive-spindle.png",
+  "stats": {
+    "faces": 8806,
+    "tris": 10132,
+    "watertight": true,
+    "size": [
+      185,
+      42,
+      42
+    ],
+    "parts": 2
+  },
+  "units": "mm"
+}

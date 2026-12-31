@@ -1,3 +1,4 @@
+import { quality, type Detail } from "../../shared/src/detail";
 import type { ScultaUnit, ScultaLintReport } from "sculta-3d";
 import type { Observation, Request, Response } from "./runtime";
 import { format, partName, view } from "../../shared/src/index";
@@ -6,6 +7,7 @@ export * from "./geometry";
 export { macroDocs } from "./macros";
 export type { Observation };
 export interface Options {
+  detail?: Detail;
   timeoutMs?: number;
   maxScriptBytes?: number;
   maxOutputBytes?: number;
@@ -61,13 +63,17 @@ export class Session {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(
         () => this.close(Error("Geometry operation timed out")),
-        request.method === "init" ? 15000 : (this.opts.timeoutMs ?? 15000),
+        request.method === "init"
+          ? 15000
+          : (this.opts.timeoutMs ??
+              quality[request.detail ?? this.opts.detail ?? "standard"].worker *
+                1000),
       );
       this.pending.set(id, { resolve: (v) => resolve(v as T), reject, timer });
       this.worker.postMessage({
         ...request,
         id,
-        max: this.opts.maxOutputBytes ?? 33554432,
+        max: this.opts.maxOutputBytes ?? 100663296,
       });
     });
   }
@@ -93,7 +99,9 @@ export async function createSession(opts: Options = {}) {
         ? new URL("../../../dist/worker.js", import.meta.url)
         : new URL("./worker.js", import.meta.url));
     const worker = new NodeWorker(url, {
-      resourceLimits: { maxOldGenerationSizeMb: 112 },
+      resourceLimits: {
+        maxOldGenerationSizeMb: opts.detail === "extreme" ? 384 : 112,
+      },
       execArgv: [],
     });
     s = new Session(worker, opts);
@@ -110,12 +118,20 @@ export async function createSession(opts: Options = {}) {
     throw e;
   }
 }
-export async function evalScript(s: Session, code: string, unit?: ScultaUnit) {
-  if (new TextEncoder().encode(code).length > (s.opts.maxScriptBytes ?? 131072))
+export async function evalScript(
+  s: Session,
+  code: string,
+  unit?: ScultaUnit,
+  detail: Detail = s.opts.detail ?? "standard",
+  budget?: number,
+) {
+  if (new TextEncoder().encode(code).length > (s.opts.maxScriptBytes ?? 524288))
     throw Error("Script exceeds byte limit");
   return s.call<Observation>({
     method: "eval",
     code,
+    detail,
+    budget,
     unit: unit ?? s.opts.unit,
     strict: s.opts.strict,
   });
@@ -123,6 +139,8 @@ export async function evalScript(s: Session, code: string, unit?: ScultaUnit) {
 export const inspect = (s: Session) =>
   s.call<Observation>({ method: "inspect" });
 export const getSpec = (s: Session) => s.call<string>({ method: "spec" });
+export const getTopic = (s: Session, tag: string) =>
+  s.call<string>({ method: "spec", tag });
 export const lint = (s: Session) =>
   s.call<ScultaLintReport>({ method: "lint" });
 export const tx = (

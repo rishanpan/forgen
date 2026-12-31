@@ -1,0 +1,59 @@
+{
+  "id": "sunset-run",
+  "title": "Two fighter jets flying low through a rocky canyon over a river at sunset",
+  "prompt": "Two fighter jets flying low through a rocky canyon over a river at sunset",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "canyon_flight",
+    "vehicle",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the two fighter jets flying low through a rocky canyon over a river at sunset with its fitted details and finishes.",
+  "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncanyon_flight(size=dim0,yaw=dim1,density=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 1,
+      "unit": "m",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.01,
+      "label": "size",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0,
+      "unit": "deg",
+      "min": -180,
+      "max": 180,
+      "step": 0.01,
+      "label": "yaw",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 8,
+      "unit": "count",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "label": "density",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/sunset-run.png",
+  "stats": {
+    "faces": 192150,
+    "tris": 242492,
+    "watertight": true,
+    "size": [
+      110,
+      212.71294,
+      46.834171500000004
+    ],
+    "parts": 317
+  },
+  "units": "m"
+}

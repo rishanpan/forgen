@@ -1,0 +1,40 @@
+{
+  "id": "index-coupling",
+  "title": "Index coupling",
+  "prompt": "A machined flanged coupling with knurled collar, washers and six through bolts.",
+  "category": "mechanical",
+  "detail": "high",
+  "tags": [
+    "bearing",
+    "flange",
+    "coupling",
+    "bolts"
+  ],
+  "notes": "A machined flanged coupling with knurled collar, washers and six through bolts. Keep the material boundaries and named assemblies independently editable.",
+  "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nflange = pipe(radius,12,7,segs=32*detail,z0=0) | bevel(all,0.45,detail) | cut(bolt_circle(6,radius-5,1.8,7)) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\nhub = pipe(18,12,19,segs=32*detail,z0=7) | bevel(top_rim,0.65,detail) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ngrip = knurled_band(21.4,10) | move(0,0,10) | mat(\"bronze\",color=(0.74,0.43,0.18),metallic=0.76,roughness=0.31)\n_bolt = bolt(1.7,11) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_nut = hex_nut(1.75,3) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ninst(_bolt,at=[((radius-5)*cos(pi*i/3),(radius-5)*sin(pi*i/3),7) for i in range(6)],name=\"bolts\")\ninst(_nut,at=[((radius-5)*cos(pi*i/3),(radius-5)*sin(pi*i/3),-3) for i in range(6)],name=\"nuts\")\nseal = trim_ring(16,1.2) | move(0,0,26) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)",
+  "parameters": [
+    {
+      "name": "radius",
+      "value": 30,
+      "unit": "mm",
+      "min": 28,
+      "max": 36,
+      "step": 1,
+      "label": "Outer radius",
+      "group": "Profile"
+    }
+  ],
+  "preview": "previews/index-coupling.png",
+  "stats": {
+    "faces": 8744,
+    "tris": 14528,
+    "watertight": true,
+    "size": [
+      59.9836365647277,
+      59.9836365647277,
+      27.2
+    ],
+    "parts": 4
+  },
+  "units": "mm"
+}

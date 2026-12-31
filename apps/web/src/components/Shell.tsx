@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Link, NavLink, useNavigate } from "react-router";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -9,15 +9,8 @@ import {
   Box,
   LayoutGrid,
 } from "lucide-react";
-import {
-  api,
-  client,
-  useSession,
-  useUsage,
-  createProject,
-  remember,
-  type Start,
-} from "@/lib/api";
+import { useUsage, createProject, remember, type Start } from "@/lib/api";
+import { useSession } from "@/lib/session";
 import { message, money } from "@/lib/utils";
 import { Action, Menu, Separator } from "./ui";
 export function Brand({ compact = false }: { compact?: boolean }) {
@@ -46,16 +39,12 @@ export function UsagePill() {
   );
 }
 export function Account() {
-  const user = useSession().data,
+  const { data: user, signOut } = useSession(),
     navigate = useNavigate();
   const [error, set] = useState("");
   const logout = async () => {
     try {
-      await api("/api/auth/logout", {});
-      client.clear();
-      client.setQueryData(["session"], null);
-      for (const key of Object.keys(sessionStorage))
-        if (key.startsWith("forgen.")) sessionStorage.removeItem(key);
+      await signOut();
       navigate("/");
     } catch (e) {
       set(message(e));
@@ -93,7 +82,8 @@ export function Shell({
   children: ReactNode;
   marketing?: boolean;
 }) {
-  const user = useSession().data,
+  const location = useLocation(),
+    user = useSession().data,
     navigate = useNavigate();
   return (
     <>
@@ -127,7 +117,11 @@ export function Shell({
             ) : (
               <>
                 {!user && (
-                  <Link className="signin" to="/signin">
+                  <Link
+                    className="signin"
+                    to="/signin"
+                    state={{ from: location.pathname }}
+                  >
                     Sign in
                   </Link>
                 )}
@@ -140,7 +134,13 @@ export function Shell({
             <div className="navmobile">
               <Menu trigger={<Bars />} label="Navigation">
                 <Action onSelect={() => navigate("/library")}>Library</Action>
-                <Action onSelect={() => navigate(user ? "/app" : "/signin")}>
+                <Action
+                  onSelect={() =>
+                    navigate(user ? "/app" : "/signin", {
+                      state: { from: location.pathname },
+                    })
+                  }
+                >
                   {user ? "Projects" : "Sign in"}
                 </Action>
                 {user && (

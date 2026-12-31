@@ -83,3 +83,50 @@ it("rolls back writes and indexes references on the cross-version SQLite path", 
     db.close();
   }
 });
+
+import { applyValues, numericRequests } from "../apps/server/src/edits";
+import { parseParameters } from "../packages/engine/src/index";
+const telescope =
+  'tube_len = 210  # @param tube_len mm 120..250 "Optical tube length" step=1 group="Barrel"\n# @param diameter mm 12..60 "Lens diameter" step=1\ndiameter = 40\nunits("mm")\nbarrel = cyl(diameter/2,tube_len)';
+it.each([
+  [
+    "Make the optical tube 25% longer and add a small finder scope on top",
+    "tube_len",
+    262.5,
+  ],
+  ["Set the optical tube length to 50 mm", "tube_len", 50],
+  ["Shorten the optical tube by 10 mm", "tube_len", 200],
+  ["Increase lens diameter by 10 mm", "diameter", 50],
+  ["Double the lens diameter", "diameter", 80],
+  ["Make tube_len twice as long", "tube_len", 420],
+  ["Half the optical tube length", "tube_len", 105],
+  ["Reduce diameter by 25 percent", "diameter", 30],
+  ["Make the diameter 5 cm", "diameter", 50],
+] as const)("resolves %s", (request, name, expected) => {
+  const values = numericRequests(request, parseParameters(telescope));
+  expect([...values]).toEqual([[name, expected]]);
+  const next = applyValues(telescope, values);
+  const p = parseParameters(next).find((x) => x.name === name)!;
+  expect(p.value).toBe(expected);
+  expect(p.max).toBeGreaterThanOrEqual(expected);
+  expect(p.min).toBeLessThanOrEqual(expected);
+  expect(next).toContain('group="Barrel"');
+});
+it("leaves ambiguous requests alone and handles separate measurements independently", () => {
+  const params = parseParameters(telescope);
+  expect(
+    numericRequests("Make it 10 mm longer", [
+      { ...params[0], label: "Left length" },
+      { ...params[1], label: "Right length" },
+    ]).size,
+  ).toBe(0);
+  expect([
+    ...numericRequests(
+      "Set diameter to 30 mm and increase tube_len by 5 mm",
+      params,
+    ),
+  ]).toEqual([
+    ["diameter", 30],
+    ["tube_len", 215],
+  ]);
+});

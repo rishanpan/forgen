@@ -2,7 +2,8 @@ import { useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { Shell, useStart } from "@/components/Shell";
 import { Failure, Modal, Button, Skeleton } from "@/components/ui";
-import { useLibrary, url } from "@/lib/api";
+import { Preview } from "@/components/Preview";
+import { useLibrary } from "@/lib/api";
 import { num, pretty } from "@/lib/utils";
 import type { CatalogItem } from "@forgen/shared";
 const rendered = new Set(
@@ -21,10 +22,10 @@ export function Render({
 }) {
   const [failed, set] = useState(false);
   const local = id && rendered.has(id) && !failed;
+  if (!local) return <Preview path={fallback} alt={alt} loading="lazy" />;
   return (
     <img
-      src={local ? "/objects/" + id + ".webp" : url(fallback)}
-      crossOrigin={local ? undefined : "use-credentials"}
+      src={"/objects/" + id + ".webp"}
       alt={alt}
       loading="lazy"
       onError={() => set(true)}

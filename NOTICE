@@ -29,11 +29,16 @@ SOFTWARE.
 The release includes a dependency inventory and upstream notices in backend/licenses
 and frontend/dist/licenses. Retain these directories with the distribution.
 Server components include Fastify and its plugins (MIT), better-sqlite3 (MIT),
-argon2 (MIT), libSQL (MIT), Nodemailer (MIT-0), diff (BSD-3-Clause) and Zod (MIT).
+libSQL (MIT), diff (BSD-3-Clause) and Zod (MIT).
 The studio includes React, Three.js, Monaco, Zustand, TanStack Query, Tailwind,
 Radix and Vite runtime helpers under MIT licenses. Lucide is ISC with MIT
 attribution for inherited artwork. Geist, Geist Mono and Instrument Serif
 are distributed under the SIL Open Font License.
+
+Clerk packages @clerk/backend, @clerk/clerk-react and @clerk/shared are MIT
+licensed, Copyright (c) 2022 Clerk, Inc. The MIT terms above apply.
+Additional dependencies include csstype, js-cookie, standardwebhooks, std-env
+and swr (MIT), glob-to-regexp (BSD-2-Clause) and tslib (0BSD).
 
 The browser bundle also includes the following components.
 
@@ -90,3 +95,38 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Game export dependencies
+meshoptimizer 0.22.0, copyright Arseny Kapoulkine, MIT.
+fflate 0.8.4, copyright Arjun Barrett, MIT.
+glTF Validator 2.0.0-dev.3.10, copyright The Khronos Group, Apache-2.0 (testing only).
+
+MCP and viewer dependencies
+@modelcontextprotocol/server 2.6.0, @modelcontextprotocol/client 2.6.0 and
+@modelcontextprotocol/node 2.1.3, Apache-2.0.
+@modelcontextprotocol/ext-apps 2.2.0, MIT.
+@modelcontextprotocol/sdk 1.32.3, MIT (compatibility tests).
+jose 6.3.1, MIT.
+
+Rendering
+n8ao 1.10.1 (package metadata ISC, distributed LICENSE contains CC0 1.0).
+three-gpu-pathtracer 0.0.24 and three-mesh-bvh 0.9.1, MIT.
+postprocessing 6.38.3, Zlib.
+Release license copies are included under backend/licenses.
+
+Bundled assets
+The following source assets are CC0 1.0. Forgen's generated derivatives are
+distributed with this project. Source links and processing notes appear in
+docs/realism.md and deploy/realism.md.
+Human Base Meshes v1.2.0, Blender Studio and community contributors.
+Poly Haven models by Rico Cilliers, Riley Queen and Dario Barresi.
+Poly Haven environments Venice Sunset, Kloofendal 48d Partly Cloudy PureSky,
+Overcast Soil PureSky, Studio Small 09 and Moonless Golf.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Bundled textured 3D assets (CC0 1.0 Universal):
+- Perched Bald Eagle (forgen_eagle.glb): Mint Free 3D Models (https://mint.gg/free-3d-models/perched-bald-eagle), CC0 1.0.
+- Grab3D animal models (horse, Arabian horse, golden retriever, owl, crow): Grab3D, CC0 1.0.
+- Poly Haven rock and cliff photogrammetry scans (boulder_01, rock_07, namaqualand_boulder_02, namaqualand_cliff_01, namaqualand_cliff_02, mountainside): Poly Haven (https://polyhaven.com), CC0 1.0.
+- MakeHuman base meshes, hair, eyes, skins and clothing assets (including polo shirt, wool pants, cargo pants, shoes): MakeHuman Community Assets, CC0 1.0.
+See THIRD_PARTY_ASSETS.md for full per-asset details.

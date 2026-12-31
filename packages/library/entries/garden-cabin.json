@@ -3,6 +3,7 @@
   "title": "Garden cabin",
   "prompt": "A timber cabin with a gable roof, entry and chimney.",
   "category": "architecture",
+  "detail": "standard",
   "tags": [
     "house",
     "cabin",

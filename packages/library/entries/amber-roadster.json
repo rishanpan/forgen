@@ -1,0 +1,81 @@
+{
+  "id": "amber-roadster",
+  "title": "Amber roadster",
+  "prompt": "Gold two-seat sports roadster with a low windscreen and exposed alloy rims.",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "roadster",
+    "gold",
+    "vehicle",
+    "wheels",
+    "sports car"
+  ],
+  "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+  "script": "wb = 2.55 # @param wb m 2.39..2.71 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.59 # @param track m 1.51..1.67 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.115 # @param ride m 0.090..0.140 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.33 # @param radius m 0.32..0.34 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 0 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"roadster\",color=\"gold\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+  "parameters": [
+    {
+      "name": "wb",
+      "value": 2.55,
+      "unit": "m",
+      "min": 2.39,
+      "max": 2.71,
+      "step": 0.01,
+      "label": "Wheelbase",
+      "group": "Chassis"
+    },
+    {
+      "name": "track",
+      "value": 1.59,
+      "unit": "m",
+      "min": 1.51,
+      "max": 1.67,
+      "step": 0.01,
+      "label": "Track width",
+      "group": "Chassis"
+    },
+    {
+      "name": "ride",
+      "value": 0.115,
+      "unit": "m",
+      "min": 0.09,
+      "max": 0.14,
+      "step": 0.005,
+      "label": "Ride height",
+      "group": "Chassis"
+    },
+    {
+      "name": "radius",
+      "value": 0.33,
+      "unit": "m",
+      "min": 0.32,
+      "max": 0.34,
+      "step": 0.005,
+      "label": "Tire radius",
+      "group": "Wheels"
+    },
+    {
+      "name": "wing",
+      "value": 0,
+      "unit": "count",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "label": "Rear wing",
+      "group": "Aero"
+    }
+  ],
+  "preview": "previews/amber-roadster.png",
+  "stats": {
+    "faces": 167536,
+    "tris": 298224,
+    "watertight": true,
+    "size": [
+      4.136017863542647,
+      2.119101,
+      1.0835066098563026
+    ],
+    "parts": 98
+  },
+  "units": "m"
+}

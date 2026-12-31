@@ -1,0 +1,60 @@
+{
+  "id": "city-airliner",
+  "title": "Commercial passenger airliner",
+  "prompt": "Commercial passenger airliner",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "airliner",
+    "vehicle",
+    "airliner",
+    "commercial plane"
+  ],
+  "notes": "Twin- or quad-turbofan passenger airliner with ogive radome, cockpit wrap windows, instanced passenger cabin windows, swept wings with winglets, detailed turbofan nacelles, and bogie landing gear.",
+  "script": "dim0 = 38 # @param dim0 m 24..58 \"length\" step=0.01 group=\"Form\"\ndim1 = 36 # @param dim1 m 22..54 \"wingspan\" step=0.01 group=\"Form\"\ndim2 = 3.9 # @param dim2 m 2.8..5.6 \"fuselage diameter\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nairliner(length=dim0,wingspan=dim1,fuselage_diameter=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 38,
+      "unit": "m",
+      "min": 24,
+      "max": 58,
+      "step": 0.01,
+      "label": "length",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 36,
+      "unit": "m",
+      "min": 22,
+      "max": 54,
+      "step": 0.01,
+      "label": "wingspan",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 3.9,
+      "unit": "m",
+      "min": 2.8,
+      "max": 5.6,
+      "step": 0.01,
+      "label": "fuselage diameter",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/city-airliner.png",
+  "stats": {
+    "faces": 13431,
+    "tris": 34900,
+    "watertight": true,
+    "size": [
+      38.22,
+      37.28718,
+      12.516133319031688
+    ],
+    "parts": 93
+  },
+  "units": "m"
+}

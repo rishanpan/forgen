@@ -3,6 +3,7 @@
   "title": "Twin rail saddle",
   "prompt": "Build a sliding saddle plate with parallel bearing sleeves.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "linear",
     "rail",

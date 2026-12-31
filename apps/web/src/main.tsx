@@ -11,8 +11,10 @@ import {
   Outlet,
 } from "react-router";
 import { Provider } from "@radix-ui/react-tooltip";
-import { client, useSession } from "./lib/api";
-import { Failure, Loading } from "./components/ui";
+import { client } from "./lib/api";
+import { IdentityProvider } from "@/lib/identity";
+import { useSession } from "./lib/session";
+import { Failure, Loading, Skeleton } from "./components/ui";
 import { Shell } from "./components/Shell";
 import Landing from "./pages/Landing";
 import "./theme.css";
@@ -44,12 +46,20 @@ class Boundary extends Component<{ children: ReactNode }> {
 function Private() {
   const q = useSession(),
     location = useLocation();
-  if (q.isPending) return <Loading label="Opening workspace" />;
-  if (q.isError) return <Failure error={q.error} retry={q.refetch} />;
+  if (q.isPending)
+    return (
+      <main className="wrap page">
+        <Skeleton />
+      </main>
+    );
   return q.data ? (
     <Outlet />
   ) : (
-    <Navigate to="/signin" replace state={{ from: location.pathname }} />
+    <Navigate
+      to="/signin"
+      replace
+      state={{ from: location.pathname + location.search + location.hash }}
+    />
   );
 }
 function App() {
@@ -62,9 +72,6 @@ function App() {
           "/": "Forgen — Describe it. Shape it.",
           "/signup": "Create account · Forgen",
           "/signin": "Sign in · Forgen",
-          "/reset": "Reset password · Forgen",
-          "/forgot": "Recover account · Forgen",
-          "/verify": "Verify email · Forgen",
           "/app": "Projects · Forgen",
           "/library": "Library · Forgen",
           "/settings": "Settings · Forgen",
@@ -77,15 +84,22 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/library" element={<Library />} />
-          {(["signup", "signin", "forgot", "reset", "verify"] as const).map(
-            (mode) => (
-              <Route
-                key={mode}
-                path={"/" + mode}
-                element={<Auth mode={mode} />}
-              />
-            ),
-          )}
+          {(["signup", "signin"] as const).map((mode) => (
+            <Route
+              key={mode}
+              path={"/" + mode + "/*"}
+              element={<Auth mode={mode} />}
+            />
+          ))}
+          {["forgot", "reset", "verify"].map((path) => (
+            <Route
+              key={path}
+              path={"/" + path}
+              element={<Navigate replace to="/signin" />}
+            />
+          ))}
+          <Route path="/sso-callback" element={<Auth mode="callback" />} />
+          <Route path="/auth/complete" element={<Auth mode="complete" />} />
           <Route element={<Private />}>
             <Route path="/app" element={<Projects />} />
             <Route path="/app/p/:id" element={<Studio />} />
@@ -113,7 +127,9 @@ createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={client}>
     <Provider delayDuration={350}>
       <BrowserRouter>
-        <App />
+        <IdentityProvider>
+          <App />
+        </IdentityProvider>
       </BrowserRouter>
     </Provider>
   </QueryClientProvider>,

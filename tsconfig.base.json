@@ -9,6 +9,7 @@
     ],
     "strict": true,
     "noEmit": true,
+    "allowJs": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "types": [

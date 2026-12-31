@@ -1,7 +1,9 @@
+import hardware from "../macros/detail.sculta?raw";
+import furniture from "../macros/furniture.sculta?raw";
 import landscape from "../macros/landscape.sculta?raw";
 import scene from "../macros/scene.sculta?raw";
 import engineering from "../macros/engineering.sculta?raw";
-const definitions = [landscape, scene, engineering]
+const definitions = [landscape, scene, engineering, hardware, furniture]
   .join("\n")
   .split("\n")
   .filter((x) => x.startsWith("def "))

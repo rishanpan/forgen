@@ -3,6 +3,7 @@
   "title": "Brake rotor",
   "prompt": "Build a ventilated brake disc with two concentric bolt patterns.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "disc",
     "rotor",

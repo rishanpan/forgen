@@ -1,0 +1,59 @@
+{
+  "id": "glass-tower",
+  "title": "Terraced office tower",
+  "prompt": "Terraced office tower",
+  "category": "architecture",
+  "detail": "ultra",
+  "tags": [
+    "tower",
+    "architecture",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the terraced office tower with its fitted details and finishes.",
+  "script": "dim0 = 24 # @param dim0 m 10..52 \"base width\" step=1 group=\"Form\"\ndim1 = 20 # @param dim1 m 10..48 \"base depth\" step=1 group=\"Form\"\ndim2 = 3 # @param dim2 count 1..6 \"podium floors\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ntower(baseWidth=dim0,baseDepth=dim1,podiumFloors=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 24,
+      "unit": "m",
+      "min": 10,
+      "max": 52,
+      "step": 1,
+      "label": "base width",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 20,
+      "unit": "m",
+      "min": 10,
+      "max": 48,
+      "step": 1,
+      "label": "base depth",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 3,
+      "unit": "count",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "podium floors",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/glass-tower.png",
+  "stats": {
+    "faces": 4190,
+    "tris": 28064,
+    "watertight": true,
+    "size": [
+      30,
+      26.863999999999997,
+      98.44
+    ],
+    "parts": 16
+  },
+  "units": "m"
+}

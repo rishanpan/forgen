@@ -106,6 +106,8 @@ function Workspace({
   path: string;
 }) {
   const v = useView();
+  const [full, setFull] = useState(false),
+    [active, setActive] = useState("");
   const [original] = useState(() =>
     JSON.parse(
       sessionStorage.getItem("forgen.prompt." + initial.project.id) || "null",
@@ -166,10 +168,21 @@ function Workspace({
       state("");
     }
   }
-  async function load(item: Version) {
-    display(
-      await engine.current.evaluate(item.script, item.metadata.units, item.glb),
-    );
+  async function load(item: Version, high = full) {
+    display(await engine.current.open(item, high));
+    if (!item.metadata.inspection)
+      void engine.current
+        .evaluate(item.script, item.metadata.units, item.metadata.detail)
+        .then(display, (e) => report(e));
+  }
+  async function cancelRun() {
+    try {
+      await api(path + "/runs/" + active, undefined, "DELETE");
+      sessionStorage.removeItem(runKey);
+      controller.current?.abort();
+    } catch (e) {
+      report(e);
+    }
   }
   function setHead(item: Version, data?: SceneData, move?: "back" | "forward") {
     history((old) => [summary(item), ...old]);
@@ -205,6 +218,7 @@ function Workspace({
           next = await engine.current.evaluate(
             script,
             version?.metadata.units ?? "m",
+            version?.metadata.detail,
           );
         } catch (e) {
           if (v.tab === "Script") mark(message(e));
@@ -221,7 +235,7 @@ function Workspace({
           if (version) await load(version);
           throw error;
         });
-        setHead(item, next);
+        setHead(item, item.metadata.lod && !full ? undefined : next);
         if (selected !== undefined) v.select(selected);
       },
       () => commit(script, label, selected),
@@ -245,13 +259,15 @@ function Workspace({
       }
       engine.current.cancel();
       timer.current = window.setTimeout(() => {
-        engine.current.evaluate(script, version.metadata.units).then(
-          (data) => {
-            display(data);
-            fail(undefined);
-          },
-          (e) => report(e),
-        );
+        engine.current
+          .evaluate(script, version.metadata.units, version.metadata.detail)
+          .then(
+            (data) => {
+              display(data);
+              fail(undefined);
+            },
+            (e) => report(e),
+          );
       }, 95);
     } catch (e) {
       report(e);
@@ -290,11 +306,11 @@ function Workspace({
       runId: crypto.randomUUID(),
     };
     const { kind, part, runId } = op;
-    const prompt = (
-      (start.category ? start.category + ". " : "") + start.prompt
-    ).slice(0, 6000);
+    const prompt = start.prompt.slice(0, 6000);
     const body = {
+      detail: start.detail ?? version?.metadata.detail ?? "standard",
       parentId: version?.id ?? null,
+      images: start.images,
       ...(kind === "edit"
         ? {
             instruction: prompt,
@@ -303,17 +319,25 @@ function Workspace({
               params.map((p) => [p.name, p.value]),
             ),
           }
-        : { prompt, image: start.image }),
+        : {
+            prompt,
+            image: start.image,
+            kind: (start.category ?? "model").split(" ")[0].toLowerCase(),
+          }),
     };
     const abort = new AbortController();
     controller.current = abort;
+    setActive(runId);
     void task(
       "Planning",
       async () => {
         sessionStorage.removeItem(promptKey);
         sessionStorage.setItem(
           runKey,
-          JSON.stringify({ ...op, start: { ...op.start, image: undefined } }),
+          JSON.stringify({
+            ...op,
+            start: { ...op.start, image: undefined, images: undefined },
+          }),
         );
         thread((old) => [...old, { text: start.prompt!, part, steps: [] }]);
         const steps: ProgressEvent["step"][] = [];
@@ -326,8 +350,12 @@ function Workspace({
             (data) => {
               if (data.step === "done") return;
               state(data.step[0].toUpperCase() + data.step.slice(1));
-              steps.push(data.step);
-              last({ steps: [...steps] });
+              if (steps.at(-1) !== data.step) steps.push(data.step);
+              last({
+                steps: [...steps],
+                percent: data.percent,
+                etaSeconds: data.etaSeconds,
+              });
             },
             (online) => reconnect(!online),
             runId as ReturnType<typeof crypto.randomUUID>,
@@ -342,9 +370,12 @@ function Workspace({
             last({ result: "Edit ready for review" });
           }
         } catch (e) {
-          last({ result: "Request failed" });
+          last({
+            result: abort.signal.aborted ? "Cancelled" : "Request failed",
+          });
           throw e;
         } finally {
+          setActive("");
           if (!abort.signal.aborted) sessionStorage.removeItem(runKey);
           reconnect(false);
           refresh();
@@ -683,6 +714,21 @@ function Workspace({
             )}
             {(!version || !dirty) && (
               <Composer
+                landscape={version?.metadata.kind === "landscape"}
+                level={
+                  version?.metadata.detail ?? original?.detail ?? "standard"
+                }
+                full={full}
+                cancel={active ? () => void cancelRun() : undefined}
+                qualityToggle={
+                  version?.metadata.lod
+                    ? () =>
+                        void task("Loading", async () => {
+                          await load(version, !full);
+                          setFull(!full);
+                        })
+                    : undefined
+                }
                 initialPrompt={
                   original?.missingReference ? original.prompt : ""
                 }

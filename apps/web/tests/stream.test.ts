@@ -1,7 +1,9 @@
 import { expect, it, vi, afterEach } from "vitest";
-import { streamRun } from "@/lib/api";
+import { bindToken, streamRun } from "@/lib/api";
 afterEach(() => vi.unstubAllGlobals());
 it("reconnects at the last complete event without repeating a paid request", async () => {
+  let calls = 0;
+  bindToken(async () => "local" + ++calls);
   const frames = (data: string) =>
     new Response(data, { headers: { "Content-Type": "text/event-stream" } });
   const transport = vi
@@ -28,6 +30,10 @@ it("reconnects at the last complete event without repeating a paid request", asy
   expect(update.mock.calls.map(([data]) => data.step)).toEqual([
     "planning",
     "done",
+  ]);
+  expect(transport.mock.calls.map(([, o]) => o.headers.Authorization)).toEqual([
+    "Bearer local1",
+    "Bearer local2",
   ]);
   expect(connection.mock.calls).toEqual([[true], [false], [true]]);
   expect(transport.mock.calls[1][0]).toMatch(/\/runs\/[\da-f-]+\?after=1$/);

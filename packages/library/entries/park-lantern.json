@@ -1,0 +1,60 @@
+{
+  "id": "park-lantern",
+  "title": "Cast iron street lamp",
+  "prompt": "Cast iron street lamp",
+  "category": "prop",
+  "detail": "ultra",
+  "tags": [
+    "street_lamp",
+    "prop",
+    "street lamp",
+    "lamp post"
+  ],
+  "notes": "Architectural street lamp post supporting Victorian lantern, gooseneck reflector, modern LED cantilever, and double-lantern styles with fluted shafts, anchor bolts, access hatch, and emissive optics.",
+  "script": "dim0 = 4 # @param dim0 m 2.2..8 \"total Height\" step=0.01 group=\"Form\"\ndim1 = 0.2 # @param dim1 m 0.12..0.34 \"base Radius\" step=0.01 group=\"Form\"\ndim2 = 0.8 # @param dim2 m 0.35..1.4 \"base Height\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nstreet_lamp(totalHeight=dim0,baseRadius=dim1,baseHeight=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 4,
+      "unit": "m",
+      "min": 2.2,
+      "max": 8,
+      "step": 0.01,
+      "label": "total Height",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.2,
+      "unit": "m",
+      "min": 0.12,
+      "max": 0.34,
+      "step": 0.01,
+      "label": "base Radius",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 0.8,
+      "unit": "m",
+      "min": 0.35,
+      "max": 1.4,
+      "step": 0.01,
+      "label": "base Height",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/park-lantern.png",
+  "stats": {
+    "faces": 3443,
+    "tris": 6604,
+    "watertight": true,
+    "size": [
+      0.44442,
+      0.44442,
+      4.0494
+    ],
+    "parts": 18
+  },
+  "units": "m"
+}

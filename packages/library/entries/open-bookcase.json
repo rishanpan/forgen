@@ -3,6 +3,7 @@
   "title": "Open bookcase",
   "prompt": "A tall open shelf with adjustable shelf count.",
   "category": "furniture",
+  "detail": "standard",
   "tags": [
     "shelf",
     "storage",

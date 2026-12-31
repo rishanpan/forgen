@@ -3,6 +3,7 @@
   "title": "Heat sink",
   "prompt": "Make a passive heatsink with thin parallel fins and four mounting holes.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "thermal",
     "heatsink",

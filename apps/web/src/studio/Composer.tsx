@@ -1,24 +1,32 @@
+import { useReferences } from "@/components/References";
 import { useRef, useState, useEffect } from "react";
 import {
   ArrowUp,
   ChevronDown,
-  Paperclip,
   X,
   Check,
   LoaderCircle,
   MessagesSquare,
 } from "lucide-react";
-import { Icon, Failure } from "@/components/ui";
-import { readImage, types } from "@/lib/utils";
+import { Failure } from "@/components/ui";
+import { types } from "@/lib/utils";
 import type { Start } from "@/lib/api";
-import type { Stage } from "@forgen/shared";
+import { DetailSelect } from "@/components/Detail";
+import { levels, type Detail, type Stage } from "@forgen/shared";
 export type Turn = {
   text: string;
   part?: string;
   steps: Stage[];
+  percent?: number;
+  etaSeconds?: number;
   result?: string;
 };
 interface Props {
+  level: Detail;
+  landscape?: boolean;
+  cancel?: () => void;
+  qualityToggle?: () => void;
+  full: boolean;
   initialPrompt: string;
   turns: Turn[];
   empty: boolean;
@@ -30,6 +38,11 @@ interface Props {
   clear: () => void;
 }
 export function Composer({
+  level,
+  landscape,
+  cancel,
+  qualityToggle,
+  full,
   initialPrompt,
   turns,
   empty,
@@ -40,26 +53,28 @@ export function Composer({
   review,
   clear,
 }: Props) {
+  const [detail, change] = useState(level);
+  useEffect(() => change(level), [level]);
   const [prompt, setPrompt] = useState(initialPrompt),
     [category, choose] = useState(types[0]),
-    [image, attach] = useState<string>(),
     [error, fail] = useState<unknown>(),
     [expanded, toggle] = useState(false);
-  const file = useRef<HTMLInputElement>(null),
+  const refs = useReferences(fail),
     log = useRef<HTMLDivElement>(null);
   const latest = turns.at(-1);
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [expanded, turns]);
   function submit() {
-    if (!prompt.trim() || blocked || busy) return;
+    if (!prompt.trim() || blocked || busy || refs.reading) return;
     send({
       prompt: prompt.trim(),
+      detail,
       category: empty ? category : undefined,
-      image: empty ? image : undefined,
+      images: refs.images,
     });
     setPrompt("");
-    attach(undefined);
+    refs.clear();
     toggle(true);
   }
   return (
@@ -67,6 +82,26 @@ export function Composer({
       {empty && !turns.length && <h2>What would you like to build?</h2>}
       {latest && (
         <div className="thread">
+          {busy && (
+            <div className="live-run">
+              <div className="row between">
+                <strong>{latest.steps.at(-1) ?? "Preparing"}</strong>
+                <span>
+                  {latest.percent ?? 0}% ·{" "}
+                  {latest.etaSeconds
+                    ? latest.etaSeconds > 60
+                      ? Math.ceil(latest.etaSeconds / 60) + " min left"
+                      : latest.etaSeconds + " s left"
+                    : "Estimating…"}
+                </span>
+              </div>
+              <progress
+                aria-label="Model progress"
+                max={100}
+                value={latest.percent ?? 0}
+              />
+            </div>
+          )}
           <button
             className="row between"
             aria-expanded={expanded}
@@ -74,9 +109,7 @@ export function Composer({
           >
             <span className="row">
               <MessagesSquare />{" "}
-              {busy
-                ? (latest.steps.at(-1) ?? "Working")
-                : (latest.result ?? "Edit history")}
+              {busy ? "Steps" : (latest.result ?? "Edit history")}
             </span>
             <ChevronDown />
           </button>
@@ -115,6 +148,7 @@ export function Composer({
         </button>
       )}
       <form
+        {...refs.handlers}
         onSubmit={(e) => {
           e.preventDefault();
           submit();
@@ -167,6 +201,54 @@ export function Composer({
             </button>
           )}
         </div>
+        <div className="build-options">
+          <DetailSelect
+            landscape={empty ? category === "Landscape" : landscape}
+            value={detail}
+            onChange={change}
+            disabled={blocked}
+          />
+          {cancel ? (
+            <button type="button" onClick={cancel}>
+              Cancel
+            </button>
+          ) : (
+            !empty &&
+            level !== "extreme" &&
+            (level !== "ultra" || landscape) && (
+              <button
+                type="button"
+                disabled={blocked}
+                onClick={() =>
+                  send({
+                    prompt:
+                      "Add detail while preserving the dimensions and existing parts.",
+                    detail:
+                      levels[
+                        Math.max(
+                          levels.indexOf(level) + 1,
+                          levels.indexOf(detail),
+                        )
+                      ],
+                  })
+                }
+              >
+                Add detail
+              </button>
+            )
+          )}
+          {qualityToggle && (
+            <button
+              type="button"
+              aria-pressed={full}
+              disabled={blocked}
+              onClick={qualityToggle}
+            >
+              Full quality
+            </button>
+          )}
+        </div>
+        {!busy && refs.controls}
         {empty && (
           <div className="row categories">
             {types.map((t) => (
@@ -174,46 +256,15 @@ export function Composer({
                 type="button"
                 aria-pressed={category === t}
                 key={t}
-                onClick={() => choose(t)}
+                onClick={() => {
+                  choose(t);
+                  if (t !== "Landscape" && detail === "extreme")
+                    change("ultra");
+                }}
               >
                 {t}
               </button>
             ))}
-            <input
-              type="file"
-              ref={file}
-              hidden
-              aria-label="Reference image"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={async (e) => {
-                const f = e.target.files?.[0];
-                e.target.value = "";
-                if (f)
-                  try {
-                    attach(await readImage(f));
-                    fail(undefined);
-                  } catch (e) {
-                    fail(e);
-                  }
-              }}
-            />
-            {image ? (
-              <button
-                type="button"
-                className="attach"
-                onClick={() => attach(undefined)}
-              >
-                <img alt="Reference" src={image} />
-                <X />
-              </button>
-            ) : (
-              <Icon
-                label="Attach reference image"
-                onClick={() => file.current?.click()}
-              >
-                <Paperclip />
-              </Icon>
-            )}
             <button
               className="send push"
               disabled={!prompt.trim() || busy || blocked}

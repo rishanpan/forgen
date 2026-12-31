@@ -3,6 +3,7 @@
   "title": "Travel trunk",
   "prompt": "Model a leather travel chest with bands and a brass clasp.",
   "category": "prop",
+  "detail": "standard",
   "tags": [
     "trunk",
     "luggage",

@@ -1,0 +1,81 @@
+{
+  "id": "utility-pickup",
+  "title": "Short-bed pickup",
+  "prompt": "Forest green pickup truck with a high cab, bed liner and six-spoke wheels.",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "truck",
+    "green",
+    "vehicle",
+    "wheels",
+    "truck"
+  ],
+  "notes": "X forward, Z up. Adjust chassis dimensions together. Wheel clearances, steering track and axle contact follow the tire radius.",
+  "script": "wb = 3.36 # @param wb m 3.20..3.52 \"Wheelbase\" step=0.01 group=\"Chassis\"\ntrack = 1.81 # @param track m 1.73..1.89 \"Track width\" step=0.01 group=\"Chassis\"\nride = 0.26 # @param ride m 0.235..0.285 \"Ride height\" step=0.005 group=\"Chassis\"\nradius = 0.41 # @param radius m 0.40..0.42 \"Tire radius\" step=0.005 group=\"Wheels\"\nwing = 0 # @param wing count 0..1 \"Rear wing\" step=1 group=\"Aero\"\nunits(\"m\")\n# part body\nvehicle(style=\"truck\",color=\"green\",wheelbase=wb,track=track,radius=radius,ride=ride,spoiler=wing)",
+  "parameters": [
+    {
+      "name": "wb",
+      "value": 3.36,
+      "unit": "m",
+      "min": 3.2,
+      "max": 3.52,
+      "step": 0.01,
+      "label": "Wheelbase",
+      "group": "Chassis"
+    },
+    {
+      "name": "track",
+      "value": 1.81,
+      "unit": "m",
+      "min": 1.73,
+      "max": 1.89,
+      "step": 0.01,
+      "label": "Track width",
+      "group": "Chassis"
+    },
+    {
+      "name": "ride",
+      "value": 0.26,
+      "unit": "m",
+      "min": 0.235,
+      "max": 0.285,
+      "step": 0.005,
+      "label": "Ride height",
+      "group": "Chassis"
+    },
+    {
+      "name": "radius",
+      "value": 0.41,
+      "unit": "m",
+      "min": 0.4,
+      "max": 0.42,
+      "step": 0.005,
+      "label": "Tire radius",
+      "group": "Wheels"
+    },
+    {
+      "name": "wing",
+      "value": 0,
+      "unit": "count",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "label": "Rear wing",
+      "group": "Aero"
+    }
+  ],
+  "preview": "previews/utility-pickup.png",
+  "stats": {
+    "faces": 162568,
+    "tris": 293824,
+    "watertight": true,
+    "size": [
+      5.212256330540525,
+      2.4470169999999998,
+      2.159614878912376
+    ],
+    "parts": 103
+  },
+  "units": "m"
+}

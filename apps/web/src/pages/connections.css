@@ -1,0 +1,128 @@
+.connections {
+  margin-top: 40px;
+  padding: 32px 0 56px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.connections p,
+.client-setup ol {
+  color: var(--dim);
+  line-height: 1.6;
+  margin: 8px 0 16px;
+}
+.copy-value {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 4px 14px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  border-radius: 6px;
+}
+.copy-value code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  user-select: all;
+  font: 13px/1.55 var(--mono);
+  padding: 10px 0;
+}
+.copy-value button {
+  padding: 0 12px;
+  min-height: 42px;
+}
+.client-setup {
+  margin-top: 12px;
+}
+.client-setup details,
+.token-list li {
+  border-bottom: 1px solid var(--line);
+}
+.client-setup summary,
+.token-heading,
+.token-list li {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+.client-setup summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 52px;
+  font-weight: 550;
+}
+.client-setup summary::-webkit-details-marker {
+  display: none;
+}
+.client-setup summary:hover {
+  color: var(--accent);
+}
+.client-setup summary svg {
+  width: 18px;
+  color: var(--quiet);
+}
+.client-setup details[open] svg {
+  transform: rotate(180deg);
+}
+.client-setup ol {
+  padding-left: 20px;
+  list-style: decimal;
+  font-size: 14px;
+}
+.client-setup li + li {
+  margin-top: 6px;
+}
+.token-heading {
+  margin: 32px 0 18px;
+  flex-wrap: wrap;
+}
+.token-heading h3 {
+  font-size: 18px;
+}
+.token-heading p,
+.token-list p {
+  margin-bottom: 0;
+}
+.token-list {
+  padding: 0;
+}
+.token-list li {
+  padding: 16px 0;
+  flex-wrap: wrap;
+}
+.token-list li div {
+  min-width: 0;
+}
+.token-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.token-form legend {
+  margin-bottom: 4px;
+}
+.token-form fieldset label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  cursor: pointer;
+}
+.token-form input[type="checkbox"] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+.token-form p {
+  overflow-wrap: anywhere;
+}
+.token-form [role="alert"] {
+  color: var(--bad);
+}
+.token-form .row {
+  justify-content: flex-end;
+}

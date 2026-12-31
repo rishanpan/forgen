@@ -1,0 +1,60 @@
+{
+  "id": "tall-pine",
+  "title": "Pine tree with layered branches",
+  "prompt": "Pine tree with layered branches",
+  "category": "nature",
+  "detail": "ultra",
+  "tags": [
+    "pine_tree",
+    "nature",
+    "pine tree",
+    "pine"
+  ],
+  "notes": "Conifer tree with fluted tapered trunk, exposed root buttresses, whorled drooping boughs, secondary twigs, layered serrated needle-fan cards, and hanging pinecones.",
+  "script": "dim0 = 11 # @param dim0 m 2..28 \"height\" step=0.01 group=\"Form\"\ndim1 = 0.34 # @param dim1 m 0.08..1.2 \"trunk Base Radius\" step=0.01 group=\"Form\"\ndim2 = 0.14 # @param dim2 ratio 0.06..0.35 \"trunk Taper\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\npine_tree(height=dim0,trunkBaseRadius=dim1,trunkTaper=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 11,
+      "unit": "m",
+      "min": 2,
+      "max": 28,
+      "step": 0.01,
+      "label": "height",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.34,
+      "unit": "m",
+      "min": 0.08,
+      "max": 1.2,
+      "step": 0.01,
+      "label": "trunk Base Radius",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 0.14,
+      "unit": "ratio",
+      "min": 0.06,
+      "max": 0.35,
+      "step": 0.01,
+      "label": "trunk Taper",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/tall-pine.png",
+  "stats": {
+    "faces": 7034,
+    "tris": 39040,
+    "watertight": true,
+    "size": [
+      3.9439999999999995,
+      3.9400000000000004,
+      11.021
+    ],
+    "parts": 169
+  },
+  "units": "m"
+}

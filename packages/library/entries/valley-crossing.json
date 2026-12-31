@@ -1,0 +1,59 @@
+{
+  "id": "valley-crossing",
+  "title": "Cable stayed bridge",
+  "prompt": "Cable stayed bridge",
+  "category": "architecture",
+  "detail": "ultra",
+  "tags": [
+    "bridge",
+    "architecture",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the cable stayed bridge with its fitted details and finishes.",
+  "script": "dim0 = 84 # @param dim0 m 20..180 \"span length\" step=2 group=\"Form\"\ndim1 = 12.6 # @param dim1 m 4..28 \"deck width\" step=0.4 group=\"Form\"\ndim2 = 1.45 # @param dim2 m 0.5..3.4 \"deck thickness\" step=0.1 group=\"Form\"\nunits(\"m\")\n# part body\nbridge(spanLength=dim0,deckWidth=dim1,deckThickness=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 84,
+      "unit": "m",
+      "min": 20,
+      "max": 180,
+      "step": 2,
+      "label": "span length",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 12.6,
+      "unit": "m",
+      "min": 4,
+      "max": 28,
+      "step": 0.4,
+      "label": "deck width",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 1.45,
+      "unit": "m",
+      "min": 0.5,
+      "max": 3.4,
+      "step": 0.1,
+      "label": "deck thickness",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/valley-crossing.png",
+  "stats": {
+    "faces": 5114,
+    "tris": 13526,
+    "watertight": true,
+    "size": [
+      95.98,
+      15.799999999999999,
+      39.5
+    ],
+    "parts": 93
+  },
+  "units": "m"
+}

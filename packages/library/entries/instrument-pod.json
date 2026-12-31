@@ -3,6 +3,7 @@
   "title": "Instrument pod",
   "prompt": "Make a handheld instrument housing with a screen and three keys.",
   "category": "enclosure",
+  "detail": "standard",
   "tags": [
     "panel",
     "screen",

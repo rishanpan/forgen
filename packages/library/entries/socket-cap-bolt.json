@@ -3,6 +3,7 @@
   "title": "Socket cap bolt",
   "prompt": "Model a short machine screw with a hex socket and captive washer.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "bolt",
     "screw",

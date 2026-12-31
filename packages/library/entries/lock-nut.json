@@ -3,6 +3,7 @@
   "title": "Lock nut",
   "prompt": "A chamfered hex nut with a nylon insert collar.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "nut",
     "hex",

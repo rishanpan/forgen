@@ -1,5 +1,44 @@
 # Changelog
 
+## Unreleased
+
+### 0.2.0 · Realism and rendering
+
+- Added 84 editable templates alongside vehicle and terrain directives. Reworked the front and mid-engine bodies, wheel fit, lights, cabin, trim and paint.
+- Smoothed upholstered furniture, added fabric weave, duvet folds and seams, and constrained coupled mechanical and architectural dimensions.
+- Added fitted figures, a portrait, animal sculptures and scanned rock surfaces from CC0 sources. Expanded the gallery to 120 verified models.
+- Added packed material maps, five local HDR environments, layered lighting and reflections, progressive stills and two camera export paths.
+- Added multi-image references, streaming estimates and cancellation in Studio and MCP. Added a configurable critique model and repeatable realism checks.
+
+### 0.2.0 · MCP connections
+
+- Added nine Streamable HTTP tools for projects, generation, edits, parameters, exports, previews and shared usage.
+- Added Clerk OAuth discovery, scoped personal tokens, signed 15-minute downloads and account-level audit records.
+- Added client setup to Settings and an optional Three.js viewer for compatible hosts.
+- Added SDK conformance, account isolation, token lifecycle and sandboxed viewer checks.
+
+### 0.2.0 · Game assets
+
+- Added Extreme landscapes with 64 streamed tiles, four camera-dependent mesh resolutions, erosion, spill lakes, carved rivers and eight biome layers.
+- Added terrain ZIP exports with 16-bit heights, material masks, tile meshes, foliage placements and engine import guidance.
+- Added a Game asset preset for meter-scale GLBs with selectable pivot, merge and triangle budgets, four detail levels, collision geometry and embedded base colors. Print/CAD retains the original export options.
+- Added parametric chassis and bodywork with contact checks, three sports cars and a pickup. The reference gallery now contains 78 models.
+- Added eight game evaluation cases, a Corvette-style Ultra case, glTF validation and an Extreme memory workload.
+
+### 0.2.0 · Modeling and accounts
+
+- Added Draft, Standard, High and Ultra generation with cost and time estimates, cancellation and reviewable Add detail proposals.
+- Added dimensioned plans, isolated part refinement, finish and visual review, with separate room and engineering guidance.
+- Added seeded, eroded terrain with closed tiles, biome colors, water and instanced planting. Added 22 hardware and furniture macros.
+- Added 12 reference models, bringing the gallery to 74. Projects open from saved meshes, with lighter viewport geometry when available and full-resolution exports.
+- Added five evaluation suites, guarded heavy workers, memory measurements and release checksums.
+
+- Moved sign-in and recovery to Clerk. The API checks bearer tokens, preserves local ownership and links verified primary addresses on first use.
+- Added authenticated previews, token refresh on stream reconnection and offline Chromium and WebKit coverage.
+- Applied numeric edits to source parameters, expanded ranges and added geometry checks and partial results to Review edit.
+- Rendered the brass desk lamp and transparent fallback previews. Added `pnpm render:library` and gallery coverage checks.
+- Added configurable site metadata, instance-specific Clerk policy and Netlify badge instructions.
+
 ## 0.1.1 · 2026-12-29
 
 - Capped reasoning and added one retry for empty or truncated replies.

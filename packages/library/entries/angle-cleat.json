@@ -3,6 +3,7 @@
   "title": "Angle cleat",
   "prompt": "Give me an L bracket with two holes in each leaf and a web.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "brace",
     "support",

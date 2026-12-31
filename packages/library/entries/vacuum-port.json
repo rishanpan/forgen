@@ -3,6 +3,7 @@
   "title": "Vacuum port",
   "prompt": "A barbed hose adapter on a hex wrench base.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "hose",
     "pipe",

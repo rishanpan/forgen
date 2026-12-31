@@ -3,6 +3,7 @@
   "title": "Spur pinion",
   "prompt": "An involute spur gear with a hub and lightening holes.",
   "category": "gear-mechanism",
+  "detail": "standard",
   "tags": [
     "gear",
     "pinion",

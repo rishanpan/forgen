@@ -3,6 +3,7 @@
   "title": "Hall bench",
   "prompt": "An oak slat bench with square metal legs.",
   "category": "furniture",
+  "detail": "standard",
   "tags": [
     "bench",
     "seat",

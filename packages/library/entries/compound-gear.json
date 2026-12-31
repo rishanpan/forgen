@@ -3,6 +3,7 @@
   "title": "Compound gear",
   "prompt": "Stack a small pinion on a large driven wheel.",
   "category": "gear-mechanism",
+  "detail": "standard",
   "tags": [
     "gear",
     "compound",

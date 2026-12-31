@@ -1,0 +1,61 @@
+{
+  "id": "linen-suite",
+  "title": "Linen suite",
+  "prompt": "A furnished suite with linen bedding, paired nightstands, sconces and an occasional chair.",
+  "category": "interior",
+  "detail": "high",
+  "tags": [
+    "room",
+    "bedroom",
+    "furniture",
+    "linen",
+    "oak"
+  ],
+  "notes": "A furnished suite with linen bedding, paired nightstands, sconces and an occasional chair. Keep the material boundaries and named assemblies independently editable.",
+  "script": "width = 7 # @param width m 6..12 \"Room width\" step=0.1 group=\"Layout\"\ndepth = 5 # @param depth m 5..10 \"Room depth\" step=0.1 group=\"Layout\"\nrise = 3 # @param rise m 2.8..4 \"Ceiling height\" step=0.1 group=\"Layout\"\nunits(\"m\")\nfloor = ground_slab(width,depth,0.15) | mat(\"limestone\",color=(0.72,0.68,0.57))\nrear = open_wall(width,0.14,rise,2.2,1.45,0.9) | move(0,depth/2,0) | color(0.85,0.82,0.74)\nsash = window_frame(2.2,0.16,1.45) | move(0,depth/2,0.9) | color(0.25,0.28,0.27)\nglass = box(2.12,0.02,1.37) | move(0,depth/2,1.62) | mat(\"glazing\",color=(0.6,0.79,0.86),alpha=0.36)\nside = open_wall(depth,0.14,rise,1,2.2) | rot(0,0,90) | move(-width/2,0,0) | color(0.72,0.68,0.6)\nentry = door(0.98,0.08,2.18) | rot(0,0,90) | move(-width/2,0,0) | color(0.36,0.2,0.12)\nrunner = rug(3.4,2.65,0.018) | move(0,-0.4,0) | color(0.27,0.43,0.43)\nlight = lamp(0.26,1.65) | move(-2.3,1.6,0) | color(0.92,0.66,0.34)\nfern = plant(0.28,1.15) | move(2.4,1.9,0) | color(0.25,0.42,0.23)\n\nframe = bed(1.9,2.3,1.1) | move(0,0.45,0.018) | color(0.82,0.74,0.58)\npillows = box(0.77,0.41,0.16,at=[(i*0.43,1.18,0.74) for i in [-1,1]]) | bevel(all,0.072,detail*2) | color(0.94,0.92,0.85)\nstand = cabinet(0.68,0.52,0.63) | move(-1.5,1.28,0) | color(0.45,0.27,0.16)\ninst(stand,at=[(3,0,0)],name=\"nightstand\")\n_reading = lamp(0.17,0.52) | color(0.92,0.74,0.48)\ninst(_reading,at=[(i*1.5,1.28,0.63) for i in [-1,1]],name=\"reading\")\nseat = chair(0.58,0.54,0.94) | rot(0,0,-35) | move(2.4,-1.46,0) | color(0.69,0.31,0.17)",
+  "parameters": [
+    {
+      "name": "width",
+      "value": 7,
+      "unit": "m",
+      "min": 6,
+      "max": 12,
+      "step": 0.1,
+      "label": "Room width",
+      "group": "Layout"
+    },
+    {
+      "name": "depth",
+      "value": 5,
+      "unit": "m",
+      "min": 5,
+      "max": 10,
+      "step": 0.1,
+      "label": "Room depth",
+      "group": "Layout"
+    },
+    {
+      "name": "rise",
+      "value": 3,
+      "unit": "m",
+      "min": 2.8,
+      "max": 4,
+      "step": 0.1,
+      "label": "Ceiling height",
+      "group": "Layout"
+    }
+  ],
+  "preview": "previews/linen-suite.png",
+  "stats": {
+    "faces": 3553,
+    "tris": 6416,
+    "watertight": true,
+    "size": [
+      7.07,
+      5.08,
+      3.15
+    ],
+    "parts": 13
+  },
+  "units": "m"
+}

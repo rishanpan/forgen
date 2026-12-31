@@ -3,6 +3,7 @@
   "title": "Caster fork",
   "prompt": "Model a swivel caster with a red wheel and exposed axle.",
   "category": "assembly",
+  "detail": "standard",
   "tags": [
     "assembly",
     "caster",

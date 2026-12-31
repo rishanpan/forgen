@@ -3,6 +3,7 @@
   "title": "Desk clock",
   "prompt": "A round analog clock on a small rectangular stand.",
   "category": "product",
+  "detail": "standard",
   "tags": [
     "clock",
     "time",

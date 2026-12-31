@@ -1,0 +1,100 @@
+{
+  "id": "caldera-lake",
+  "title": "Caldera lake",
+  "prompt": "A tundra lake lies in a volcanic crater below a broken rim.",
+  "category": "landscape",
+  "detail": "high",
+  "tags": [
+    "crater",
+    "tundra",
+    "terrain",
+    "erosion"
+  ],
+  "notes": "A tundra lake lies in a volcanic crater below a broken rim. Keep the material boundaries and named assemblies independently editable.",
+  "script": "extent = 120 # @param extent m 80..400 \"Site width\" step=5 group=\"Terrain\"\nrelief = 23 # @param relief m 5..50 \"Relief\" step=1 group=\"Terrain\"\nseed = 64 # @param seed count 0..10000 \"Noise seed\" step=1 group=\"Terrain\"\nwarp = 0.16 # @param warp ratio 0..0.6 \"Domain warp\" step=0.01 group=\"Terrain\"\nerosion = 0.8 # @param erosion ratio 0..1 \"Erosion\" step=0.05 group=\"Terrain\"\nlevel = 5 # @param level m 0..16 \"Water level\" step=0.25 group=\"Water\"\ndensity = 0.9 # @param density ratio 0..1 \"Ground cover\" step=0.05 group=\"Biomes\"\nunits(\"m\")\nlandscape(size=extent,height=relief,seed=seed,warp=warp,erosion=erosion,shape=\"crater\",palette=\"tundra\",lake=level,river=0,scatter=density)",
+  "parameters": [
+    {
+      "name": "extent",
+      "value": 120,
+      "unit": "m",
+      "min": 80,
+      "max": 400,
+      "step": 5,
+      "label": "Site width",
+      "group": "Terrain"
+    },
+    {
+      "name": "relief",
+      "value": 23,
+      "unit": "m",
+      "min": 5,
+      "max": 50,
+      "step": 1,
+      "label": "Relief",
+      "group": "Terrain"
+    },
+    {
+      "name": "seed",
+      "value": 64,
+      "unit": "count",
+      "min": 0,
+      "max": 10000,
+      "step": 1,
+      "label": "Noise seed",
+      "group": "Terrain"
+    },
+    {
+      "name": "warp",
+      "value": 0.16,
+      "unit": "ratio",
+      "min": 0,
+      "max": 0.6,
+      "step": 0.01,
+      "label": "Domain warp",
+      "group": "Terrain"
+    },
+    {
+      "name": "erosion",
+      "value": 0.8,
+      "unit": "ratio",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "label": "Erosion",
+      "group": "Terrain"
+    },
+    {
+      "name": "level",
+      "value": 5,
+      "unit": "m",
+      "min": 0,
+      "max": 16,
+      "step": 0.25,
+      "label": "Water level",
+      "group": "Water"
+    },
+    {
+      "name": "density",
+      "value": 0.9,
+      "unit": "ratio",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "label": "Ground cover",
+      "group": "Biomes"
+    }
+  ],
+  "preview": "previews/caldera-lake.png",
+  "stats": {
+    "faces": 205044,
+    "tris": 225760,
+    "watertight": true,
+    "size": [
+      120.00000002328767,
+      120.00000002328767,
+      22.327316200000002
+    ],
+    "parts": 5
+  },
+  "units": "m"
+}

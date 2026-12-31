@@ -46,6 +46,7 @@ class Run {
     if (this.ended) res.raw.end();
   }
   emit(data: ProgressEvent) {
+    if (data.step === "done") data = { ...data, percent: 100, etaSeconds: 0 };
     const chunk =
       "id: " +
       (this.events.length + 1) +
@@ -88,6 +89,11 @@ export class Streams {
     this.runs.set(key, run);
     run.listen(res);
     return run;
+  }
+  stop(ctx: Context, id: string) {
+    const run = this.runs.get(this.key(ctx, id)) ?? missing();
+    run.emit({ step: "failed", error: "Generation cancelled" });
+    run.cancel();
   }
   cancel(ctx: Context) {
     const prefix = this.key(ctx, "");

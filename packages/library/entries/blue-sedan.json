@@ -1,0 +1,59 @@
+{
+  "id": "blue-sedan",
+  "title": "Blue sedan with alloy wheels",
+  "prompt": "Blue sedan with alloy wheels",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "sedan",
+    "vehicle",
+    "parametric"
+  ],
+  "notes": "Adjust the grouped dimensions to rebuild the blue sedan with alloy wheels with its fitted details and finishes.",
+  "script": "dim0 = 2.72 # @param dim0 m 2.6..2.95 \"wheelbase\" step=0.01 group=\"Form\"\ndim1 = 0.35 # @param dim1 m 0.33..0.37 \"radius\" step=0.01 group=\"Form\"\ndim2 = 1.65 # @param dim2 m 1.57..1.73 \"track\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nvehicle(wheelbase=dim0,radius=dim1,track=dim2,style=\"sedan\",color=\"blue\",spoiler=0)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 2.72,
+      "unit": "m",
+      "min": 2.6,
+      "max": 2.95,
+      "step": 0.01,
+      "label": "wheelbase",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 0.35,
+      "unit": "m",
+      "min": 0.33,
+      "max": 0.37,
+      "step": 0.01,
+      "label": "radius",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 1.65,
+      "unit": "m",
+      "min": 1.57,
+      "max": 1.73,
+      "step": 0.01,
+      "label": "track",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/blue-sedan.png",
+  "stats": {
+    "faces": 167992,
+    "tris": 299812,
+    "watertight": true,
+    "size": [
+      4.570140158302808,
+      2.206695,
+      1.4550736771203212
+    ],
+    "parts": 103
+  },
+  "units": "m"
+}

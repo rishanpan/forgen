@@ -3,6 +3,7 @@
   "title": "Cable spool",
   "prompt": "A bobbin with perforated end plates and a tubular core.",
   "category": "mechanical",
+  "detail": "standard",
   "tags": [
     "spool",
     "winding",

@@ -1,0 +1,40 @@
+{
+  "id": "court-loggia",
+  "title": "Court loggia",
+  "prompt": "A limestone courtyard with two rows of columns, copper canopies, planters and benches.",
+  "category": "architecture",
+  "detail": "high",
+  "tags": [
+    "plaza",
+    "courtyard",
+    "columns",
+    "benches"
+  ],
+  "notes": "A limestone courtyard with two rows of columns, copper canopies, planters and benches. Keep the material boundaries and named assemblies independently editable.",
+  "script": "span = 12 # @param span m 10..16 \"Court width\" step=0.5 group=\"Layout\"\nunits(\"m\")\npaving = ground_slab(span,10,0.28) | color(0.68,0.62,0.5)\n_pier = column(0.21,3.4) | color(0.87,0.81,0.68)\ninst(_pier,at=[(i*2.2,j,0) for i in [-2,-1,0,1,2] for j in [-4,-2.4,2.4,4]],name=\"piers\")\nroofs = box(span,2.5,0.3,at=[(0,i*3.2,3.55) for i in [-1,1]]) | bevel(all,0.09,detail) | color(0.36,0.46,0.36)\n_bench = table(1.8,0.52,0.46) | color(0.52,0.27,0.11)\ninst(_bench,at=[(i*2.2,j*3.2,0) for i in [-1,0,1] for j in [-1,1]],name=\"benches\")\n_planter = plant(0.36,1.32) | color(0.23,0.41,0.18)\ninst(_planter,at=[(i*4.4,j*1.4,0) for i in [-1,1] for j in [-1,1]],name=\"planters\")",
+  "parameters": [
+    {
+      "name": "span",
+      "value": 12,
+      "unit": "m",
+      "min": 10,
+      "max": 16,
+      "step": 0.5,
+      "label": "Court width",
+      "group": "Layout"
+    }
+  ],
+  "preview": "previews/court-loggia.png",
+  "stats": {
+    "faces": 290,
+    "tris": 14624,
+    "watertight": true,
+    "size": [
+      12,
+      10,
+      3.9799999999999995
+    ],
+    "parts": 2
+  },
+  "units": "m"
+}

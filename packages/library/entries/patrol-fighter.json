@@ -1,0 +1,60 @@
+{
+  "id": "patrol-fighter",
+  "title": "Swept-wing fighter with cockpit and twin nozzles",
+  "prompt": "Swept-wing fighter with cockpit and twin nozzles",
+  "category": "vehicle",
+  "detail": "ultra",
+  "tags": [
+    "fighter_jet",
+    "vehicle",
+    "fighter jet",
+    "jet"
+  ],
+  "notes": "Modern stealth/4.5-generation fighter jet with chine fuselage, bubble canopy over cockpit interior, swept wings, vectoring titanium nozzles, missiles, and retractable landing gear.",
+  "script": "dim0 = 16 # @param dim0 m 11..22 \"length\" step=0.01 group=\"Form\"\ndim1 = 11.4 # @param dim1 m 7.5..16 \"wingspan\" step=0.01 group=\"Form\"\ndim2 = 3.2 # @param dim2 m 2.2..4.4 \"fuselage width\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nfighter_jet(length=dim0,wingspan=dim1,fuselage_width=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 16,
+      "unit": "m",
+      "min": 11,
+      "max": 22,
+      "step": 0.01,
+      "label": "length",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 11.4,
+      "unit": "m",
+      "min": 7.5,
+      "max": 16,
+      "step": 0.01,
+      "label": "wingspan",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 3.2,
+      "unit": "m",
+      "min": 2.2,
+      "max": 4.4,
+      "step": 0.01,
+      "label": "fuselage width",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/patrol-fighter.png",
+  "stats": {
+    "faces": 10894,
+    "tris": 26096,
+    "watertight": true,
+    "size": [
+      17.60964,
+      11.7392,
+      5.4164890099299745
+    ],
+    "parts": 106
+  },
+  "units": "m"
+}

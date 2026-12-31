@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import {
@@ -11,6 +12,9 @@ import {
 import { type DB } from "./db";
 import { Problem, missing, type Config } from "./config";
 import {
+  levels,
+  quality,
+  type Detail,
   type Project,
   type Version,
   type Metadata,
@@ -21,6 +25,7 @@ import {
   slug,
 } from "../../../packages/shared/src/index";
 import {
+  createSession,
   SessionPool,
   tx,
   evalScript,
@@ -37,22 +42,39 @@ export type Model = {
   metadata: Metadata;
   stats: Version["stats"];
   glb: Uint8Array;
+  lod?: Uint8Array;
   preview: Uint8Array;
   findings: string[];
   reviewImage?: Uint8Array;
+  checks?: Proposal["checks"];
 };
 export type Draft = Pick<Model, "script"> & {
   camera?: Metadata["camera"];
+  detail?: Detail;
+  kind?: Metadata["kind"];
   units?: Metadata["units"];
 };
 export async function evaluate(
   s: Session,
   draft: Draft,
-  quad = false,
+  quad: boolean | "validate" | "close" = false,
 ): Promise<Model> {
   const script = scriptSchema.parse(draft.script);
   await tx(s, "reset");
-  const o = await evalScript(s, script, draft.units ?? "m");
+  const detail = draft.detail ?? "standard",
+    kind = draft.kind ?? "model";
+  if (
+    detail === "extreme" &&
+    (kind !== "landscape" || !/^\s*landscape\s*\(/m.test(script))
+  )
+    throw new Problem(422, "Extreme requires a landscape directive.");
+  const o = await evalScript(
+    s,
+    script,
+    draft.units ?? "m",
+    detail,
+    quality[detail].tris,
+  );
   if (!o.ok) throw new Problem(422, quad ? o.text : o.text.slice(0, 4096));
   let stats, parameters;
   try {
@@ -62,26 +84,88 @@ export async function evaluate(
     throw new Problem(422, (e as Error).message);
   }
   const units = unit.parse(o.text.match(/\bunit=(\w+)/)?.[1] ?? "m");
-  const metadata = { parameters, units, camera: draft.camera ?? null };
-  const findings = (await lint(s)).findings
+  const metadata: Metadata = {
+    parameters,
+    units,
+    camera: draft.camera ?? null,
+    detail,
+    kind,
+  };
+  const report = await lint(s);
+  metadata.inspection = {
+    parts: Object.fromEntries(
+      Object.entries(o.parts).map(
+        ([
+          name,
+          {
+            watertight,
+            faces,
+            volume,
+            size,
+            boundary_edges,
+            non_manifold_edges,
+          },
+        ]) => [
+          name,
+          {
+            watertight,
+            faces,
+            volume,
+            size,
+            boundary_edges,
+            non_manifold_edges,
+          },
+        ],
+      ),
+    ),
+    warnings: o.warnings,
+    report: {
+      findings: report.findings.map(({ part, message, severity }) => ({
+        part,
+        message,
+        severity,
+      })),
+    },
+  };
+  const findings = report.findings
     .slice(0, 24)
     .map((f) => f.code + " " + f.part + ": " + f.message);
-  const preview = await renderPng(s, {
-    view: "iso",
-    transparent: true,
-    size: 1024,
-  });
-  return {
-    script,
-    metadata,
-    stats,
-    glb: await exportScene(s, "glb"),
-    preview,
-    findings,
-    reviewImage: quad
-      ? await renderPng(s, { view: "quad", transparent: false, size: 1024 })
-      : undefined,
-  };
+  const validation = quad === "validate";
+  const reviewImage =
+    quad && !validation
+      ? await renderPng(s, {
+          part:
+            quad === "close"
+              ? Object.keys(o.parts).sort(
+                  (a, b) => o.parts[b].tris - o.parts[a].tris,
+                )[0]
+              : undefined,
+          view: quad === "close" ? "iso" : "quad",
+          size: quad === "close" ? 1280 : 640,
+          transparent: false,
+        })
+      : undefined;
+  const preview = validation
+    ? new Uint8Array()
+    : (reviewImage ??
+      (await renderPng(s, { view: "iso", transparent: true, size: 768 })));
+  const glb = validation ? new Uint8Array() : await exportScene(s, "glb");
+  let lod: Uint8Array | undefined;
+  if (!quad && detail !== "extreme" && stats.tris > 40000) {
+    await tx(s, "reset");
+    const light = await evalScript(
+      s,
+      script,
+      units,
+      "draft",
+      Math.floor(stats.tris * 0.78),
+    );
+    if (light.ok && summarize(light).tris < stats.tris) {
+      lod = await exportScene(s, "glb");
+      metadata.lod = true;
+    }
+  }
+  return { script, metadata, stats, glb, lod, preview, reviewImage, findings };
 }
 export type Context = { owner: string; projectId: string };
 type Stored = Omit<Version, "metadata" | "stats"> & {
@@ -93,7 +177,7 @@ export class Models {
   constructor(
     readonly db: DB,
     readonly pool: SessionPool,
-    c: Config,
+    private c: Config,
   ) {
     this.root = join(c.DATA_DIR, "assets");
     mkdirSync(this.root, { recursive: true, mode: 0o700 });
@@ -152,14 +236,106 @@ export class Models {
     if (!row) missing();
     return {
       ...row,
-      metadata: JSON.parse(row.metadata),
+      metadata: {
+        kind: "model",
+        detail: "standard",
+        ...JSON.parse(row.metadata),
+      },
       stats: JSON.parse(row.stats),
     };
   }
-  async evaluate(ctx: Context, draft: Draft, quad = false) {
-    return this.pool.use(ctx.owner + "/" + ctx.projectId, (s) =>
-      evaluate(s, draft, quad),
+  private recent = new Map<string, Model>();
+  private heavy = Promise.resolve();
+  checkLevel(level: Detail) {
+    if (levels.indexOf(level) > levels.indexOf(this.c.MAX_DETAIL))
+      throw new Problem(
+        422,
+        "Maximum detail is " + quality[this.c.MAX_DETAIL].label,
+      );
+  }
+  async worker<T>(
+    key: string,
+    level: Detail,
+    fn: (s: Session) => Promise<T>,
+    signal?: AbortSignal,
+  ) {
+    const execute = async (s: Session) => {
+      const stop = () => s.close(Error("Generation cancelled"));
+      signal?.addEventListener("abort", stop, { once: true });
+      try {
+        signal?.throwIfAborted();
+        return await fn(s);
+      } finally {
+        signal?.removeEventListener("abort", stop);
+      }
+    };
+    if (level === "standard" || level === "draft")
+      return this.pool.use(key, execute);
+    const job = this.heavy.then(async () => {
+      signal?.throwIfAborted();
+      if (process.memoryUsage.rss() > this.c.HEAVY_RSS_MIB * 1048576)
+        throw new Problem(503, "Memory pressure. Try again or lower detail.");
+      const s = await createSession({
+        detail: level,
+        timeoutMs: Math.max(
+          this.c.EVAL_TIMEOUT_MS,
+          quality[level].worker * 1000,
+        ),
+        maxOutputBytes: this.c.MAX_OUTPUT_BYTES,
+      });
+      try {
+        return await execute(s);
+      } finally {
+        s.close();
+      }
+    });
+    this.heavy = job.then(
+      () => undefined,
+      () => undefined,
     );
+    return job;
+  }
+  async evaluate(
+    ctx: Context & { signal?: AbortSignal },
+    draft: Draft,
+    quad: boolean | "validate" | "close" = false,
+  ) {
+    const detail = draft.detail ?? "standard";
+    this.checkLevel(detail);
+    ctx.signal?.throwIfAborted();
+    const key = createHash("sha256")
+      .update(
+        JSON.stringify([
+          ctx.owner,
+          ctx.projectId,
+          1,
+          draft.script,
+          detail,
+          draft.kind,
+          draft.units,
+          draft.camera,
+          quad,
+        ]),
+      )
+      .digest("hex");
+    const hit = this.recent.get(key);
+    if (hit) return { ...hit };
+    const result = await this.worker(
+      ctx.owner + "/" + ctx.projectId,
+      detail,
+      (s) => evaluate(s, draft, quad),
+      ctx.signal,
+    );
+    if (
+      result.glb.length + (result.lod?.length ?? 0) < 16000000 &&
+      result.preview.length < 3000000 &&
+      result.script.length < 100000
+    ) {
+      if (this.recent.size >= 4)
+        this.recent.delete(this.recent.keys().next().value!);
+      this.recent.set(key, { ...result });
+    }
+    return result;
   }
   assertHead(ctx: Context, parent: string | null) {
     if (this.project(ctx).head !== parent)
@@ -195,6 +371,7 @@ export class Models {
     };
     try {
       this.write(ctx, key, "glb", model.glb);
+      if (model.lod) this.write(ctx, key, "lod", model.lod);
       this.write(ctx, key, "png", model.preview);
       this.db.transaction(() => {
         this.assertHead(ctx, parent);
@@ -232,7 +409,7 @@ export class Models {
       })();
       return version;
     } catch (e) {
-      for (const ext of ["glb", "png"])
+      for (const ext of ["glb", "png", "lod"])
         rmSync(this.file(ctx, key, ext), { force: true });
       throw e;
     }
@@ -249,6 +426,9 @@ export class Models {
           null,
           {
             ...v,
+            lod: v.metadata.lod
+              ? readFileSync(this.file(ctx, v.id, "lod"))
+              : undefined,
             glb: readFileSync(this.file(ctx, v.id, "glb")),
             preview: readFileSync(this.file(ctx, v.id, "png")),
             findings: [],
@@ -263,6 +443,9 @@ export class Models {
       throw e;
     }
   }
+  geometry(ctx: Context, version: Version) {
+    return readFileSync(this.file(ctx, version.id, "glb"));
+  }
   propose(ctx: Context, parent: Version, m: Model, label: string) {
     this.assertHead(ctx, parent.id);
     const id = randomUUID();
@@ -273,6 +456,7 @@ export class Models {
       metadata: m.metadata,
       stats: m.stats,
       diff: scriptDiff(parent.script, m.script),
+      checks: m.checks ?? [],
       preview:
         "/api/projects/" + ctx.projectId + "/proposals/" + id + "/preview",
     };
@@ -324,8 +508,17 @@ export class Models {
       for (const row of rows)
         rmSync(this.file(row, row.id, slug.parse(row.format)), { force: true });
     }
-    for (const table of ["sessions", "tokens", "proposals", "jobs"])
+    for (const table of ["proposals", "jobs"])
       this.db.prepare("DELETE FROM " + table + " WHERE expires<=?").run(now);
+    this.db.prepare("DELETE FROM mcp_links WHERE expires<=?").run(now);
+    this.db
+      .prepare("DELETE FROM mcp_audit WHERE stamp<?")
+      .run(now - 90 * 86400000);
+    this.db
+      .prepare(
+        "DELETE FROM mcp_runs WHERE createdAt<? OR (operation='export' AND NOT EXISTS (SELECT 1 FROM jobs WHERE jobs.id=mcp_runs.id))",
+      )
+      .run(now - 7 * 86400000);
     this.db.prepare("DELETE FROM limits WHERE stamp<?").run(now - 3600000);
   }
   sweep() {

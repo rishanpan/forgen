@@ -1,0 +1,60 @@
+{
+  "id": "working-dog",
+  "title": "Standing dog with articulated legs",
+  "prompt": "Standing dog with articulated legs",
+  "category": "character",
+  "detail": "ultra",
+  "tags": [
+    "quadruped_dog",
+    "character",
+    "dog",
+    "canine"
+  ],
+  "notes": "Anatomical quadruped dog with breed-tuned ribcage depth, abdominal tuck, Z-angled hindlegs, sculpted muzzle and nose pad, selectable ears and tail carriage, claws, leather collar with brass buckle/tag, and optional chest harness with grab rail.",
+  "script": "dim0 = 0.58 # @param dim0 m 0.24..0.9 \"shoulder height\" step=0.01 group=\"Form\"\ndim1 = 1.18 # @param dim1 ratio 0.95..1.45 \"body length ratio\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.85..1.25 \"chest depth ratio\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nquadruped_dog(shoulder_height=dim0,body_length_ratio=dim1,chest_depth_ratio=dim2)",
+  "parameters": [
+    {
+      "name": "dim0",
+      "value": 0.58,
+      "unit": "m",
+      "min": 0.24,
+      "max": 0.9,
+      "step": 0.01,
+      "label": "shoulder height",
+      "group": "Form"
+    },
+    {
+      "name": "dim1",
+      "value": 1.18,
+      "unit": "ratio",
+      "min": 0.95,
+      "max": 1.45,
+      "step": 0.01,
+      "label": "body length ratio",
+      "group": "Form"
+    },
+    {
+      "name": "dim2",
+      "value": 1,
+      "unit": "ratio",
+      "min": 0.85,
+      "max": 1.25,
+      "step": 0.01,
+      "label": "chest depth ratio",
+      "group": "Form"
+    }
+  ],
+  "preview": "previews/working-dog.png",
+  "stats": {
+    "faces": 115314,
+    "tris": 115646,
+    "watertight": false,
+    "size": [
+      1.2246410904419422,
+      0.3144986562511325,
+      0.7561002258384787
+    ],
+    "parts": 3
+  },
+  "units": "m"
+}

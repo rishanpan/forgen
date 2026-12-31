@@ -1,0 +1,467 @@
+/* Forgen Render Panel — strictly follows BRAND.md tokens (no gradients, no blur). */
+:root {
+  --fg-ink-950: #0c0d0c;
+  --fg-ink-900: #121311;
+  --fg-ink-850: #181a17;
+  --fg-ink-800: #1f221e;
+  --fg-line: #2a2d28;
+  --fg-line-strong: #3a3e37;
+  --fg-paper: #f2f0e9;
+  --fg-paper-dim: #b9b8ae;
+  --fg-muted: #85867c;
+  --fg-clay: #e0874f;
+  --fg-clay-hover: #ee9a64;
+  --fg-moss: #8fb573;
+  --fg-amber: #e2b04a;
+  --fg-rust: #d9584a;
+}
+
+.fg-render-anchor {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: "Geist Variable", "Geist", Inter, system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--fg-paper);
+  pointer-events: none;
+}
+
+.fg-render-anchor > * {
+  pointer-events: auto;
+}
+
+.fg-render-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-900);
+  color: var(--fg-paper);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fg-render-toggle:hover {
+  border-color: var(--fg-line-strong);
+  background: var(--fg-ink-850);
+}
+
+.fg-render-toggle[aria-expanded="true"] {
+  border-color: var(--fg-clay);
+}
+
+.fg-render-toggle:focus-visible,
+.fg-render-panel button:focus-visible,
+.fg-render-panel input:focus-visible,
+.fg-render-panel select:focus-visible {
+  outline: 2px solid var(--fg-clay);
+  outline-offset: 1px;
+}
+
+.fg-render-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fg-moss);
+}
+
+.fg-render-dot.warn {
+  background: var(--fg-amber);
+}
+
+.fg-render-panel {
+  width: 312px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  border-radius: 9px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-900);
+  color: var(--fg-paper);
+  display: flex;
+  flex-direction: column;
+}
+
+.fg-render-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fg-line);
+}
+
+.fg-render-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fg-render-fps {
+  font-family: "Geist Mono Variable", "Geist Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--fg-paper-dim);
+}
+
+.fg-render-section {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fg-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fg-render-section:last-child {
+  border-bottom: 0;
+}
+
+.fg-render-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fg-render-seg {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-950);
+}
+
+.fg-render-seg.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fg-render-seg.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fg-render-seg button {
+  height: 25px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-paper-dim);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fg-render-seg button:hover {
+  background: var(--fg-ink-800);
+  color: var(--fg-paper);
+}
+
+.fg-render-seg button[aria-pressed="true"] {
+  background: var(--fg-clay);
+  color: var(--fg-ink-950);
+}
+
+.fg-render-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fg-render-label {
+  font-size: 12px;
+  color: var(--fg-paper-dim);
+}
+
+.fg-render-mono {
+  font-family: "Geist Mono Variable", "Geist Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--fg-paper);
+}
+
+.fg-render-slider {
+  width: 100%;
+  accent-color: var(--fg-clay);
+  height: 4px;
+  cursor: pointer;
+}
+
+.fg-render-input,
+.fg-render-select {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-850);
+  color: var(--fg-paper);
+  font-size: 12px;
+}
+
+.fg-render-input:focus,
+.fg-render-select:focus {
+  border-color: var(--fg-line-strong);
+}
+
+.fg-render-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fg-render-layer-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.fg-render-layer-row:hover {
+  background: var(--fg-ink-800);
+}
+
+.fg-render-layer-name {
+  font-size: 12px;
+  color: var(--fg-paper);
+  text-align: left;
+}
+
+.fg-render-layer-name.muted {
+  color: var(--fg-muted);
+}
+
+.fg-render-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-850);
+  color: var(--fg-paper-dim);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.fg-render-chip-btn:hover {
+  border-color: var(--fg-line-strong);
+  color: var(--fg-paper);
+}
+
+.fg-render-chip-btn[aria-pressed="true"] {
+  border-color: var(--fg-clay);
+  color: var(--fg-clay);
+}
+
+.fg-render-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.fg-render-swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-850);
+  color: var(--fg-paper-dim);
+  font-size: 11px;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+}
+
+.fg-render-swatch:hover {
+  border-color: var(--fg-line-strong);
+  background: var(--fg-ink-800);
+  color: var(--fg-paper);
+}
+
+.fg-render-swatch[aria-pressed="true"] {
+  border-color: var(--fg-clay);
+  color: var(--fg-paper);
+}
+
+.fg-render-swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fg-render-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--fg-clay);
+  color: var(--fg-ink-950);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fg-render-primary:hover:not(:disabled) {
+  background: var(--fg-clay-hover);
+}
+
+.fg-render-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fg-render-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-850);
+  color: var(--fg-paper);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fg-render-secondary:hover:not(:disabled) {
+  border-color: var(--fg-line-strong);
+  background: var(--fg-ink-800);
+}
+
+.fg-render-secondary.danger {
+  border-color: var(--fg-rust);
+  color: var(--fg-rust);
+}
+
+.fg-render-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--fg-ink-950);
+  border: 1px solid var(--fg-line);
+  overflow: hidden;
+}
+
+.fg-render-progress-fill {
+  height: 100%;
+  background: var(--fg-clay);
+  transition: width 120ms linear;
+}
+
+.fg-render-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--fg-amber);
+  background: var(--fg-ink-850);
+  color: var(--fg-amber);
+  font-size: 11px;
+}
+
+.fg-render-error {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--fg-rust);
+  background: var(--fg-ink-850);
+  color: var(--fg-rust);
+  font-size: 11px;
+}
+
+.fg-render-status {
+  font-size: 11px;
+  color: var(--fg-paper-dim);
+}
+
+.fg-render-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.fg-render-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--fg-line);
+  background: var(--fg-ink-850);
+  color: var(--fg-paper-dim);
+  font-family: "Geist Mono Variable", "Geist Mono", monospace;
+  font-size: 10px;
+}
+
+.fg-render-badge.ok {
+  border-color: var(--fg-moss);
+  color: var(--fg-moss);
+}
+
+.fg-render-badge.warn {
+  border-color: var(--fg-amber);
+  color: var(--fg-amber);
+}
+
+/* Phones and tablets show the Scene/Parameters buttons at the top of the viewport. */
+@media (max-width: 1020px) {
+  .fg-render-anchor {
+    top: 118px;
+    bottom: 12px;
+  }
+}
+
+.viewport .fg-render-anchor {
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+}
+.viewport .fg-render-panel {
+  width: min(312px, 100%);
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.viewport .fg-render-panel > * {
+  flex-shrink: 0;
+}
+.side-inspector .fg-render-anchor,
+.side-tree .fg-render-anchor {
+  visibility: hidden;
+}
+@media (min-width: 1021px) {
+  .viewport .fg-render-anchor {
+    visibility: visible;
+  }
+}

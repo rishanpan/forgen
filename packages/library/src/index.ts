@@ -1,3 +1,4 @@
+import { levels, type Detail } from "../../shared/src/detail";
 import type Database from "better-sqlite3";
 import { nativeStore, type Store } from "./database";
 import { readFileSync } from "node:fs";
@@ -18,12 +19,15 @@ const keywords: Record<Category, string> = {
   enclosure: "enclosure case housing pcb electronics controller junction",
   landscape:
     "terrain landscape mountain lake ridge island cliff dune beach forest valley shore hills",
-  vehicle: "car vehicle truck boat bus drone ship plane wheelbase",
+  vehicle:
+    "car vehicle truck corvette stingray c8 sports coupe pickup boat bus drone ship plane wheelbase",
   interior: "interior room kitchen gallery loft bedroom apartment",
   architecture:
     "architecture building house bridge pavilion lighthouse cabin roof temple",
   furniture:
     "furniture chair seat bench table shelf cabinet bookcase desk sofa",
+  nature: "pine birch tree bush flowers grass plant foliage",
+  character: "creature humanoid character fox dragon bear explorer",
   assembly: "assembly hinge press actuator caster joint piston",
   mechanical:
     "mechanical flange rotor bearing mount bolt shaft bracket plate nut pulley pipe motor spacer bushing screw heatsink",
@@ -65,7 +69,7 @@ export class Library {
       for (const e of list) {
         if (
           e.preview !== "previews/" + e.id + ".png" ||
-          !e.stats.watertight ||
+          (!e.stats.watertight && !(e.stats.tris > 0 && /\b(?:quadruped_dog|quadruped_horse|humanoid_base|mannequin|bird|rock|boulder_cluster|cliff_face)\s*\(|load\(\s*"forgen_/.test(e.script))) ||
           this.entries.has(e.id)
         )
           throw Error("Invalid reference index");
@@ -74,7 +78,12 @@ export class Library {
       }
     })();
   }
-  retrieve(query: string, filter?: Category, k = 5) {
+  retrieve(
+    query: string,
+    filter?: Category,
+    k = 5,
+    detail: Detail = "standard",
+  ) {
     const tokens = words(query).filter((w) => w.length > 1);
     const preferred = filter ?? detectCategory(query);
     const where = filter ? " AND category=?" : "";
@@ -95,7 +104,14 @@ export class Library {
       .filter((e) => !filter || e.category === filter)
       .map((e) => ({
         e,
-        score: (scores.get(e.id) ?? 0) + (preferred === e.category ? 5 : 0),
+        score:
+          (levels.indexOf(detail) >= 2 &&
+          levels.indexOf(e.detail) >= 2 &&
+          (scores.has(e.id) || e.category === preferred)
+            ? 8
+            : 0) +
+          (scores.get(e.id) ?? 0) +
+          (preferred === e.category ? 5 : 0),
       }))
       .sort((a, b) => b.score - a.score || a.e.id.localeCompare(b.e.id))
       .slice(0, Math.max(0, Math.min(100, k)))
@@ -105,9 +121,9 @@ export class Library {
 export async function verifyEntry(s: Session, data: unknown) {
   const item = source.parse(data);
   await tx(s, "reset");
-  const result = await evalScript(s, item.script);
+  const result = await evalScript(s, item.script, undefined, item.detail);
   const stats = summarize(result);
-  const png = await renderPng(s, { view: "iso", size: 640 });
+  const png = await renderPng(s, { view: "iso", size: 640, transparent: true });
   const verified = entry.parse({
     ...item,
     stats,

@@ -3,6 +3,7 @@
   "title": "Crank wheel",
   "prompt": "Make an eccentric crank drive with an offset pin.",
   "category": "gear-mechanism",
+  "detail": "standard",
   "tags": [
     "crank",
     "linkage",

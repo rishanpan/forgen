@@ -3,6 +3,7 @@
   "title": "Reduction pair",
   "prompt": "Two meshing spur gears with visible axle ends.",
   "category": "gear-mechanism",
+  "detail": "standard",
   "tags": [
     "transmission",
     "pair",

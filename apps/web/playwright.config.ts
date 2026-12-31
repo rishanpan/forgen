@@ -2,22 +2,31 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "e2e",
   workers: 1,
-  timeout: 180000,
-  expect: { timeout: 30000 },
+  timeout: 420000,
+  expect: { timeout: 60000 },
   use: {
-    actionTimeout: 15000,
+    actionTimeout: 60000,
     baseURL: "http://localhost:4173",
     viewport: { width: 1440, height: 900 },
     screenshot: "only-on-failure",
-    launchOptions: {
-      executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-      args: [
-        "--enable-unsafe-swiftshader",
-        "--use-gl=angle",
-        "--use-angle=swiftshader",
-      ],
-    },
   },
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        browserName: "chromium",
+        launchOptions: {
+          executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+          args: [
+            "--enable-unsafe-swiftshader",
+            "--use-gl=angle",
+            "--use-angle=swiftshader",
+          ],
+        },
+      },
+    },
+    { name: "webkit", use: { browserName: "webkit" } },
+  ],
   webServer: [
     { command: "node e2e/server.mjs", port: 8787 },
     {

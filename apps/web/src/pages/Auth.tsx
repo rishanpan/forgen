@@ -1,209 +1,87 @@
-import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router";
-import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
-import { api, client, session, pending, createProject } from "@/lib/api";
-import { Button, Failure } from "@/components/ui";
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { Brand } from "@/components/Shell";
-const titles = {
-  signup: "Create your account",
-  signin: "Welcome back",
-  forgot: "Reset your password",
-  reset: "Set a new password",
-  verify: "Verify your email",
-};
-type Mode = keyof typeof titles;
-export function PasswordField({
-  name = "password",
-  label = "Password",
-  current = false,
-}: {
-  name?: string;
-  label?: string;
-  current?: boolean;
-}) {
-  const [visible, set] = useState(false);
-  return (
-    <div className="field">
-      <label htmlFor={name}>{label}</label>
-      <div className="password">
-        <input
-          id={name}
-          type={visible ? "text" : "password"}
-          name={name}
-          autoComplete={current ? "current-password" : "new-password"}
-          required
-          minLength={12}
-          maxLength={128}
-        />
-        <button
-          type="button"
-          className="icon"
-          aria-label={(visible ? "Hide " : "Show ") + label.toLowerCase()}
-          onClick={() => set(!visible)}
-        >
-          {visible ? <EyeOff /> : <Eye />}
-        </button>
-      </div>
-      {!current && <small>Use at least 12 characters.</small>}
-    </div>
-  );
+import { Failure, Loading } from "@/components/ui";
+import { IdentityScreen } from "@/lib/identity";
+import { useSession, type Mode } from "@/lib/session";
+import { pending, createProject } from "@/lib/api";
+
+function finishPath() {
+  const path = sessionStorage.getItem("forgen.return") || "";
+  return /^(?:\/app(?:\/p\/[\w-]+)?|\/settings|\/library|\/)(?:[?#].*)?$/.test(
+    path,
+  )
+    ? path
+    : "/app";
 }
 export default function Auth({ mode }: { mode: Mode }) {
-  const navigate = useNavigate(),
-    location = useLocation();
-  const linkMode = mode === "verify" || mode === "reset";
-  const [token] = useState(() =>
-    new URLSearchParams(location.hash.slice(1)).get("token"),
-  );
-  const [notice, setNotice] = useState("");
-  const [address, setAddress] = useState("");
-  const [signed, setSigned] = useState(false);
-  const submit = useMutation({
-    mutationFn: async (data: Record<string, string>) => {
-      if (linkMode && !token)
-        throw Error("This link is incomplete. Request a new email.");
-      if (signed || mode === "signin" || mode === "signup") {
-        if (!signed) {
-          const auth = await api<{ verificationRequired?: boolean }>(
-            "/api/auth/" + (mode === "signup" ? "register" : "login"),
-            data,
-          );
-          if (auth.verificationRequired) {
-            setNotice(
-              "Check your email to verify your account before signing in.",
-            );
-            return;
-          }
-          const user = await session();
-          if (!user)
-            throw Error(
-              "Your browser blocked the session cookie. Allow cookies for this site and sign in.",
-            );
-          client.clear();
-          client.setQueryData(["session"], user);
-          setSigned(true);
-        }
-        const start = pending();
-        if (start) {
-          const id = await createProject(start);
-          sessionStorage.removeItem("forgen.start");
-          navigate("/app/p/" + id, { replace: true });
-        } else
-          navigate(
-            location.state?.from?.startsWith("/app")
-              ? location.state.from
-              : "/app",
-            { replace: true },
-          );
-        return;
-      }
-      await api("/api/auth/" + mode, linkMode ? { ...data, token } : data);
-      if (linkMode) history.replaceState(null, "", location.pathname);
-      setNotice(
-        mode === "forgot"
-          ? "If the address is registered, a reset link is on its way."
-          : mode === "verify"
-            ? "Your email is verified. You can sign in now."
-            : "Your password has been changed. Sign in again.",
-      );
-    },
-  });
-  const resend = useMutation({
-    mutationFn: () => api("/api/auth/resend", { email: address }),
-    onSuccess: () => setNotice("Check your email for a new verification link."),
-  });
+  const session = useSession(),
+    location = useLocation(),
+    navigate = useNavigate();
+  const [error, setError] = useState<unknown>(),
+    running = useRef(false);
+  useEffect(() => {
+    if (location.state?.from)
+      sessionStorage.setItem("forgen.return", location.state.from);
+  }, [location.state]);
+  useEffect(() => {
+    if (
+      session.isPending ||
+      !session.data ||
+      running.current ||
+      error ||
+      mode !== "complete"
+    )
+      return;
+    running.current = true;
+    async function resume() {
+      const start = pending();
+      const target = start
+        ? "/app/p/" + (await createProject(start))
+        : finishPath();
+      sessionStorage.removeItem("forgen.start");
+      sessionStorage.removeItem("forgen.return");
+      navigate(target, { replace: true });
+    }
+    void resume().catch((e) => {
+      running.current = false;
+      setError(e);
+    });
+  }, [session.data, session.isPending, error, mode, navigate]);
+  if (
+    !session.isPending &&
+    session.data &&
+    (mode === "signin" || mode === "signup")
+  )
+    return <Navigate replace to="/auth/complete" />;
+  if (
+    session.configured &&
+    !session.isPending &&
+    !session.data &&
+    mode === "complete"
+  )
+    return <Navigate replace to="/signin" />;
   return (
     <main className="auth">
       <Brand />
       <section>
-        <h1>{titles[mode]}</h1>
-        {notice ? (
+        {!session.configured ? (
           <>
-            <p role="status">{notice}</p>
-            <Link to="/signin" className="btn primary">
-              Sign in
-              <ArrowRight />
+            <h1>Sign-in is unavailable</h1>
+            <p role="alert">
+              Set <code>VITE_CLERK_PUBLISHABLE_KEY</code> and rebuild or
+              configure the site to enable sign-in.
+            </p>
+            <Link className="link" to="/library">
+              Browse the library
             </Link>
           </>
+        ) : error ? (
+          <Failure error={error} retry={() => setError(undefined)} />
+        ) : session.isPending || (session.data && mode !== "callback") ? (
+          <Loading label="Opening workspace" />
         ) : (
-          <form
-            className="stack"
-            onSubmit={(e) => {
-              e.preventDefault();
-              submit.mutate(
-                Object.fromEntries(new FormData(e.currentTarget)) as Record<
-                  string,
-                  string
-                >,
-              );
-            }}
-          >
-            {!linkMode && !signed && (
-              <label>
-                Email address
-                <input
-                  autoComplete="email"
-                  type="email"
-                  name="email"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  maxLength={254}
-                  required
-                />
-              </label>
-            )}
-            {mode !== "verify" && mode !== "forgot" && !signed && (
-              <PasswordField current={mode === "signin"} />
-            )}
-            {mode === "signin" && (
-              <Link to="/forgot" className="link">
-                Forgot password?
-              </Link>
-            )}
-            {submit.error && <Failure error={submit.error} />}
-            {submit.error?.message.includes("Verify") && (
-              <Button
-                busy={resend.isPending}
-                variant="secondary"
-                onClick={() => resend.mutate()}
-              >
-                Resend verification
-              </Button>
-            )}
-            {resend.error && <Failure error={resend.error} />}
-            <Button type="submit" busy={submit.isPending}>
-              {signed
-                ? "Retry project creation"
-                : {
-                    signin: "Sign in",
-                    signup: "Create account",
-                    forgot: "Send reset link",
-                    reset: "Save password",
-                    verify: "Verify email",
-                  }[mode]}
-              <ArrowRight />
-            </Button>
-            {mode === "signup" ? (
-              <p>
-                Already registered?{" "}
-                <Link to="/signin" className="link">
-                  Sign in
-                </Link>
-              </p>
-            ) : mode === "signin" ? (
-              <p>
-                New to Forgen?{" "}
-                <Link to="/signup" className="link">
-                  Create account
-                </Link>
-              </p>
-            ) : (
-              <Link to="/signin" className="link">
-                Back to sign in
-              </Link>
-            )}
-          </form>
+          <IdentityScreen mode={mode} />
         )}
       </section>
     </main>

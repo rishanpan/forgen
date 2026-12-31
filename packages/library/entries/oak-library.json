@@ -1,0 +1,61 @@
+{
+  "id": "oak-library",
+  "title": "Oak reading room",
+  "prompt": "A reading room with an oak bookcase, teal rug, sofa and coffee table.",
+  "category": "interior",
+  "detail": "high",
+  "tags": [
+    "room",
+    "sofa",
+    "shelf",
+    "reading",
+    "lamp"
+  ],
+  "notes": "A reading room with an oak bookcase, teal rug, sofa and coffee table. Keep the material boundaries and named assemblies independently editable.",
+  "script": "width = 7 # @param width m 6..12 \"Room width\" step=0.1 group=\"Layout\"\ndepth = 5 # @param depth m 5..10 \"Room depth\" step=0.1 group=\"Layout\"\nrise = 3 # @param rise m 2.8..4 \"Ceiling height\" step=0.1 group=\"Layout\"\nunits(\"m\")\nfloor = ground_slab(width,depth,0.15) | mat(\"limestone\",color=(0.72,0.68,0.57))\nrear = open_wall(width,0.14,rise,2.2,1.45,0.9) | move(0,depth/2,0) | color(0.85,0.82,0.74)\nsash = window_frame(2.2,0.16,1.45) | move(0,depth/2,0.9) | color(0.25,0.28,0.27)\nglass = box(2.12,0.02,1.37) | move(0,depth/2,1.62) | mat(\"glazing\",color=(0.6,0.79,0.86),alpha=0.36)\nside = open_wall(depth,0.14,rise,1,2.2) | rot(0,0,90) | move(-width/2,0,0) | color(0.72,0.68,0.6)\nentry = door(0.98,0.08,2.18) | rot(0,0,90) | move(-width/2,0,0) | color(0.36,0.2,0.12)\nrunner = rug(3.4,2.65,0.018) | move(0,-0.4,0) | color(0.27,0.43,0.43)\nlight = lamp(0.26,1.65) | move(-2.3,1.6,0) | color(0.92,0.66,0.34)\nfern = plant(0.28,1.15) | move(2.4,1.9,0) | color(0.25,0.42,0.23)\n\nlounge = sofa(2.3,0.96,0.85) | move(0,0.8,0.018) | color(0.74,0.4,0.23)\ndesk = table(1.5,0.76,0.48) | move(0,-0.62,0.018) | color(0.47,0.28,0.17)\nbookcase = shelves(2,0.4,2.2) | rot(0,0,-90) | move(2.55,-0.3,0) | color(0.42,0.22,0.12)\n_book = box(0.27,0.064,0.32,z0=0) | bevel(all,0.01,detail) | color(0.51,0.19,0.11)\ninst(_book,at=[(2.55,i*0.086-1.1,0.127+j*0.4972) for i in range(15) for j in range(4)],name=\"books\")\n_cup = pipe(0.046,0.039,0.09,z0=0) | color(0.82,0.81,0.73)\nprops(_cup,4,0,-0.62,1.38,0.68,0.08,0.498,15)",
+  "parameters": [
+    {
+      "name": "width",
+      "value": 7,
+      "unit": "m",
+      "min": 6,
+      "max": 12,
+      "step": 0.1,
+      "label": "Room width",
+      "group": "Layout"
+    },
+    {
+      "name": "depth",
+      "value": 5,
+      "unit": "m",
+      "min": 5,
+      "max": 10,
+      "step": 0.1,
+      "label": "Room depth",
+      "group": "Layout"
+    },
+    {
+      "name": "rise",
+      "value": 3,
+      "unit": "m",
+      "min": 2.8,
+      "max": 4,
+      "step": 0.1,
+      "label": "Ceiling height",
+      "group": "Layout"
+    }
+  ],
+  "preview": "previews/oak-library.png",
+  "stats": {
+    "faces": 4134,
+    "tris": 15754,
+    "watertight": true,
+    "size": [
+      7.07,
+      5.08,
+      3.15
+    ],
+    "parts": 12
+  },
+  "units": "m"
+}

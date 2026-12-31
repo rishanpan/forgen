@@ -3,6 +3,7 @@
   "title": "Pedestal table",
   "prompt": "A circular cafe table with a flared foot.",
   "category": "furniture",
+  "detail": "standard",
   "tags": [
     "table",
     "cafe",
