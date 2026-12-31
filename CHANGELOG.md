@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.3 — 2026-12-31
+
+### Fixed
+- Declared `KHR_texture_transform` on exported bundled models when their materials use it, which removes the white speckles on the coupe roof while keeping the original normal map.
+- Kept the scanned materials of the canyon talus boulders and fighter jets in `canyon_flight`, which previously exported as flat grey.
+
+### Changed
+- Rebuilt the `canyon_flight` walls with irregular benches, vertical spurs and gullies, occasional overhangs, a talus apron and a broken plateau top, keeping each wall a closed solid.
+- Canyon walls now export with triplanar-projected Poly Haven CC0 sandstone PBR maps (albedo, normal, occlusion/roughness); upward-facing plateau faces use a sandstone ground texture.
+- Rebuilt the canyon river as a closed water body that follows the meander, with a gently rippled surface and a river-water material with ripple normals.
+- Updated the `sunset-run` library entry and preview.
+
 ## 0.2.2 — 2026-12-31
 
 ### Added

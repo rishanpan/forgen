@@ -61,3 +61,10 @@ visual reference for rock quality.
 | `vehicle(style="sedan")` | Mint Black Sedan Car | https://mint.gg/free-3d-models/black-sedan-car | **CC0 1.0 Universal** | Bundled as `forgen_car_sedan.glb.gz` with 1K PBR diffuse, ORM, and normal maps. |
 | `vehicle(style="suv"|"truck"|"pickup")` | Mint Silver Crossover SUV | https://mint.gg/free-3d-models/silver-crossover-suv | **CC0 1.0 Universal** | Bundled as `forgen_car_suv.glb.gz` with 1K PBR diffuse, ORM, and normal maps. |
 | `canyon_flight` | Mint Modern Fighter Jet | https://mint.gg/free-3d-models/modern-fighter-jet | **CC0 1.0 Universal** | Bundled as `forgen_fighter_jet.glb.gz` with 1K PBR diffuse, ORM, and normal maps. |
+
+### Canyon sandstone textures (v0.2.3)
+
+| Forgen Template(s) | Asset Name | Source URL | License | Notes / Disclosures |
+|---|---|---|---|---|
+| `canyon_flight` walls | Poly Haven `cliff_side` (diffuse, normal, roughness) | https://polyhaven.com/a/cliff_side | **CC0 1.0 Universal** | Triplanar-projected onto the canyon cliff faces on export. |
+| `canyon_flight` plateau tops | Poly Haven `sandstone_cracks` (diffuse, normal, roughness) | https://polyhaven.com/a/sandstone_cracks | **CC0 1.0 Universal** | Applied to upward-facing plateau faces; tone matched to `cliff_side`. |

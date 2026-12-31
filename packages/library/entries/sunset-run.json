@@ -45,13 +45,13 @@
   ],
   "preview": "previews/sunset-run.png",
   "stats": {
-    "faces": 404158,
-    "tris": 405572,
+    "faces": 410657,
+    "tris": 418828,
     "watertight": false,
     "size": [
       92,
       108,
-      37.46417
+      39.29562
     ],
     "parts": 15
   },

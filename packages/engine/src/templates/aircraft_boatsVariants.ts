@@ -331,44 +331,112 @@ export const aircraftBoatsVariants = [
         }
       }
 
-      // River water surface + sandy riverbed floor
-      k.box("river_water", "water", [88, 108, 1.4], [0, 0, -0.7], 0.05);
-
-      // Continuous sculpted red-sandstone canyon walls lofted longitudinally along Y
-      // with S-curve river meander, sedimentary strata terraces, gullies and talus aprons
-      const slices = 18 + k.q * 8;
+      // River: shallow closed water body following the meander, with a gently
+      // rippled surface. The export pass gives it a river-water material.
       const canyonLen = 104;
       const meanderAt = (y: number) =>
         5.2 * Math.sin((y / canyonLen) * Math.PI * 1.85 + p.seed * 0.17) +
         2.1 * Math.cos((y / canyonLen) * Math.PI * 3.1);
+      {
+        const waterSlices = 30 + k.q * 6;
+        const across = 9;
+        const rows = Array.from({ length: waterSlices }, (_, i) => {
+          const y = -54 + (108 * i) / (waterSlices - 1);
+          const m = meanderAt(y);
+          const top: Vec2[] = [];
+          for (let a = 0; a < across; a++) {
+            const f = a / (across - 1);
+            const x = m - 27 + f * 54;
+            const ripple =
+              0.045 * Math.sin(y * 0.9 + x * 0.35 + p.seed) +
+              0.03 * Math.sin(x * 1.1 - y * 0.45) +
+              0.02 * fbm3(x * 0.3, y * 0.3, 2.0, 3, p.seed + 5);
+            top.push([x, -0.02 + ripple]);
+          }
+          const pts: Vec2[] = [
+            [m - 27, -1.4],
+            [m + 27, -1.4],
+            ...top.reverse(),
+          ];
+          return { pos: y, profile: pts };
+        });
+        k.part("river_water", "water", loftRaw(rows, "y", { smoothAngle: 50 }));
+      }
+
+      // Sandstone canyon walls lofted longitudinally along Y: stepped
+      // sedimentary strata with ledges and occasional overhangs, eroded
+      // gullies, a talus apron at the base and a closed outer shell.
+      const slices = 44 + k.q * 14;
 
       for (const s of [-1, 1]) {
         const sideTag = s < 0 ? "west" : "east";
+        const seedSide = p.seed + (s > 0 ? 19 : 3);
         const rows = Array.from({ length: slices }, (_, i) => {
           const u = i / (slices - 1);
           const y = -canyonLen / 2 + u * canyonLen;
           const m = meanderAt(y);
-          const gully = fbm3(s * 1.7, y * 0.048, 0.5, 4, p.seed + (s > 0 ? 19 : 3));
+          const gully = fbm3(s * 1.7, y * 0.048, 0.5, 4, seedSide);
           const rimH = 26 + 11 * Math.max(0, 0.5 + 0.5 * gully) + 3.5 * Math.sin(u * Math.PI);
           const innerEdge = m + s * (16.5 + 4.8 * gully);
           const outerEdge = s * 46;
-          // Closed cross-section in XZ plane: inner talus -> terraced sandstone cliffs -> rim -> outer plateau -> base
           const pts: Vec2[] = [];
-          const steps = 11;
-          for (let j = 0; j <= steps; j++) {
-            const t = j / steps; // 0 = river talus, 1 = canyon rim
-            // Sedimentary strata ledges via stepped cosine + fBm erosion
-            const strata = 0.85 * Math.sin(t * Math.PI * 7.5 + gully * 2.1);
-            const erosion = 2.6 * fbm3(t * 2.4, y * 0.065, s * 3.1, 3, p.seed + 71);
-            // Concave talus at bottom (t < 0.25), steep stepped cliff wall (0.25..0.88), rounded rim
-            const retreat = t < 0.25
-              ? t * 18.0
-              : 4.5 + Math.pow((t - 0.25) / 0.75, 1.35) * 14.0 + strata + erosion;
-            const x = innerEdge + s * retreat;
-            const z = -1.6 + t * rimH + (t > 0.15 && t < 0.9 ? 0.55 * Math.sin(t * Math.PI * 8) : 0);
-            pts.push([x, z]);
+          // Talus apron foot, slightly buried in the riverbed.
+          pts.push([innerEdge - s * 1.2, -1.6]);
+          const apronSteps = 5;
+          for (let a = 1; a <= apronSteps; a++) {
+            const t = 0.16 * (a / apronSteps);
+            const rough = 0.45 * fbm3(t * 6, y * 0.11, s * 2.2, 3, seedSide + 9);
+            pts.push([innerEdge + s * ((t / 0.16) * 4.6 + rough), -1.6 + t * rimH]);
           }
-          // Rim plateau to outer edge and down to solid base
+          // Cliff face: a few irregular benches separated by steep faces,
+          // vertical spurs and gullies, and noise-displaced rock.
+          const benchCount = 3;
+          const benchAt = [0, 1, 2].map(
+            (bi) =>
+              0.3 +
+              bi * 0.21 +
+              0.07 * fbm3(bi * 3.7, y * 0.028, s * 1.9, 2, seedSide + 41) +
+              0.05 * Math.sin(y * 0.09 + bi * 2.1 + s),
+          );
+          const faceSteps = 30;
+          for (let j = 1; j <= faceSteps; j++) {
+            const t = 0.16 + (0.97 - 0.16) * (j / faceSteps);
+            let retreat = 4.6 + Math.pow((t - 0.16) / 0.81, 1.15) * 11.5;
+            for (let bi = 0; bi < benchCount; bi++) {
+              // Each bench is a short steep riser with a narrow shelf below it;
+              // its strength varies along the canyon and can vanish entirely.
+              const strength = Math.max(
+                0,
+                0.55 + 1.3 * fbm3(bi * 2.9, y * 0.04, s * 5.0, 3, seedSide + 23),
+              );
+              const d = (t - benchAt[bi]) / 0.035;
+              const riser = 1 / (1 + Math.exp(-d * 2.2));
+              retreat += strength * 1.9 * riser;
+            }
+            const spur =
+              2.3 * fbm3(y * 0.06, t * 1.3, s * 7.0, 3, seedSide + 131) +
+              1.0 * fbm3(y * 0.17, t * 3.2, s * 2.0, 3, seedSide + 137);
+            const erosion =
+              0.9 * fbm3(t * 6.0, y * 0.1, s * 3.1, 4, seedSide + 71) +
+              0.45 * fbm3(t * 15.0, y * 0.3, s * 1.3, 2, seedSide + 97);
+            // Occasional overhang where a harder cap projects over the face.
+            const overhang =
+              1.1 * Math.max(0, fbm3(y * 0.05, t * 2.4, s * 4.4, 2, seedSide + 83) - 0.15);
+            retreat += spur + erosion - overhang;
+            pts.push([innerEdge + s * retreat, -1.6 + t * rimH]);
+          }
+          // Rounded rim, outer plateau, and closed base.
+          const rimX = pts[pts.length - 1][0];
+          pts.push([rimX + s * 1.6, rimH + 0.6]);
+          // Broken plateau top instead of a flat table.
+          for (let q = 1; q <= 4; q++) {
+            const f = q / 5;
+            const px = rimX + s * 1.6 + (outerEdge - rimX - s * 1.6) * f;
+            const pz =
+              rimH + 0.6 + (rimH * 0.94 + 2.0 * gully - rimH - 0.6) * f +
+              1.1 * fbm3(px * 0.08, y * 0.07, s * 8.0, 3, seedSide + 151);
+            pts.push([px, pz]);
+          }
           pts.push([outerEdge, rimH * 0.94 + 2.0 * gully]);
           pts.push([outerEdge, -1.6]);
           if (s < 0) pts.reverse();
@@ -377,7 +445,7 @@ export const aircraftBoatsVariants = [
         k.part(
           "canyon_wall_" + sideTag,
           s < 0 ? "terracotta" : "brick",
-          loftRaw(rows, "y", { smoothAngle: 28 }),
+          loftRaw(rows, "y", { count: rows[0].profile.length, smoothAngle: 34 }),
         );
 
         // Photoscanned Poly Haven CC0 talus boulders along the waterline

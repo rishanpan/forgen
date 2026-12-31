@@ -18,6 +18,7 @@ import {
   acceptBundledSolids,
   restoreBundledMaterials,
 } from "./bundled_assets";
+import { applyCanyonMaterials, canyonTextures } from "./canyon_materials";
 import { prepareSimplifier } from "./bundled_lod";
 import { renderGlbToPng } from "./glb_preview";
 export interface Request {
@@ -72,6 +73,7 @@ export type Observation = ReturnType<typeof observation>;
 export async function runtime(wasm: URL) {
   const engine = await loadSculta(wasm);
   const bundled = await bundledAssets();
+  const canyonTex = await canyonTextures();
   await prepareSimplifier();
   let s: ScultaSession = engine.createSession();
   registerBundledAssets(s, bundled);
@@ -242,7 +244,10 @@ export async function runtime(wasm: URL) {
             const rawGlb = opts.part
               ? s.exportBytes("glb", opts)
               : s.exportSceneBytes("glb");
-            const restoredGlb = restoreBundledMaterials(rawGlb, bundled, vehiclePaint);
+            const restoredGlb = applyCanyonMaterials(
+              restoreBundledMaterials(rawGlb, bundled, vehiclePaint),
+              canyonTex,
+            );
             const finalGlb = terrain ? colorize(restoredGlb, terrain) : restoredGlb;
             const rendered = renderGlbToPng(finalGlb, opts);
             if (rendered) return rendered;
@@ -259,7 +264,10 @@ export async function runtime(wasm: URL) {
           ? s.exportBytes(fmt, opts)
           : s.exportSceneBytes(fmt);
         if (fmt !== "glb") return b;
-        const restored = restoreBundledMaterials(b, bundled, vehiclePaint);
+        const restored = applyCanyonMaterials(
+          restoreBundledMaterials(b, bundled, vehiclePaint),
+          canyonTex,
+        );
         return terrain ? colorize(restored, terrain) : restored;
       }
     }
