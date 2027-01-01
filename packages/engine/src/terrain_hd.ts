@@ -341,7 +341,7 @@ export function upgradeTerrain(
       // loft winding may point down; orient upward for ground
       if (ny < 0 && top[i]) { nx = -nx; ny = -ny; nz = -nz; }
       N[i * 3] = nx; N[i * 3 + 1] = ny; N[i * 3 + 2] = nz;
-      const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+      const x = P[i * 3], z = P[i * 3 + 2];
       UV[i * 2] = x / cfg.tile;
       UV[i * 2 + 1] = z / cfg.tile;
       const slope = Math.max(0, Math.min(1, (0.95 - Math.abs(ny)) / 0.3));

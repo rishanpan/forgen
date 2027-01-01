@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.6 — 2026-12-31
+- Rebuilt the scanned fir, pine and broadleaf trees with alpha-tested, double-sided leaf and needle cards, and stopped mesh simplification from shredding them.
+- Replaced the faceted grass clumps with alpha-cutout grass blade cards, scattered densely across the foreground of meadows, mountain roads and forests.
+- Removed the detached afterburner cones from the canyon fighter jets.
+- Gave the canyon river a dark blue-green water material with low roughness and ripple normals, without grid lines.
+- Added HD terrain: a denser foreground mesh with height-map micro-relief, 2K PBR ground textures with normal and roughness maps tiled at about 3 m with anti-tiling and macro variation, slope-based rock tinting, and scattered pebbles and small rocks.
+- Server previews now show normal maps, roughness maps and alpha-masked foliage, and repeated scene meshes are exported as GPU instances so scene GLBs stay under 35 MB.
+- Reused lint results within a generation and skipped lint for scaffold baselines, so heavy landscape scenes such as the mountain dirt road finish within the standard time limit.
+- Kept generated candidates from dropping the staged landscape scene of their template.
+
 ## 0.2.5 — 2026-12-31
 - Built a staged multi-part landscape scene pipeline (`scene_pipeline.ts`) with per-pass deterministic quality gates and retry:
   - **Pass 1 (Open Terrain)**: large non-slab heightfields (170–220 m extent with fBm/ridged noise, rising horizon ridges, and deep edge skirts so no cut diorama edges are visible), carved layered sandstone canyon walls, winding paved and dirt roads, and real CC0 PBR ground materials (snow, grass, dirt, rock, sand) with world-space UVs and slope/height vertex blending.

@@ -621,11 +621,11 @@ function runVegetationPass(
       (shrubs.length > 0 ? 1 : 0) + (grasses.length > 0 ? 1 : 0) + (rocksA.length > 0 ? 1 : 0) + (rocksB.length > 0 ? 1 : 0);
     const estGlbMB = Number((uniqueAssets * 1.15 + totalCount * 0.16).toFixed(2));
     const minRequired = model.biome === "canyon" ? 6 : 8;
-    const ok = totalCount >= minRequired && estGlbMB < 22;
+    const ok = totalCount >= minRequired && estGlbMB < 36;
     if (ok || attempt === 2) {
       return { lines, count: totalCount, estGlbMB, passed: ok, retries: attempt };
     }
-    densityMult = estGlbMB >= 22 ? densityMult * 0.72 : densityMult * 1.25;
+    densityMult = estGlbMB >= 36 ? densityMult * 0.72 : densityMult * 1.25;
   }
   return { lines: [], count: 0, estGlbMB: 0, passed: false, retries: 2 };
 }

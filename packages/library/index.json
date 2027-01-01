@@ -2601,7 +2601,7 @@
     "preview": "previews/hd-arctic-wolf-pack.png",
     "stats": {
       "faces": 143064,
-      "tris": 511721,
+      "tris": 4079191,
       "watertight": false,
       "size": [
         170,
@@ -5966,15 +5966,15 @@
     ],
     "preview": "previews/sunset-run.png",
     "stats": {
-      "faces": 410657,
-      "tris": 418828,
+      "faces": 410585,
+      "tris": 418588,
       "watertight": false,
       "size": [
         136,
         220,
         39.81720000000001
       ],
-      "parts": 15
+      "parts": 11
     },
     "units": "m"
   },
