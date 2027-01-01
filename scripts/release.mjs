@@ -233,6 +233,21 @@ execFileSync("pnpm", ["build:web"], {
 });
 cpSync("apps/web/dist", "release/frontend/dist", { recursive: true });
 writeFileSync("release/frontend/dist/_redirects", "/* /index.html 200\n");
+if (process.env.VITE_API_URL || process.env.VITE_CLERK_PUBLISHABLE_KEY) {
+  execFileSync(process.execPath, ["release/configure.mjs"], {
+    stdio: "inherit",
+    env: process.env,
+  });
+  execFileSync(
+    process.execPath,
+    ["scripts/smoke-deploy.mjs", "--dir", "release/frontend/dist"],
+    { stdio: "inherit", env: process.env },
+  );
+} else {
+  console.warn(
+    "Frontend is not configured for publishing. Before uploading it, run release/configure.mjs with VITE_API_URL and VITE_CLERK_PUBLISHABLE_KEY, then pnpm smoke:predeploy. After publishing, run pnpm smoke <site-url>.",
+  );
+}
 console.log("Release staged in release/");
 const { createHash } = await import("node:crypto");
 const sums = [];

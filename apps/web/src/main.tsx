@@ -84,6 +84,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/library" element={<Library />} />
+          <Route path="/sign-in" element={<Navigate replace to="/signin" />} />
           {(["signup", "signin"] as const).map((mode) => (
             <Route
               key={mode}

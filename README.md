@@ -138,7 +138,7 @@ Use the same flags on both evaluation commands. For example, `pnpm evaluate --of
 
 Run `pnpm release` on a Linux x86-64 glibc build machine with Node 22.13 or newer. Run `pnpm check:bundle` to start a temporary copy outside the checkout and verify bearer requests, generation, ten Print/CAD formats, a game GLB and a terrain package over HTTP. The service files are under `release/backend`. Follow the [deployment checklist](deploy/install.md) for the unit, Caddy, backups and rollback.
 
-Set the exact HTTPS API origin in VITE_API_URL and the public Clerk key in VITE_CLERK_PUBLISHABLE_KEY on Netlify. The repository build publishes `apps/web/dist`. For the prebuilt site, run `node configure.mjs` in the extracted distribution with both variables set, then publish only `frontend/dist`. The [web guide](docs/web.md) covers Clerk and origin requirements.
+Set the exact HTTPS API origin in VITE_API_URL and the public Clerk key in VITE_CLERK_PUBLISHABLE_KEY on Netlify. The repository build publishes `apps/web/dist`. For the prebuilt site, run `node configure.mjs` in the extracted distribution with both variables set, then publish only `frontend/dist`. After publishing, run pnpm smoke with the site URL to verify the live library, API and sign-in. The [web guide](docs/web.md) covers Clerk and origin requirements.
 
 ## Library management
 

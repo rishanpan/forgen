@@ -1,6 +1,6 @@
 {
   "name": "forgen",
-  "version": "0.2.7",
+  "version": "0.2.7.1",
   "packageManager": "pnpm@10.34.10",
   "type": "module",
   "private": true,
@@ -24,6 +24,8 @@
     "measure": "pnpm build && node scripts/measure.mjs",
     "release": "node scripts/release.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
+    "smoke:predeploy": "node scripts/smoke-deploy.mjs --dir release/frontend/dist",
+    "smoke": "node scripts/smoke-deploy.mjs",
     "render:library": "pnpm build && node apps/web/render-library.mjs",
     "check:mcp": "pnpm build && node scripts/check-mcp.mjs",
     "ci": "pnpm lint && pnpm typecheck && pnpm test && pnpm verify && pnpm test:e2e && pnpm release && pnpm check:bundle"

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7.1 — 2027-01-01
+- Restored the published frontend's API address and Clerk sign-in configuration.
+- Added a same-site /api/* proxy to the configured frontend and an alias from /sign-in to /signin.
+- Added pre-upload and post-deploy smoke checks to the release process.
+
 ## 0.2.7 — 2027-01-01
 - Replaced the forest firs and pines with full-tree conifer cutouts baked from CC0 scanned trees, and placed extra tree layers in camera space so more full trees stand inside the view at several depths.
 - Softened distant fog and pushed its start farther out in every landscape biome, and reduced the fog tint on distant river water.

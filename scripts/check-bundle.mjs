@@ -79,6 +79,13 @@ try {
   );
   assert.equal(read("frontend/dist/_headers").split(origin).length, 3);
   assert.match(read("frontend/dist/_redirects"), /index.html 200/);
+  assert.ok(
+    read("frontend/dist/_redirects").startsWith(
+      "/api/* " + origin + "/api/:splat 200!\n",
+    ),
+  );
+  assert.ok(!read("frontend/dist/_redirects").includes("old.example.org"));
+  assert.ok(read("frontend/dist/netlify.toml").includes('publish = "."'));
   const listener = createServer();
   listener.listen(0, "localhost");
   await once(listener, "listening");

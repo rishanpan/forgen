@@ -105,7 +105,9 @@ For an upload of the prebuilt static site, run this on the build machine from th
 VITE_API_URL=https://api.example.com VITE_CLERK_PUBLISHABLE_KEY="${VITE_CLERK_PUBLISHABLE_KEY:?Set the publishable key}" node configure.mjs
 ```
 
-Upload only `frontend/dist`. Configure the public API origin and publishable key together. Optionally set VITE_SITE_URL to the public HTTPS site origin for og:url. The default is `https://forgen-studio.netlify.app/`. The script rewrites metadata and the content security policy on every run. For source deployments set the same public variables on Netlify. Never put a secret in a VITE_ variable. Test sign-in with tracking protection enabled. See [web deployment](../docs/web.md) for badge settings.
+Upload the contents of frontend/dist, including _redirects, _headers and the generated netlify.toml, so that index.html is at the root of the site. Configure the public API origin and publishable key together. Optionally set VITE_SITE_URL to the public HTTPS site origin for og:url. The default is `https://forgen-studio.netlify.app/`. The script rewrites metadata, the content security policy and the API proxy rules on every run. Setting VITE_API_URL and VITE_CLERK_PUBLISHABLE_KEY when running pnpm release applies this configuration and checks the staged files automatically.
+
+From the source checkout, run pnpm smoke:predeploy before uploading and fix any failure. After uploading, run pnpm smoke https://forgen-studio.netlify.app (or your own site URL). It checks the API, library, Clerk sign-in and studio routes and exits with a nonzero status if any check fails. If the published build differs from apps/web/dist, set FORGEN_DIST_ASSETS to the published build's assets directory. For source deployments set the same public variables on Netlify. Never put a secret in a VITE_ variable. Test sign-in with tracking protection enabled. See [web deployment](../docs/web.md) for badge settings.
 
 ## Backup and rollback
 
