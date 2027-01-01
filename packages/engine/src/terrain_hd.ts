@@ -317,8 +317,20 @@ export function upgradeTerrain(
         disp -= Math.max(0, 1 - Math.abs(w2) * 9) * 0.06;
       }
       if (isRoad && tag === "dirt") {
-        // wheel ruts
-        disp += 0;
+        // Two wheel ruts following the road centreline, with a slightly raised crown between them.
+        const cy =
+          biome === "canyon"
+            ? 3.4 * Math.sin(x * 0.042) + 1.2 * Math.cos(x * 0.085)
+            : biome === "mountain_road"
+              ? 4.8 * Math.sin(x * 0.036 + 0.35) + 1.6 * Math.sin(x * 0.075)
+              : 0;
+        const lat = -z - cy;
+        const rut = (off: number) => Math.exp(-((lat - off) * (lat - off)) / (2 * 0.22 * 0.22));
+        const wander = 0.08 * Math.sin(x * 0.35);
+        disp -= 0.16 * (rut(0.78 + wander) + rut(-0.78 + wander));
+        disp += 0.018 * Math.exp(-(lat * lat) / (2 * 0.35 * 0.35));
+        // fine gravel bumps
+        disp += 0.012 * fbm(x * 1.7, z * 1.7, 21, 2);
       }
       const fade = 1 - smoothstep(45, 80, focusDist(x, z));
       P[i * 3 + 1] = y + disp * fade;

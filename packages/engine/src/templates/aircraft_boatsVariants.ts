@@ -349,10 +349,11 @@ export const aircraftBoatsVariants = [
         const rows = Array.from({ length: waterSlices }, (_, i) => {
           const y = -110 + (220 * i) / (waterSlices - 1);
           const m = meanderAt(y);
+          const halfW = 36 + 4.5 * Math.sin(y * 0.031 + p.seed) + 2.2 * Math.sin(y * 0.077);
           const top: Vec2[] = [];
           for (let a = 0; a < across; a++) {
             const f = a / (across - 1);
-            const x = m - 27 + f * 54;
+            const x = m - halfW + f * halfW * 2;
             const ripple =
               0.045 * Math.sin(y * 0.9 + x * 0.35 + p.seed) +
               0.03 * Math.sin(x * 1.1 - y * 0.45) +
@@ -360,8 +361,8 @@ export const aircraftBoatsVariants = [
             top.push([x, -0.02 + ripple]);
           }
           const pts: Vec2[] = [
-            [m - 27, -1.4],
-            [m + 27, -1.4],
+            [m - halfW, -1.4],
+            [m + halfW, -1.4],
             ...top.reverse(),
           ];
           return { pos: y, profile: pts };

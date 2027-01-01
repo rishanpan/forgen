@@ -442,7 +442,7 @@ export function applyCanyonMaterials(
       mat.name = "river_water";
       mat.pbrMetallicRoughness = {
         ...(mat.pbrMetallicRoughness ?? {}),
-        baseColorFactor: [1, 1, 1, 0.86],
+        baseColorFactor: [0.72, 0.95, 1.0, 1],
         baseColorTexture: { index: waterDiff },
         metallicFactor: 0,
         roughnessFactor: 0.05,
@@ -451,7 +451,7 @@ export function applyCanyonMaterials(
       mat.alphaMode = "BLEND";
       mat.extensions = {
         ...(mat.extensions ?? {}),
-        KHR_materials_transmission: { transmissionFactor: 0.45 },
+        KHR_materials_transmission: { transmissionFactor: 0.18 },
         KHR_materials_ior: { ior: 1.333 },
       };
       doc.extensionsUsed ??= [];
