@@ -491,8 +491,8 @@ function runVegetationPass(
     };
 
     if (model.biome === "snowy_forest" || model.biome === "forest") {
-      scatter(firs, isDraft ? 7 : 12, 5.5, 42, 0.85, 1.55, 1.5, 0.55, 0.18, 11);
-      scatter(pines, isDraft ? 5 : 9, 6.5, 48, 0.85, 1.45, 1.5, 0.55, 0.16, 23);
+      scatter(firs, isDraft ? 9 : 20, 5.5, 46, 0.85, 1.6, 1.5, 0.55, 0.18, 11);
+      scatter(pines, isDraft ? 7 : 15, 6.5, 52, 0.85, 1.5, 1.5, 0.55, 0.16, 23);
       scatter(rocksA, isDraft ? 3 : 5, 4.2, 26, 0.65, 1.35, 1.0, 0.8, 0.22, 37);
       scatter(rocksB, isDraft ? 2 : 4, 5.0, 32, 0.6, 1.25, 1.0, 0.8, 0.18, 43);
       if (model.biome === "forest") scatter(shrubs, isDraft ? 4 : 7, 4.5, 24, 0.8, 1.3, 1.0, 0.6, 0.08, 59);
@@ -537,6 +537,34 @@ function runVegetationPass(
         if (model.slopeAt(gx, gy) > 0.65) continue;
         const gs = 1.3 + Math.min(1, hash2(i, 13, seed + 227) * 2) * 1.2;
         grasses.push({ x: gx, y: gy, z: model.heightAt(gx, gy) - 0.03, yaw: hash2(i, 17, seed + 229) * 720, s: gs });
+        placed++;
+      }
+    }
+
+    // Forest backdrop: extra firs and pines in the band behind the subject (seen from the
+    // preview camera) so snowy and temperate forests read as woodland rather than a clearing.
+    if (model.biome === "snowy_forest" || model.biome === "forest") {
+      const fx = subjSculta[0] - camSculta[0], fy = subjSculta[1] - camSculta[1];
+      const fl = Math.max(0.1, Math.hypot(fx, fy));
+      const ux = fx / fl, uy = fy / fl;
+      const px = -uy, py = ux;
+      const want = isDraft ? 4 : 9;
+      let placed = 0;
+      for (let i = 1; placed < want && i < want * 12; i++) {
+        const depth = 7 + 30 * Math.min(1, hash2(i, 23, seed + 307) * 2);
+        const lateral = (Math.min(1, hash2(i, 29, seed + 311) * 2) - 0.5) * 2 * (6 + depth * 0.75);
+        const gx = subjSculta[0] + ux * depth + px * lateral;
+        const gy = subjSculta[1] + uy * depth + py * lateral;
+        if (Math.hypot(gx - subjSculta[0], gy - subjSculta[1]) < clearRadius + 1.5) continue;
+        if (model.slopeAt(gx, gy) > 0.6) continue;
+        let tooClose = false;
+        for (const p of [...firs, ...pines]) {
+          if (Math.hypot(p.x - gx, p.y - gy) < 2.6) { tooClose = true; break; }
+        }
+        if (tooClose) continue;
+        const pine = hash2(i, 31, seed + 313) * 2 > 1.1;
+        const sc = 0.9 + Math.min(1, hash2(i, 37, seed + 317) * 2) * 0.6;
+        (pine ? pines : firs).push({ x: gx, y: gy, z: model.heightAt(gx, gy) - 0.17, yaw: hash2(i, 41, seed + 331) * 720, s: sc });
         placed++;
       }
     }
@@ -615,7 +643,7 @@ function biomeAtmosphere(biome: SceneBiome): {
     case "snowy_forest":
       return {
         sky: "winter",
-        fog: { color: [0.76, 0.83, 0.91], start: 18, end: 88 },
+        fog: { color: [0.76, 0.83, 0.91], start: 30, end: 120 },
         sun: { dir: [0.55, 0.62, 0.56], color: [1.05, 0.98, 0.90] },
       };
     case "canyon":
