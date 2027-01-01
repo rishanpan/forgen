@@ -110,6 +110,7 @@ const LOD_RATIOS: Record<string, Record<Detail, number>> = {
   rock: { draft: 0.08, standard: 0.18, high: 0.35, ultra: 0.65, extreme: 1 },
   vehicle: { draft: 0.18, standard: 0.36, high: 0.55, ultra: 0.8, extreme: 1 },
   aircraft: { draft: 0.3, standard: 0.55, high: 0.8, ultra: 1, extreme: 1 },
+  nature: { draft: 1, standard: 1, high: 1, ultra: 1, extreme: 1 },
 };
 
 function lodKind(name: string): keyof typeof LOD_RATIOS {
@@ -124,6 +125,8 @@ function lodKind(name: string): keyof typeof LOD_RATIOS {
   if (name.startsWith("forgen_car_") || name.startsWith("forgen_hd_car_"))
     return "vehicle";
   if (name.startsWith("forgen_fighter_")) return "aircraft";
+  // Nature scans are pre-built card LODs; mesh simplification would shred the alpha leaf cards.
+  if (/^forgen_(tree|shrub|grass|detail)_/.test(name)) return "nature";
   return "animal";
 }
 

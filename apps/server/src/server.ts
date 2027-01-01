@@ -133,7 +133,7 @@ export async function createServer(
   });
   const db = openDb(c.DATABASE_PATH);
   const pool = new SessionPool(c.SESSION_POOL, 90000, {
-    timeoutMs: Math.max(c.EVAL_TIMEOUT_MS, 24000),
+    timeoutMs: Math.max(c.EVAL_TIMEOUT_MS, 180000),
     maxOutputBytes: c.MAX_OUTPUT_BYTES,
   });
   const catalog = catalogStore(db),

@@ -4,6 +4,7 @@
 // and embeds asset.extras.forgenScene for atmospheric preview rendering.
 
 import type { SceneMeta } from "./scene_pipeline";
+import jpeg from "jpeg-js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type GDoc = Record<string, any>;
@@ -19,6 +20,16 @@ const GROUND_TEX_FILES = [
   "forgen_tex_rock_nor.jpg",
   "forgen_tex_sand_diff.jpg",
   "forgen_tex_sand_nor.jpg",
+  "forgen_tex_snow_orm.jpg",
+  "forgen_tex_grass_orm.jpg",
+  "forgen_tex_dirt_orm.jpg",
+  "forgen_tex_rock_orm.jpg",
+  "forgen_tex_sand_orm.jpg",
+  "forgen_tex_snow_disp.jpg",
+  "forgen_tex_grass_disp.jpg",
+  "forgen_tex_dirt_disp.jpg",
+  "forgen_tex_rock_disp.jpg",
+  "forgen_tex_sand_disp.jpg",
 ] as const;
 
 let cachedTex: Promise<Map<string, Uint8Array>> | undefined;
@@ -202,7 +213,7 @@ interface BiomeMatCfg {
 const MAT_CONFIGS: Record<string, BiomeMatCfg> = {
   scene_snow: {
     texTag: "snow",
-    uvScale: 0.14,
+    uvScale: 0.34,
     baseFactor: [0.96, 0.98, 1.0, 1],
     roughness: 0.78,
     slopeRockColor: [0.44, 0.48, 0.54],
@@ -210,7 +221,7 @@ const MAT_CONFIGS: Record<string, BiomeMatCfg> = {
   },
   scene_grass: {
     texTag: "grass",
-    uvScale: 0.15,
+    uvScale: 0.34,
     baseFactor: [0.84, 0.92, 0.76, 1],
     roughness: 0.90,
     slopeRockColor: [0.48, 0.45, 0.40],
@@ -218,7 +229,7 @@ const MAT_CONFIGS: Record<string, BiomeMatCfg> = {
   },
   scene_dirt: {
     texTag: "dirt",
-    uvScale: 0.14,
+    uvScale: 0.34,
     baseFactor: [0.88, 0.84, 0.78, 1],
     roughness: 0.92,
     slopeRockColor: [0.44, 0.42, 0.40],
@@ -226,7 +237,7 @@ const MAT_CONFIGS: Record<string, BiomeMatCfg> = {
   },
   scene_dirt_road: {
     texTag: "dirt",
-    uvScale: 0.24,
+    uvScale: 0.40,
     baseFactor: [0.86, 0.76, 0.64, 1],
     roughness: 0.94,
     slopeRockColor: [0.68, 0.60, 0.50],
@@ -234,7 +245,7 @@ const MAT_CONFIGS: Record<string, BiomeMatCfg> = {
   },
   scene_sand: {
     texTag: "sand",
-    uvScale: 0.14,
+    uvScale: 0.34,
     baseFactor: [0.96, 0.74, 0.56, 1],
     roughness: 0.92,
     slopeRockColor: [0.66, 0.42, 0.28],
@@ -285,8 +296,15 @@ export function applySceneMaterials(
         ...(diffTi !== undefined ? { baseColorTexture: { index: diffTi } } : {}),
       };
       if (norTi !== undefined) {
-        m.normalTexture = { index: norTi, scale: 0.85 };
+        m.normalTexture = { index: norTi, scale: 1.0 };
       }
+      const ormTi = getTexIdx("forgen_tex_" + cfg.texTag + "_orm.jpg");
+      if (ormTi !== undefined) {
+        m.pbrMetallicRoughness.metallicRoughnessTexture = { index: ormTi };
+        m.pbrMetallicRoughness.roughnessFactor = 1;
+        m.occlusionTexture = { index: ormTi, strength: 0.85 };
+      }
+      m.extras = { ...(m.extras ?? {}), forgenGround: cfg.texTag };
     }
     if (
       sceneMeta.biome === "snowy_forest" &&

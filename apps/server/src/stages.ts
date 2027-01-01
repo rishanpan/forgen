@@ -263,6 +263,19 @@ export async function staged(o: Options) {
       throw Error(
         "Use a standalone vehicle() directive with chassis parameters, fitted arches and attached body trim.",
       );
+    const scaffoldScene = /\bscene\s*=\s*"([a-z_]+)"/.exec(routedScaffold?.scaffold ?? "");
+    if (
+      scaffoldScene &&
+      scaffoldScene[1] !== "none" &&
+      !new RegExp("\\bscene\\s*=\\s*\"" + scaffoldScene[1] + "\"").test(code)
+    )
+      throw Error(
+        "Keep the staged landscape scene from the scaffold: scene=\"" +
+          scaffoldScene[1] +
+          "\". Do not replace it with primitives." +
+          "\nRetry using this template scaffold:\n" +
+          routedScaffold!.scaffold,
+      );
     if (baseline && !hasTemplate(code))
       throw Error(
         "Use the matched " +

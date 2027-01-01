@@ -445,7 +445,7 @@ export function applyCanyonMaterials(
         baseColorFactor: [1, 1, 1, 0.86],
         baseColorTexture: { index: waterDiff },
         metallicFactor: 0,
-        roughnessFactor: 0.08,
+        roughnessFactor: 0.05,
       };
       mat.normalTexture = { index: waterNor, scale: 0.6 };
       mat.alphaMode = "BLEND";

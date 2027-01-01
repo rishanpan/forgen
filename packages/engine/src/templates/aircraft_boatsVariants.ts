@@ -334,16 +334,7 @@ export const aircraftBoatsVariants = [
             rot(pitch, bank, yaw) +
             move(jx, jy, jz),
         );
-        for (const side of [-1, 1]) {
-          k.part(
-            "afterburner_" + idx + "_" + (side > 0 ? "r" : "l"),
-            "emissiveAmber",
-            "cone(0.58,0.06,3.8,segs=16) | rot(90,0,0)" +
-              move(side * 1.25, -12.6, -0.15) +
-              rot(pitch, bank, yaw) +
-              move(jx, jy, jz),
-          );
-        }
+        // No procedural afterburner cones: they drifted off the nozzles when the scene scale changed.
       }
 
       // River: shallow closed water body following the meander, with a gently

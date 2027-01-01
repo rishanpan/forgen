@@ -31,6 +31,11 @@ export const BUNDLED_MESH_FILES: readonly string[] = [
   "forgen_tree_broadleaf.glb",
   "forgen_shrub_01.glb",
   "forgen_grass_01.glb",
+  // v0.2.6 ground detail scans (CC0)
+  "forgen_detail_pebbles.glb",
+  "forgen_detail_rock.glb",
+  "forgen_detail_snowrock.glb",
+  "forgen_detail_stick.glb",
   // v0.2.4 HD Cars (CC-BY 4.0)
   "forgen_hd_car_pickup.glb",
   "forgen_hd_car_coupe.glb",

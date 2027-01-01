@@ -517,6 +517,64 @@ function runVegetationPass(
       scatter(shrubs, isDraft ? 3 : 5, 7.0, 26, 0.75, 1.15, 1.5, 0.5, 0.08, 35);
     }
 
+    // Foreground grass: dense alpha-cutout blade clumps across the near ground in front of the
+    // preview camera (camera-relative placement), kept off roads and away from the subject.
+    if (model.biome === "meadow" || model.biome === "meadow_sunset" || model.biome === "mountain_road" || model.biome === "forest") {
+      const want = isDraft ? 50 : 150;
+      const fx = subjSculta[0] - camSculta[0], fy = subjSculta[1] - camSculta[1];
+      const fl = Math.max(0.1, Math.hypot(fx, fy));
+      const ux = fx / fl, uy = fy / fl; // camera -> subject
+      const px = -uy, py = ux;
+      let placed = 0;
+      for (let i = 1; placed < want && i < want * 10; i++) {
+        const dist = 1.4 + 10.5 * Math.pow(Math.min(1, hash2(i, 5, seed + 211) * 2), 1.1);
+        const halfW = 1.2 + dist * 0.95;
+        const lateral = (Math.min(1, hash2(i, 9, seed + 223) * 2) - 0.5) * 2 * halfW;
+        const gx = camSculta[0] + ux * dist + px * lateral;
+        const gy = camSculta[1] + uy * dist + py * lateral;
+        if (Math.hypot(gx - subjSculta[0], gy - subjSculta[1]) < Math.max(1.8, subjectRadius * 0.8)) continue;
+        if (model.roadHalfWidth > 0 && Math.abs(gy - model.roadCenterY(gx)) < model.roadHalfWidth + 0.3) continue;
+        if (model.slopeAt(gx, gy) > 0.65) continue;
+        const gs = 1.3 + Math.min(1, hash2(i, 13, seed + 227) * 2) * 1.2;
+        grasses.push({ x: gx, y: gy, z: model.heightAt(gx, gy) - 0.03, yaw: hash2(i, 17, seed + 229) * 720, s: gs });
+        placed++;
+      }
+    }
+
+    // Ground detail: small scanned rocks, pebble clusters and sticks scattered over the
+    // near ground in front of the camera, kept off roads and away from the subject.
+    const pebbles: PropPlacement[] = [];
+    const detailRocks: PropPlacement[] = [];
+    const sticks: PropPlacement[] = [];
+    {
+      const fx = subjSculta[0] - camSculta[0], fy = subjSculta[1] - camSculta[1];
+      const fl = Math.max(0.1, Math.hypot(fx, fy));
+      const ux = fx / fl, uy = fy / fl;
+      const px = -uy, py = ux;
+      const scatterDetail = (target: PropPlacement[], want: number, salt: number, sMin: number, sMax: number, sink: number, dMax: number) => {
+        let placed = 0;
+        for (let i = 1; placed < want && i < want * 12; i++) {
+          const dist = 1.2 + dMax * Math.pow(Math.min(1, hash2(i, 3, seed + salt) * 2), 1.2);
+          const halfW = 1.4 + dist * 1.0;
+          const lateral = (Math.min(1, hash2(i, 7, seed + salt + 1) * 2) - 0.5) * 2 * halfW;
+          const gx = camSculta[0] + ux * dist + px * lateral;
+          const gy = camSculta[1] + uy * dist + py * lateral;
+          if (Math.hypot(gx - subjSculta[0], gy - subjSculta[1]) < Math.max(1.5, subjectRadius * 0.75)) continue;
+          if (Math.hypot(gx - camSculta[0], gy - camSculta[1]) < 1.0) continue;
+          if (model.roadHalfWidth > 0 && Math.abs(gy - model.roadCenterY(gx)) < model.roadHalfWidth + 0.15) continue;
+          if (model.slopeAt(gx, gy) > 0.7) continue;
+          const sc = sMin + Math.min(1, hash2(i, 11, seed + salt + 2) * 2) * (sMax - sMin);
+          target.push({ x: gx, y: gy, z: model.heightAt(gx, gy) - sink * sc, yaw: hash2(i, 19, seed + salt + 3) * 720, s: sc });
+          placed++;
+        }
+      };
+      const snowy = model.biome === "snowy_forest";
+      const canyon = model.biome === "canyon";
+      scatterDetail(pebbles, isDraft ? 18 : (canyon ? 70 : 46), 401, 0.35, 0.9, 0.03, 16);
+      scatterDetail(detailRocks, isDraft ? 6 : (snowy ? 16 : 12), 431, snowy ? 0.7 : 0.5, snowy ? 1.8 : 1.4, 0.12, 20);
+      if (!canyon) scatterDetail(sticks, isDraft ? 6 : 16, 461, 0.6, 1.2, 0.01, 16);
+    }
+
     const lines = [
       ...emitInstancedAsset("scene_firs", "forgen_tree_fir.glb", "scene/trees", firs),
       ...emitInstancedAsset("scene_pines", "forgen_tree_pine.glb", "scene/trees", pines),
@@ -525,6 +583,8 @@ function runVegetationPass(
       ...emitInstancedAsset("scene_grass", "forgen_grass_01.glb", "scene/grass", grasses),
       ...emitInstancedAsset("scene_rocks_a", "forgen_rock_boulder_01.glb", "scene/rocks", rocksA),
       ...emitInstancedAsset("scene_rocks_b", "forgen_rock_namaqualand_boulder_02.glb", "scene/rocks", rocksB),
+      ...emitInstancedAsset("scene_pebbles", "forgen_detail_pebbles.glb", "scene/detail", pebbles),
+      ...emitInstancedAsset("scene_detailrocks", model.biome === "snowy_forest" ? "forgen_detail_snowrock.glb" : "forgen_detail_rock.glb", "scene/detail", detailRocks),
     ];
 
     const totalCount = firs.length + pines.length + broadleafs.length + shrubs.length + grasses.length + rocksA.length + rocksB.length;

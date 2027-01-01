@@ -19,6 +19,10 @@ interface ParsedMat {
   alphaCutoff: number;
   doubleSided: boolean;
   tex: DecodedTex | null;
+  ntex?: DecodedTex | null;
+  nscale?: number;
+  mrtex?: DecodedTex | null;
+  ground?: string | null;
 }
 
 interface PrimMesh {
@@ -372,6 +376,9 @@ function parseGlbScene(bytes: Uint8Array): PrimMesh[] {
     alphaCutoff: 0.5,
     doubleSided: false,
     tex: null,
+    ntex: null,
+    mrtex: null,
+    ground: null,
   };
 
   const mats: ParsedMat[] = (doc.materials ?? []).map((m: GDoc) => {
@@ -387,15 +394,38 @@ function parseGlbScene(bytes: Uint8Array): PrimMesh[] {
       alphaCutoff: m.alphaCutoff ?? 0.5,
       doubleSided: Boolean(m.doubleSided),
       tex: getTex(pbr.baseColorTexture?.index),
+      ntex: getTex(m.normalTexture?.index),
+      nscale: m.normalTexture?.scale ?? 1,
+      mrtex: getTex(pbr.metallicRoughnessTexture?.index),
+      ground: typeof m.extras?.forgenGround === "string" ? m.extras.forgenGround : null,
     };
   });
 
   const prims: PrimMesh[] = [];
   const nodes: GDoc[] = doc.nodes ?? [];
-  const walk = (ni: number, parent: Float64Array) => {
+  const walkNode = (ni: number, parent: Float64Array) => {
     const n = nodes[ni];
     if (!n) return;
-    const wmat = mat4Mul(parent, nodeMatrix(n));
+    const base = mat4Mul(parent, nodeMatrix(n));
+    const inst = n.extensions?.EXT_mesh_gpu_instancing?.attributes;
+    const worlds: Float64Array[] = [];
+    if (inst && inst.TRANSLATION !== undefined) {
+      const t = readAccessorFloat(doc, bin, inst.TRANSLATION);
+      const r = inst.ROTATION !== undefined ? readAccessorFloat(doc, bin, inst.ROTATION) : null;
+      const s = inst.SCALE !== undefined ? readAccessorFloat(doc, bin, inst.SCALE) : null;
+      const count = doc.accessors[inst.TRANSLATION].count;
+      for (let k = 0; k < count; k++) {
+        worlds.push(mat4Mul(base, nodeMatrix({
+          translation: [t[k * 3], t[k * 3 + 1], t[k * 3 + 2]],
+          rotation: r ? [r[k * 4], r[k * 4 + 1], r[k * 4 + 2], r[k * 4 + 3]] : undefined,
+          scale: s ? [s[k * 3], s[k * 3 + 1], s[k * 3 + 2]] : undefined,
+        })));
+      }
+    } else worlds.push(base);
+    for (const wmat of worlds) emitNode(n, wmat);
+    for (const c of n.children ?? []) walkNode(c, base);
+  };
+  const emitNode = (n: GDoc, wmat: Float64Array) => {
     if (n.mesh !== undefined && doc.meshes?.[n.mesh]) {
       const m = doc.meshes[n.mesh];
       for (const p of m.primitives ?? []) {
@@ -454,10 +484,9 @@ function parseGlbScene(bytes: Uint8Array): PrimMesh[] {
         prims.push({ pos, norm, uv, col, idx, mat: p.material !== undefined ? (mats[p.material] ?? defaultMat) : defaultMat });
       }
     }
-    for (const c of n.children ?? []) walk(c, wmat);
   };
   const sc = doc.scenes?.[doc.scene ?? 0];
-  for (const r of sc?.nodes ?? []) walk(r, mat4Identity());
+  for (const r of sc?.nodes ?? []) walkNode(r, mat4Identity());
   return prims;
 }
 
@@ -468,6 +497,25 @@ function srgbToLinear(c: number): number {
 }
 const SRGB_LUT = Float32Array.from({ length: 256 }, (_, i) => srgbToLinear(i / 255));
 
+
+const avgCache = new WeakMap<DecodedTex, number>();
+function avgOf(t: DecodedTex): number {
+  const hit = avgCache.get(t);
+  if (hit !== undefined) return hit;
+  let sum = 0;
+  const n = t.w * t.h;
+  for (let i = 0; i < n; i++) sum += (t.data[i * 4] / 255) * 0.3 + (t.data[i * 4 + 1] / 255) * 0.5 + (t.data[i * 4 + 2] / 255) * 0.2;
+  const v = sum / Math.max(1, n);
+  avgCache.set(t, v);
+  return v;
+}
+function sampleTex(t: DecodedTex, u: number, v: number): [number, number, number] {
+  const fu = u - Math.floor(u), fv = v - Math.floor(v);
+  const tx = Math.min(t.w - 1, Math.floor(fu * t.w));
+  const ty = Math.min(t.h - 1, Math.floor(fv * t.h));
+  const ti = (ty * t.w + tx) * 4;
+  return [t.data[ti] / 255, t.data[ti + 1] / 255, t.data[ti + 2] / 255];
+}
 function acesToSrgbByte(x: number): number {
   const a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
   const v = Math.max(0, Math.min(1, (x * (a * x + b)) / (x * (c * x + d) + e)));
@@ -618,8 +666,8 @@ function renderSingleView(
 
     const rough = Math.max(0.05, Math.min(1, mat.roughness));
     const metal = Math.max(0, Math.min(1, mat.metallic));
-    const specPow = Math.max(4, Math.min(180, Math.round(2 / (rough * rough * rough * rough + 0.01))));
-    const specGain = (0.04 + 0.45 * (1 - rough)) * (1 + metal * 0.9);
+    let specPow = Math.max(4, Math.min(180, Math.round(2 / (rough * rough * rough * rough + 0.01))));
+    let specGain = (0.04 + 0.45 * (1 - rough)) * (1 + metal * 0.9);
     const [bcr, bcg, bcb, bca] = mat.baseColor;
     const [emr, emg, emb] = mat.emissive;
 
@@ -655,6 +703,33 @@ function renderSingleView(
       const c2r = col ? col[i2 * 3] : 1, c2g = col ? col[i2 * 3 + 1] : 1, c2b = col ? col[i2 * 3 + 2] : 1;
 
       const flipN = area > 0 ? -1 : 1;
+
+      // Per-triangle tangent frame for normal mapping (from world positions and UVs).
+      let tTx = 1, tTy = 0, tTz = 0, tBx = 0, tBy = 0, tBz = 1, tNx = 0, tNy = 1, tNz = 0;
+      let hasTbn = false;
+      const ntex = uv ? mat.ntex ?? null : null;
+      if (ntex && uv) {
+        const e1x = pos[i1 * 3] - pos[i0 * 3], e1y = pos[i1 * 3 + 1] - pos[i0 * 3 + 1], e1z = pos[i1 * 3 + 2] - pos[i0 * 3 + 2];
+        const e2x = pos[i2 * 3] - pos[i0 * 3], e2y = pos[i2 * 3 + 1] - pos[i0 * 3 + 1], e2z = pos[i2 * 3 + 2] - pos[i0 * 3 + 2];
+        const du1 = uv[i1 * 2] - uv[i0 * 2], dv1 = uv[i1 * 2 + 1] - uv[i0 * 2 + 1];
+        const du2 = uv[i2 * 2] - uv[i0 * 2], dv2 = uv[i2 * 2 + 1] - uv[i0 * 2 + 1];
+        const det = du1 * dv2 - du2 * dv1;
+        if (Math.abs(det) > 1e-12) {
+          const r = 1 / det;
+          tTx = (e1x * dv2 - e2x * dv1) * r; tTy = (e1y * dv2 - e2y * dv1) * r; tTz = (e1z * dv2 - e2z * dv1) * r;
+          tBx = (e2x * du1 - e1x * du2) * r; tBy = (e2y * du1 - e1y * du2) * r; tBz = (e2z * du1 - e1z * du2) * r;
+          tNx = e1y * e2z - e1z * e2y; tNy = e1z * e2x - e1x * e2z; tNz = e1x * e2y - e1y * e2x;
+          const tl = Math.hypot(tTx, tTy, tTz) || 1;
+          tTx /= tl; tTy /= tl; tTz /= tl;
+          const bl = Math.hypot(tBx, tBy, tBz) || 1;
+          tBx /= bl; tBy /= bl; tBz /= bl;
+          const nl = Math.hypot(tNx, tNy, tNz) || 1;
+          tNx /= nl; tNy /= nl; tNz /= nl;
+          hasTbn = true;
+        }
+      }
+      const mrtex = uv ? mat.mrtex ?? null : null;
+      const ground = mat.ground ?? null;
 
       for (let py = minY; py <= maxY; py++) {
         const cy = py + 0.5;
@@ -697,6 +772,43 @@ function renderSingleView(
           const nl = Math.hypot(nx, ny, nz) || 1;
           nx /= nl; ny /= nl; nz /= nl;
 
+          let tu = 0, tv = 0;
+          if (uv) {
+            tu = (w0 * u0 + w1 * u1 + w2 * u2) * z;
+            tv = (w0 * v0 + w1 * v1 + w2 * v2) * z;
+          }
+          if (ground && uv) {
+            // Detail blending: second sample at a different scale/rotation breaks tiling.
+            const fu0 = tu - Math.floor(tu), fv0 = tv - Math.floor(tv);
+            const du = tu * 0.37 + tv * 0.21 + 0.37, dv = -tu * 0.21 + tv * 0.37 + 0.61;
+            const d = sampleTex(tex!, du, dv);
+            const macro = 0.5 + 0.5 * Math.sin(tu * 0.071 + 1.3) * Math.cos(tv * 0.053 - 0.4) + 0.25 * Math.sin(tu * 0.19 + tv * 0.13);
+            const k = 0.55;
+            ar *= (1 - k) + k * (d[0] / Math.max(0.05, avgOf(tex!))) * 1.0;
+            ag *= (1 - k) + k * (d[1] / Math.max(0.05, avgOf(tex!)));
+            ab *= (1 - k) + k * (d[2] / Math.max(0.05, avgOf(tex!)));
+            const mv = 0.9 + 0.1 * Math.max(-1, Math.min(1, macro - 0.5));
+            ar *= mv; ag *= mv; ab *= mv;
+            void fu0; void fv0;
+          }
+          if (hasTbn && ntex) {
+            const ns = sampleTex(ntex, tu, tv);
+            const sc = mat.nscale ?? 1;
+            const tx = (ns[0] * 2 - 1) * sc, ty = (ns[1] * 2 - 1) * sc, tz = ns[2] * 2 - 1;
+            // Align the frame with the interpolated shading normal.
+            const sgn = (tNx * nx + tNy * ny + tNz * nz) < 0 ? -1 : 1;
+            let px = tTx * tx + tBx * ty + nx * tz * sgn;
+            let py = tTy * tx + tBy * ty + ny * tz * sgn;
+            let pz = tTz * tx + tBz * ty + nz * tz * sgn;
+            const pl = Math.hypot(px, py, pz) || 1;
+            nx = px / pl; ny = py / pl; nz = pz / pl;
+          }
+          let roughPx = rough;
+          if (mrtex && uv) {
+            const rs = sampleTex(mrtex, tu, tv);
+            roughPx = Math.max(0.05, Math.min(1, rough * rs[1]));
+          }
+
           // Studio 3-point + hemisphere lighting
           const ndl1 = Math.max(0, nx * key[0] + ny * key[1] + nz * key[2]);
           const ndl2 = Math.max(0, nx * fill[0] + ny * fill[1] + nz * fill[2]);
@@ -708,7 +820,19 @@ function renderSingleView(
           const hl = Math.hypot(hx, hy, hz) || 1;
           hx /= hl; hy /= hl; hz /= hl;
           const ndh = Math.max(0, nx * hx + ny * hy + nz * hz);
-          const spec = Math.pow(ndh, specPow) * specGain * (ndl1 > 0 ? 1 : 0);
+          if (roughPx !== rough) {
+            specPow = Math.max(4, Math.min(220, Math.round(2 / (roughPx * roughPx * roughPx * roughPx + 0.01))));
+            specGain = (0.04 + 0.45 * (1 - roughPx)) * (1 + metal * 0.9);
+          }
+          let spec = Math.pow(ndh, specPow) * specGain * (ndl1 > 0 ? 1 : 0);
+          if (ground === "snow") {
+            // Snow sparkle: sparse bright glints where the surface faces the sun.
+            const gx = Math.floor(tu * 900), gy = Math.floor(tv * 900);
+            let hh = (gx * 374761393 + gy * 668265263) | 0;
+            hh = ((hh ^ (hh >> 13)) * 1274126177) | 0;
+            const rnd = ((hh ^ (hh >> 16)) >>> 0) / 4294967295;
+            if (rnd > 0.992 && ndl1 > 0.2) spec += (rnd - 0.992) * 90 * ndl1;
+          }
 
           const diffScale = 1 - metal * 0.52;
           const envReflect = metal * (0.14 + 0.32 * hemi * hemi);

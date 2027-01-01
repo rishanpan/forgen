@@ -22,6 +22,8 @@ import { extractHdCustomization, type HdCustomization } from "./hd_customize";
 import { applyCanyonMaterials, canyonTextures } from "./canyon_materials";
 import { extractSceneMeta, type SceneMeta } from "./scene_pipeline";
 import { applySceneMaterials, sceneGroundTextures } from "./scene_materials";
+import { optimizeSceneGlb } from "./glb_optimize";
+import { upgradeTerrain } from "./terrain_hd";
 import { prepareSimplifier } from "./bundled_lod";
 import { renderGlbToPng } from "./glb_preview";
 export interface Request {
@@ -269,7 +271,8 @@ export async function runtime(wasm: URL) {
               sceneMeta,
               groundTex,
             );
-            const finalGlb = terrain ? colorize(restoredGlb, terrain) : restoredGlb;
+            const optimizedGlb = optimizeSceneGlb(upgradeTerrain(restoredGlb, sceneMeta, groundTex), sceneMeta);
+            const finalGlb = terrain ? colorize(optimizedGlb, terrain) : optimizedGlb;
             const rendered = renderGlbToPng(finalGlb, opts);
             if (rendered) return rendered;
           } catch {
@@ -293,7 +296,8 @@ export async function runtime(wasm: URL) {
           sceneMeta,
           groundTex,
         );
-        return terrain ? colorize(restored, terrain) : restored;
+        const optimized = optimizeSceneGlb(upgradeTerrain(restored, sceneMeta, groundTex), sceneMeta);
+        return terrain ? colorize(optimized, terrain) : optimized;
       }
     }
   }
