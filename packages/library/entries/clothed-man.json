@@ -3,58 +3,38 @@
   "title": "Man in a navy field jacket",
   "prompt": "Man in a navy field jacket",
   "category": "character",
-  "detail": "ultra",
+  "detail": "standard",
   "tags": [
     "man",
     "character",
     "man",
     "realistic man"
   ],
-  "notes": "Clothed studio man with individually finished, editable parts",
-  "script": "dim0 = 1 # @param dim0 ratio 0.4..3 \"size\" step=0.01 group=\"Form\"\ndim1 = 1 # @param dim1 ratio 0.72..1.35 \"width Scale\" step=0.01 group=\"Form\"\ndim2 = 1 # @param dim2 ratio 0.75..1.3 \"depth Scale\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nman(size=dim0,widthScale=dim1,depthScale=dim2)",
+  "notes": "High-detail rigged casual male character in jacket and trousers.",
+  "script": "scale = 1 # @param scale m 0.6..1.8 \"Scale\" step=0.05 group=\"Form\"\nunits(\"m\")\n# part character\nhd_character(character=\"male_casual\", pose=\"standing\", scale=scale)",
   "parameters": [
     {
-      "name": "dim0",
+      "name": "scale",
       "value": 1,
-      "unit": "ratio",
-      "min": 0.4,
-      "max": 3,
-      "step": 0.01,
-      "label": "size",
-      "group": "Form"
-    },
-    {
-      "name": "dim1",
-      "value": 1,
-      "unit": "ratio",
-      "min": 0.72,
-      "max": 1.35,
-      "step": 0.01,
-      "label": "width Scale",
-      "group": "Form"
-    },
-    {
-      "name": "dim2",
-      "value": 1,
-      "unit": "ratio",
-      "min": 0.75,
-      "max": 1.3,
-      "step": 0.01,
-      "label": "depth Scale",
+      "unit": "m",
+      "min": 0.6,
+      "max": 1.8,
+      "step": 0.05,
+      "label": "Scale",
       "group": "Form"
     }
   ],
   "preview": "previews/clothed-man.png",
   "stats": {
-    "faces": 35722,
-    "tris": 41308,
-    "watertight": true,
+    "faces": 7434,
+    "tris": 7434,
+    "watertight": false,
     "size": [
-      0.8839598,
-      0.3497852521213056,
-      1.7044449
+      0.5860362946987152,
+      0.3698817193508148,
+      1.8250353578958247
     ],
-    "parts": 27
+    "parts": 1
   },
   "units": "m"
 }

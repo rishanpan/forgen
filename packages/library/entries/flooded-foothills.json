@@ -10,12 +10,12 @@
     "terrain",
     "water"
   ],
-  "notes": "Set a water plane at the middle contour to create separate inlets.",
-  "script": "seed = 63  # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n\nhills = terrain(32,52,6,seed,0.17)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"flooded-foothills/moss\")\nlake = water_plane(32.06,3.1,3.5)\n  | mat(\"water\",color=(0.13,0.47,0.59),metallic=0,roughness=0.38) | group(\"flooded-foothills/water\")\nbase = ground_slab(32,32,0.7) | move(0,0,-1.08)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"flooded-foothills/stone\")\n",
+  "notes": "Staged HD flooded forest foothills with scanned cliffs, dense woodland, and calm lake water.",
+  "script": "seed = 77 # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n# part landscape\nhd_landscape(preset=\"foothills\", seed=seed)",
   "parameters": [
     {
       "name": "seed",
-      "value": 63,
+      "value": 77,
       "unit": "count",
       "min": 1,
       "max": 999,
@@ -26,15 +26,15 @@
   ],
   "preview": "previews/flooded-foothills.png",
   "stats": {
-    "faces": 10676,
-    "tris": 10916,
+    "faces": 1856,
+    "tris": 1304988,
     "watertight": true,
     "size": [
-      32.06,
-      32.06,
-      6.584925145885462
+      170,
+      170,
+      35.27322000000001
     ],
-    "parts": 3
+    "parts": 2
   },
   "units": "m"
 }

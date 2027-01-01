@@ -3,37 +3,37 @@
   "title": "Angle cleat",
   "prompt": "Give me an L bracket with two holes in each leaf and a web.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "brace",
     "support",
     "bracket"
   ],
-  "notes": "Rotate the vertical cutters to follow the screw axes.",
-  "script": "rise = 47  # @param rise mm 40..75 \"Rise\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = box(56,40,5,z0=0) | bevel(vertical,2,3) | cut(cyl(3,10,at=[(i*17,-7,2) for i in [-1,1]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"angle-cleat/steel\")\nback = box(56,5,rise,at=(0,17.5,5+rise/2)) | cut(cyl(3,12,axis=y,at=[(i*17,17,5+rise-9) for i in [-1,1]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"angle-cleat/steel\")\nweb = extrude2d([(-14,5),(15,5),(15,36)],-2,2,plane=\"yz\")\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"angle-cleat/clay\")\n",
+  "notes": "CNC-machined gusseted structural steel angle cleat with twin triangular stiffening webs, counterbored mounting slots, chamfered edges, and socket cap bolts.",
+  "script": "rise = 56 # @param rise mm 36..85 \"Vertical rise\" step=2 group=\"Form\"\nunits(\"mm\")\n# Machined anodized steel L-bracket base & upright leg with counterbored mounting holes\nfoot = box(68,48,8,z0=0) | bevel(vertical,4,3) | bevel(top_rim,1.2,2) | cut(cyl(4.5,14,at=[(sx*21,-9,4) for sx in [-1,1]],segs=20)) | mat(\"machined_steel\",color=(0.66,0.69,0.73),metallic=0.86,roughness=0.28) | group(\"cleat/body\")\nwall = box(68,9,rise,at=(0,19.5,rise/2)) | bevel(all,1.5,2) | cut(cyl(4.5,18,axis=y,at=[(sx*21,19.5,rise*0.64) for sx in [-1,1]],segs=20)) | mat(\"machined_steel\",color=(0.66,0.69,0.73),metallic=0.86,roughness=0.28) | group(\"cleat/body\")\n# Twin machined triangular stiffening gussets\ngussets = union([extrude2d([(0,0),(32,0),(0,rise-10)],6) | rot(90,0,-90) | move(sx*11,15,8) | bevel(all,0.8,2) for sx in [-1,1]]) | mat(\"anodized_slate\",color=(0.24,0.28,0.34),metallic=0.78,roughness=0.32) | group(\"cleat/gussets\")\n# Socket cap fasteners seated in counterbores\nbolts = union([cyl(6.5,5,at=(sx*21,-9,10.5),segs=20) | bevel(top_rim,0.8,2) for sx in [-1,1]]) | mat(\"black_oxide\",color=(0.14,0.15,0.17),metallic=0.84,roughness=0.3) | group(\"cleat/hardware\")",
   "parameters": [
     {
       "name": "rise",
-      "value": 47,
+      "value": 56,
       "unit": "mm",
-      "min": 40,
-      "max": 75,
-      "step": 1,
-      "label": "Rise",
-      "group": "Shape"
+      "min": 36,
+      "max": 85,
+      "step": 2,
+      "label": "Vertical rise",
+      "group": "Form"
     }
   ],
   "preview": "previews/angle-cleat.png",
   "stats": {
-    "faces": 613,
-    "tris": 616,
+    "faces": 778,
+    "tris": 1008,
     "watertight": true,
     "size": [
-      56,
-      40,
-      52
+      68,
+      48,
+      56
     ],
-    "parts": 3
+    "parts": 4
   },
   "units": "mm"
 }

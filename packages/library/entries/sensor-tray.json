@@ -3,38 +3,58 @@
   "title": "Sensor tray",
   "prompt": "An open electronics case with a recessed rim and four board supports.",
   "category": "enclosure",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "sensor",
     "tray",
     "pcb",
     "box"
   ],
-  "notes": "Leave a half-wall ledge at the mouth and place bored supports inside.",
-  "script": "depth = 54  # @param depth mm 48..80 \"Depth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncasebody = enclosure(84,depth,24,3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"sensor-tray/ivory\")\nposts = pipe(4,1.6,10,at=[(i*32,j*(depth/2-10),8) for i in [-1,1] for j in [-1,1]])\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"sensor-tray/brass\")\nport = box(18,3,9,at=(0,-depth/2-1.5,12)) | bevel(all,1)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"sensor-tray/iron\")\n",
+  "notes": "Machined aluminum electronics sensor enclosure tray with mounting flanges, populated green PCB on brass standoffs, IC package, terminal block, and cable gland.",
+  "script": "depth = 86 # @param depth mm 64..120 \"Tray depth\" step=4 group=\"Enclosure\"\nunits(\"mm\")\nW = 112\nH = 30\n# CNC-machined anodized aluminum tray with external mounting flanges\ntray = box(W,depth,H,z0=0) | bevel(all,3,2) | cut(box(W-10,depth-10,H,z0=5)) | mat(\"alu_anodized\",color=(0.24,0.27,0.31),metallic=0.8,roughness=0.3) | group(\"tray/housing\")\nflanges = union([box(14,depth-16,5,at=(s*(W/2+6),0,2.5)) | bevel(vertical,3,2) | cut(cyl(3.2,10,at=[(s*(W/2+6),sy*(depth/2-18),2.5) for sy in [-1,1]],segs=14)) for s in [-1,1]]) | mat(\"alu_anodized\",color=(0.24,0.27,0.31),metallic=0.8,roughness=0.3) | group(\"tray/housing\")\n# Populated emerald-green PCB mounted on 4 brass standoffs\nstandoffs = union([cyl(3.5,8,at=(sx*(W/2-14),sy*(depth/2-14),9),segs=12) for sx in [-1,1] for sy in [-1,1]]) | mat(\"brass\",color=(0.8,0.6,0.24),metallic=0.9,roughness=0.22) | group(\"tray/pcb\")\npcb = box(W-18,depth-18,2.2,z0=13) | mat(\"pcb_green\",color=(0.08,0.34,0.18),metallic=0.15,roughness=0.36) | group(\"tray/pcb\")\nic = box(22,22,4,at=(-10,0,17)) | bevel(all,0.8,2) | mat(\"ic_black\",color=(0.1,0.11,0.12),metallic=0.15,roughness=0.4) | group(\"tray/components\")\nterminal = box(14,44,11,at=(W/2-22,0,20.5)) | bevel(all,1,2) | mat(\"term_blue\",color=(0.12,0.34,0.58),metallic=0.05,roughness=0.45) | group(\"tray/components\")\ngland = cyl(8,14,axis=x,at=(W/2+6,0,15),segs=6) | mat(\"stainless\",color=(0.78,0.8,0.83),metallic=0.9,roughness=0.22) | group(\"tray/hardware\")",
   "parameters": [
     {
       "name": "depth",
-      "value": 54,
+      "value": 86,
       "unit": "mm",
-      "min": 48,
-      "max": 80,
+      "min": 64,
+      "max": 120,
+      "step": 4,
+      "label": "Tray depth",
+      "group": "Enclosure"
+    },
+    {
+      "name": "W",
+      "value": 112,
+      "unit": "",
+      "min": 0,
+      "max": 224,
       "step": 1,
-      "label": "Depth",
-      "group": "Shape"
+      "label": "W",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 30,
+      "unit": "",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/sensor-tray.png",
   "stats": {
-    "faces": 630,
-    "tris": 1160,
+    "faces": 758,
+    "tris": 836,
     "watertight": true,
     "size": [
-      84,
-      56.99999999999999,
-      23.999999999999996
+      138,
+      86,
+      30
     ],
-    "parts": 3
+    "parts": 7
   },
   "units": "mm"
 }

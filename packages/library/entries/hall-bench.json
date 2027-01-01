@@ -3,37 +3,57 @@
   "title": "Hall bench",
   "prompt": "An oak slat bench with square metal legs.",
   "category": "furniture",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "bench",
     "seat",
     "oak"
   ],
-  "notes": "Array slats over a pair of transverse bearers.",
-  "script": "h = 420  # @param h mm 320..490 \"H\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlegs = box(36,36,h,at=[(i*280,j*165,h/2) for i in [-1,1] for j in [-1,1]]) | bevel(vertical,4)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"hall-bench/iron\")\nrails = box(44,395,28,at=[(i*280,0,h+14) for i in [-1,1]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"hall-bench/iron\")\nseat = box(805,72,32,at=[(0,i*81,h+44) for i in range(5)]) | bevel(all,5,2) | move(0,-162,0)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"hall-bench/oak\")\n",
+  "notes": "Craft oak entryway bench with chamfered slatted seat, mortised apron rails, lower shoe rack slats, splayed tapered legs, and woven seat cushion.",
+  "script": "length = 1280 # @param length mm 900..1650 \"Bench length\" step=20 group=\"Form\"\nunits(\"mm\")\nW = 410\nH = 460\n# Chamfered oak seat frame & slatted top\nframe_long = union([box(length,54,34,at=(0,s*(W/2-27),H-17)) | bevel(all,5,2) for s in [-1,1]]) | mat(\"white_oak\",color=(0.64,0.47,0.29),metallic=0.02,roughness=0.48) | group(\"bench/frame\")\nframe_end = union([box(54,W,34,at=(s*(length/2-27),0,H-17)) | bevel(all,5,2) for s in [-1,1]]) | mat(\"white_oak\",color=(0.64,0.47,0.29),metallic=0.02,roughness=0.48) | group(\"bench/frame\")\nslats = union([box(length-90,46,24,at=(0,y,H-15)) | bevel(all,4,2) for y in [-115,-58,0,58,115]]) | mat(\"white_oak\",color=(0.66,0.49,0.31),metallic=0.02,roughness=0.48) | group(\"bench/slats\")\n# Tufted warm-oatmeal linen seat cushion\ncushion = box(length*0.64,W-36,52,at=(-length*0.14,0,H+24)) | bevel(all,18,4) | mat(\"oatmeal_linen\",color=(0.78,0.74,0.67),metallic=0.0,roughness=0.88) | group(\"bench/cushion\")\n# Lower shoe shelf slats & stretchers\nlow_rails = union([box(length-110,36,26,at=(0,s*(W/2-45),135)) | bevel(all,3,2) for s in [-1,1]]) | mat(\"white_oak\",color=(0.62,0.45,0.27),metallic=0.02,roughness=0.5) | group(\"bench/shelf\")\nshoe_slats = union([box(42,W-100,18,at=(x,0,138)) | bevel(all,3,2) for x in range(-480,481,96)]) | mat(\"white_oak\",color=(0.64,0.47,0.29),metallic=0.02,roughness=0.5) | group(\"bench/shelf\")\n# Splayed tapered oak legs\nlegs = union([cone(24,15,H-15,at=(sx*(length/2-64),sy*(W/2-48),(H-15)/2),segs=16) | rot(sy*6,-sx*6,0) for sx in [-1,1] for sy in [-1,1]]) | mat(\"white_oak\",color=(0.62,0.45,0.27),metallic=0.02,roughness=0.48) | group(\"bench/legs\")",
   "parameters": [
     {
-      "name": "h",
-      "value": 420,
+      "name": "length",
+      "value": 1280,
       "unit": "mm",
-      "min": 320,
-      "max": 490,
+      "min": 900,
+      "max": 1650,
+      "step": 20,
+      "label": "Bench length",
+      "group": "Form"
+    },
+    {
+      "name": "W",
+      "value": 410,
+      "unit": "",
+      "min": 0,
+      "max": 820,
+      "step": 1,
+      "label": "W",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 460,
+      "unit": "",
+      "min": 0,
+      "max": 920,
       "step": 1,
       "label": "H",
-      "group": "Shape"
+      "group": "Parameters"
     }
   ],
   "preview": "previews/hall-bench.png",
   "stats": {
-    "faces": 362,
-    "tris": 596,
+    "faces": 1786,
+    "tris": 2500,
     "watertight": true,
     "size": [
-      805,
-      396,
-      480
+      1280,
+      410,
+      445.88724723228216
     ],
-    "parts": 3
+    "parts": 7
   },
   "units": "mm"
 }

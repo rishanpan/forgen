@@ -3,38 +3,48 @@
   "title": "Cable spool",
   "prompt": "A bobbin with perforated end plates and a tubular core.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "spool",
     "winding",
     "reel",
     "cable"
   ],
-  "notes": "Offset a repeated flange cut along the height of the barrel.",
-  "script": "length = 45  # @param length mm 25..80 \"Length\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlower = pipe(32,6,3,z0=0) | cut(bolt_circle(8,23,5,3))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"cable-spool/moss\")\ndrum = pipe(15,6,length,z0=3)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"cable-spool/steel\")\nupper = pipe(32,6,3,z0=0) | cut(bolt_circle(8,23,5,3)) | move(0,0,length+3)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"cable-spool/moss\")\nboss = standoff(10,6,3) | move(0,0,length+6)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"cable-spool/brass\")\n",
+  "notes": "Heavy-duty machined steel industrial cable reel with ribbed flanges, lightening cutouts, bolted tie-rods, wound braided copper cable, and keyed hub bore.",
+  "script": "radius = 78 # @param radius mm 50..120 \"Flange radius\" step=4 group=\"Reel\"\nunits(\"mm\")\nH = 92\n# Chamfered stamped-steel upper & lower flanges with 8 lightening holes\nflange_bot = pipe(radius,16,8,z0=0,segs=56) | bevel(all,1.5,2) | cut(bolt_circle(8,radius*0.72,9,12)) | mat(\"steel_slate\",color=(0.3,0.34,0.39),metallic=0.78,roughness=0.34) | group(\"spool/flanges\")\nflange_top = pipe(radius,16,8,z0=H-8,segs=56) | bevel(all,1.5,2) | cut(bolt_circle(8,radius*0.72,9,12)) | mat(\"steel_slate\",color=(0.3,0.34,0.39),metallic=0.78,roughness=0.34) | group(\"spool/flanges\")\n# Inner hub drum & wound braided copper cable coils\ndrum = pipe(28,16,H,z0=0,segs=40) | mat(\"machined_steel\",color=(0.7,0.73,0.76),metallic=0.88,roughness=0.24) | group(\"spool/drum\")\ncoils = union([pipe(radius*0.78,28,7.2,z0=10+i*8.2,segs=48) | bevel(all,2.4,2) for i in range(9)]) | mat(\"copper_wire\",color=(0.74,0.44,0.24),metallic=0.88,roughness=0.28) | group(\"spool/cable\")\n# 4 stainless tie-rod bolts clamping flanges\nbolts = union([cyl(4,H+6,at=(radius*0.9*cos(i*1.5708+0.785),radius*0.9*sin(i*1.5708+0.785),H/2),segs=12) for i in range(4)]) | mat(\"stainless\",color=(0.8,0.82,0.85),metallic=0.9,roughness=0.22) | group(\"spool/hardware\")",
   "parameters": [
     {
-      "name": "length",
-      "value": 45,
+      "name": "radius",
+      "value": 78,
       "unit": "mm",
-      "min": 25,
-      "max": 80,
+      "min": 50,
+      "max": 120,
+      "step": 4,
+      "label": "Flange radius",
+      "group": "Reel"
+    },
+    {
+      "name": "H",
+      "value": 92,
+      "unit": "",
+      "min": 0,
+      "max": 184,
       "step": 1,
-      "label": "Length",
-      "group": "Shape"
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/cable-spool.png",
   "stats": {
-    "faces": 3232,
-    "tris": 3456,
+    "faces": 19200,
+    "tris": 27792,
     "watertight": true,
     "size": [
-      64,
-      64,
-      54
+      155.91582812017558,
+      155.91582812017558,
+      98
     ],
-    "parts": 4
+    "parts": 5
   },
   "units": "mm"
 }

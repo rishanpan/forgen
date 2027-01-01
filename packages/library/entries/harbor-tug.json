@@ -3,38 +3,38 @@
   "title": "Harbor tug",
   "prompt": "A small workboat with a stack, cabin and rubber fenders.",
   "category": "vehicle",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "boat",
     "tug",
     "marine",
     "ship"
   ],
-  "notes": "Extrude a pointed waterline then repeat fenders along the rails.",
-  "script": "length = 7  # @param length m 6..9 \"Length\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nhull = extrude2d([(-length/2,-1.6),(length/2-1.4,-1.6),(length/2,0),(length/2-1.4,1.6),(-length/2,1.6)],0,1.3) | bevel(vertical,0.32,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"harbor-tug/iron\")\ncab = box(2.65,2.1,1.2,z0=1.3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"harbor-tug/ivory\")\nwindows = box(2.68,2.12,0.66,z0=2.5)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"harbor-tug/glass\")\nroof = box(2.96,2.42,0.18,z0=3.16)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"harbor-tug/clay\")\nstack = cyl(0.42,2.45,at=(-2,0,2.52))\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"harbor-tug/red\")\nfenders = torus(0.34,0.1,at=[(i*1.35,0,j*1.65) for i in [-1,0,1] for j in [-1,1]]) | rot(90,0,0) | move(0,0,0.9)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"harbor-tug/rubber\")\n",
+  "notes": "Detailed steel harbor tugboat with flared hull, anti-fouling lower hull, rubber tire fenders, glazed wheelhouse, funnel, mast, and towing bitt.",
+  "script": "length = 11.5 # @param length m 8..16 \"Hull length\" step=0.5 group=\"Hull\"\nunits(\"m\")\n# Lower red anti-fouling hull & upper black steel topsides\nlower_hull = extrude2d([(-length/2+0.3,-1.85),(length/2-1.8,-1.85),(length/2-0.3,-0.95),(length/2,0),(length/2-0.3,0.95),(length/2-1.8,1.85),(-length/2+0.3,1.85),(-length/2,1.35),(-length/2,-1.35)],1.15) | bevel(bottom_rim,0.28,3) | mat(\"antifoul\",color=(0.48,0.11,0.09),metallic=0.1,roughness=0.55) | group(\"tug/hull\")\nupper_hull = extrude2d([(-length/2+0.2,-2.05),(length/2-1.7,-2.05),(length/2-0.15,-1.05),(length/2+0.25,0),(length/2-0.15,1.05),(length/2-1.7,2.05),(-length/2+0.2,2.05),(-length/2-0.1,1.45),(-length/2-0.1,-1.45)],1.05,z0=1.1) | bevel(top_rim,0.08,2) | mat(\"hull_steel\",color=(0.11,0.14,0.18),metallic=0.35,roughness=0.45) | group(\"tug/hull\")\nbulwark = extrude2d([(-length/2+0.25,-2.0),(length/2-1.7,-2.0),(length/2-0.15,-1.02),(length/2+0.2,0),(length/2-0.15,1.02),(length/2-1.7,2.0),(-length/2+0.25,2.0),(-length/2-0.05,1.42),(-length/2-0.05,-1.42)],0.48,z0=2.1) | cut(extrude2d([(-length/2+0.55,-1.72),(length/2-1.8,-1.72),(length/2-0.45,-0.82),(length/2-0.15,0),(length/2-0.45,0.82),(length/2-1.8,1.72),(-length/2+0.55,1.72),(-length/2+0.25,1.18),(-length/2+0.25,-1.18)],0.6,z0=2.08)) | mat(\"bulwark\",color=(0.16,0.2,0.24),metallic=0.3,roughness=0.48) | group(\"tug/hull\")\ndeck = extrude2d([(-length/2+0.4,-1.82),(length/2-1.8,-1.82),(length/2-0.35,-0.88),(length/2-0.05,0),(length/2-0.35,0.88),(length/2-1.8,1.82),(-length/2+0.4,1.82),(-length/2+0.15,1.25),(-length/2+0.15,-1.25)],0.12,z0=2.05) | mat(\"deck\",color=(0.24,0.28,0.25),metallic=0.05,roughness=0.72) | group(\"tug/deck\")\n# Heavy rubber tire fenders along both flanks & bow push-fender\n_tire = pipe(0.42,0.22,0.22,segs=24) | rot(90,0,0) | mat(\"rubber\",color=(0.07,0.07,0.08),metallic=0.02,roughness=0.88)\ninst(_tire,at=[(x,s*2.08,1.78) for x in [-3.4,-2.1,-0.8,0.5,1.8] for s in [-1,1]],name=\"side_fenders\") \nbow_fender = cyl(0.32,0.85,at=(length/2+0.2,0,1.75),segs=24) | mat(\"rubber\",color=(0.07,0.07,0.08),metallic=0.02,roughness=0.88) | group(\"tug/fenders\")\n# Deckhouse & glazed bridge wheelhouse\ndeckhouse = box(4.2,2.7,1.65,at=(0.5,0,2.95)) | bevel(vertical,0.16,3) | mat(\"cabin_cream\",color=(0.86,0.83,0.76),metallic=0.05,roughness=0.45) | group(\"tug/cabin\")\nbridge = box(3.0,2.4,1.45,at=(0.95,0,4.48)) | bevel(all,0.1,3) | mat(\"bridge_white\",color=(0.9,0.89,0.86),metallic=0.05,roughness=0.38) | group(\"tug/cabin\")\nvisor = box(3.35,2.72,0.16,at=(1.05,0,5.24)) | bevel(all,0.04,2) | mat(\"roof_slate\",color=(0.18,0.22,0.26),metallic=0.2,roughness=0.45) | group(\"tug/cabin\")\n# Recessed bridge windows\nfront_win = box(0.14,2.05,0.68,at=(2.44,0,4.58)) | mat(\"glass\",color=(0.08,0.14,0.2),metallic=0.15,roughness=0.08) | group(\"tug/glass\")\nside_win = box(2.35,2.46,0.66,at=(0.95,0,4.58)) | mat(\"glass\",color=(0.08,0.14,0.2),metallic=0.15,roughness=0.08) | group(\"tug/glass\")\nportholes = cyl(0.22,2.78,axis=y,at=[(x,0,3.05) for x in [-0.7,0.4,1.5]],segs=20) | mat(\"brass_port\",color=(0.74,0.56,0.24),metallic=0.85,roughness=0.28) | group(\"tug/trim\")\n# Sloped exhaust funnel with maritime stripe\nfunnel = cyl(0.56,1.95,at=(-0.95,0,4.6),segs=28) | rot(0,-10,0) | mat(\"funnel_orange\",color=(0.76,0.27,0.11),metallic=0.12,roughness=0.38) | group(\"tug/funnel\")\nfunnel_cap = cyl(0.58,0.42,at=(-1.12,0,5.55),segs=28) | rot(0,-10,0) | mat(\"funnel_top\",color=(0.1,0.11,0.13),metallic=0.3,roughness=0.48) | group(\"tug/funnel\")\n# Radar mast & crossbar\nmast = cone(0.11,0.05,2.4,at=(1.1,0,6.45),segs=16) | mat(\"mast\",color=(0.86,0.86,0.84),metallic=0.4,roughness=0.35) | group(\"tug/mast\")\ncrossarm = cyl(0.035,1.6,axis=y,at=(1.1,0,6.95),segs=12) | mat(\"mast\",color=(0.86,0.86,0.84),metallic=0.4,roughness=0.35) | group(\"tug/mast\")\nradar = box(0.18,1.05,0.14,at=(1.1,0,7.55)) | bevel(all,0.03,2) | mat(\"radar\",color=(0.92,0.92,0.9),metallic=0.1,roughness=0.32) | group(\"tug/mast\")\n# Aft towing bitt & winch drum\nbitt_post = cyl(0.18,0.82,at=(-3.1,0,2.52),segs=20) | mat(\"steel\",color=(0.24,0.26,0.29),metallic=0.72,roughness=0.36) | group(\"tug/deckgear\")\nbitt_bar = cyl(0.11,0.95,axis=y,at=(-3.1,0,2.78),segs=16) | mat(\"steel\",color=(0.24,0.26,0.29),metallic=0.72,roughness=0.36) | group(\"tug/deckgear\")\nwinch = cyl(0.42,1.15,axis=y,at=(-2.05,0,2.58),segs=24) | mat(\"hawser\",color=(0.56,0.48,0.34),metallic=0.05,roughness=0.82) | group(\"tug/deckgear\")\n# Life rings mounted on cabin flanks\n_ring = pipe(0.32,0.18,0.1,segs=24) | rot(90,0,0) | mat(\"lifering\",color=(0.82,0.18,0.1),metallic=0.05,roughness=0.42)\ninst(_ring,at=[(0.4,1.41,3.15),(0.4,-1.41,3.15)],name=\"liferings\") ",
   "parameters": [
     {
       "name": "length",
-      "value": 7,
+      "value": 11.5,
       "unit": "m",
-      "min": 6,
-      "max": 9,
-      "step": 0.1,
-      "label": "Length",
-      "group": "Shape"
+      "min": 8,
+      "max": 16,
+      "step": 0.5,
+      "label": "Hull length",
+      "group": "Hull"
     }
   ],
   "preview": "previews/harbor-tug.png",
   "stats": {
-    "faces": 3146,
-    "tris": 6380,
+    "faces": 664,
+    "tris": 3850,
     "watertight": true,
     "size": [
-      6.869316526973014,
-      3.5,
-      3.745
+      12.120000000000001,
+      4.1,
+      6.65
     ],
-    "parts": 6
+    "parts": 19
   },
   "units": "m"
 }

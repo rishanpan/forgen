@@ -3,37 +3,57 @@
   "title": "Studio speaker",
   "prompt": "A compact desktop loudspeaker with two drivers.",
   "category": "product",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "speaker",
     "audio",
     "woofer"
   ],
-  "notes": "Rotate driver rings together toward the front panel.",
-  "script": "depth = 90  # @param depth mm 70..135 \"Depth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbody = box(110,depth,166,z0=0) | bevel(all,6,4)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"studio-speaker/oak\")\npanel = box(100,6,154,at=(0,-depth/2,83)) | bevel(all,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"studio-speaker/iron\")\nwoofer = cyl(39,8,axis=y,at=(0,-depth/2-6,55))\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"studio-speaker/rubber\")\nrim = torus(38,2) | rot(90,0,0) | move(0,-depth/2-10,55)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"studio-speaker/steel\")\ndome = sphere(15,at=(0,-depth/2-9,55))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"studio-speaker/iron\")\ntweeter = cyl(19,7,axis=y,at=(0,-depth/2-6,126))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"studio-speaker/brass\")\n",
+  "notes": "Two-way studio reference monitor with chamfered walnut cabinet, matte-black acoustic baffle, waveguide dome tweeter, ribbed woofer cone, and bass-reflex port.",
+  "script": "depth = 235 # @param depth mm 180..320 \"Cabinet depth\" step=5 group=\"Cabinet\"\nunits(\"mm\")\nW = 205\nH = 318\ncabinet = box(W,depth,H,z0=10) | bevel(all,9,3) | mat(\"walnut\",color=(0.36,0.22,0.13),metallic=0.02,roughness=0.48) | group(\"speaker/cabinet\")\nbaffle = box(W-16,18,H-16,at=(0,-depth/2-2,10+H/2)) | bevel(all,4,3) | mat(\"baffle_black\",color=(0.11,0.12,0.13),metallic=0.1,roughness=0.58) | group(\"speaker/baffle\")\ntw_ring = pipe(38,24,10,segs=40) | rot(90,0,0) | move(0,-depth/2-9,254) | mat(\"waveguide\",color=(0.17,0.18,0.2),metallic=0.35,roughness=0.35) | group(\"speaker/tweeter\")\ntw_dome = cyl(15,8,axis=y,at=(0,-depth/2-11,254),segs=32) | bevel(all,5,3) | mat(\"silk_dome\",color=(0.26,0.24,0.22),metallic=0.2,roughness=0.3) | group(\"speaker/tweeter\")\nwf_frame = pipe(72,62,10,segs=48) | rot(90,0,0) | move(0,-depth/2-9,138) | mat(\"cast_frame\",color=(0.18,0.19,0.21),metallic=0.65,roughness=0.32) | group(\"speaker/woofer\")\nwf_surround = pipe(63,53,12,segs=48) | rot(90,0,0) | move(0,-depth/2-10,138) | mat(\"rubber\",color=(0.08,0.08,0.09),metallic=0.02,roughness=0.82) | group(\"speaker/woofer\")\nwf_cone = cone(54,18,16,segs=48) | rot(90,0,0) | move(0,-depth/2-4,138) | mat(\"kevlar_cone\",color=(0.68,0.52,0.18),metallic=0.18,roughness=0.45) | group(\"speaker/woofer\")\nwf_cap = cyl(17,10,axis=y,at=(0,-depth/2-8,138),segs=32) | bevel(all,5,3) | mat(\"dustcap\",color=(0.1,0.11,0.12),metallic=0.15,roughness=0.38) | group(\"speaker/woofer\")\nport = box(136,16,18,at=(0,-depth/2-6,42)) | bevel(all,4,2) | mat(\"port_dark\",color=(0.05,0.05,0.06),metallic=0.05,roughness=0.8) | group(\"speaker/baffle\")\nfeet = cyl(16,10,at=[(sx*74,sy*(depth/2-34),5) for sx in [-1,1] for sy in [-1,1]],segs=20) | mat(\"rubber\",color=(0.08,0.08,0.09),metallic=0.02,roughness=0.85) | group(\"speaker/feet\")",
   "parameters": [
     {
       "name": "depth",
-      "value": 90,
+      "value": 235,
       "unit": "mm",
-      "min": 70,
-      "max": 135,
+      "min": 180,
+      "max": 320,
+      "step": 5,
+      "label": "Cabinet depth",
+      "group": "Cabinet"
+    },
+    {
+      "name": "W",
+      "value": 205,
+      "unit": "",
+      "min": 0,
+      "max": 410,
       "step": 1,
-      "label": "Depth",
-      "group": "Shape"
+      "label": "W",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 318,
+      "unit": "",
+      "min": 0,
+      "max": 636,
+      "step": 1,
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/studio-speaker.png",
   "stats": {
-    "faces": 1300,
-    "tris": 2512,
+    "faces": 2768,
+    "tris": 4536,
     "watertight": true,
     "size": [
-      110,
-      114,
-      166
+      205,
+      251,
+      328
     ],
-    "parts": 6
+    "parts": 10
   },
   "units": "mm"
 }

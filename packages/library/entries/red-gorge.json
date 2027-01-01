@@ -3,96 +3,36 @@
   "title": "Red gorge",
   "prompt": "A river cuts through striated red canyon walls and scattered boulders.",
   "category": "landscape",
-  "detail": "high",
+  "detail": "standard",
   "tags": [
     "canyon",
     "desert",
     "terrain",
     "erosion"
   ],
-  "notes": "A river cuts through striated red canyon walls and scattered boulders. Keep the material boundaries and named assemblies independently editable.",
-  "script": "extent = 120 # @param extent m 80..400 \"Site width\" step=5 group=\"Terrain\"\nrelief = 18 # @param relief m 5..50 \"Relief\" step=1 group=\"Terrain\"\nseed = 18 # @param seed count 0..10000 \"Noise seed\" step=1 group=\"Terrain\"\nwarp = 0.16 # @param warp ratio 0..0.6 \"Domain warp\" step=0.01 group=\"Terrain\"\nerosion = 0.8 # @param erosion ratio 0..1 \"Erosion\" step=0.05 group=\"Terrain\"\nlevel = 0 # @param level m 0..16 \"Water level\" step=0.25 group=\"Water\"\ndensity = 0.9 # @param density ratio 0..1 \"Ground cover\" step=0.05 group=\"Biomes\"\nunits(\"m\")\nlandscape(size=extent,height=relief,seed=seed,warp=warp,erosion=erosion,shape=\"canyon\",palette=\"desert\",sea=level,river=1,scatter=density)",
+  "notes": "Staged HD red-rock canyon gorge with layered sandstone walls, boulders, and desert floor.",
+  "script": "seed = 84 # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n# part landscape\nhd_landscape(preset=\"canyon\", seed=seed)",
   "parameters": [
     {
-      "name": "extent",
-      "value": 120,
-      "unit": "m",
-      "min": 80,
-      "max": 400,
-      "step": 5,
-      "label": "Site width",
-      "group": "Terrain"
-    },
-    {
-      "name": "relief",
-      "value": 18,
-      "unit": "m",
-      "min": 5,
-      "max": 50,
-      "step": 1,
-      "label": "Relief",
-      "group": "Terrain"
-    },
-    {
       "name": "seed",
-      "value": 18,
+      "value": 84,
       "unit": "count",
-      "min": 0,
-      "max": 10000,
+      "min": 1,
+      "max": 999,
       "step": 1,
-      "label": "Noise seed",
-      "group": "Terrain"
-    },
-    {
-      "name": "warp",
-      "value": 0.16,
-      "unit": "ratio",
-      "min": 0,
-      "max": 0.6,
-      "step": 0.01,
-      "label": "Domain warp",
-      "group": "Terrain"
-    },
-    {
-      "name": "erosion",
-      "value": 0.8,
-      "unit": "ratio",
-      "min": 0,
-      "max": 1,
-      "step": 0.05,
-      "label": "Erosion",
-      "group": "Terrain"
-    },
-    {
-      "name": "level",
-      "value": 0,
-      "unit": "m",
-      "min": 0,
-      "max": 16,
-      "step": 0.25,
-      "label": "Water level",
-      "group": "Water"
-    },
-    {
-      "name": "density",
-      "value": 0.9,
-      "unit": "ratio",
-      "min": 0,
-      "max": 1,
-      "step": 0.05,
-      "label": "Ground cover",
-      "group": "Biomes"
+      "label": "Seed",
+      "group": "Shape"
     }
   ],
   "preview": "previews/red-gorge.png",
   "stats": {
-    "faces": 194282,
-    "tris": 214016,
+    "faces": 4480,
+    "tris": 637400,
     "watertight": true,
     "size": [
-      120,
-      120,
-      16.3123632
+      190,
+      190,
+      44.16872000000001
     ],
     "parts": 5
   },

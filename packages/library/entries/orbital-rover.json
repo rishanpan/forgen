@@ -10,31 +10,31 @@
     "wheels",
     "suspension"
   ],
-  "notes": "A six wheel exploration rover with treaded wheels, optical mast, solar panels and sprung axles. Keep the material boundaries and named assemblies independently editable.",
-  "script": "radius = 30 # @param radius mm 28..36 \"Outer radius\" step=1 group=\"Profile\"\nunits(\"mm\")\n\nbody = box(226,105,46,z0=36) | bevel(all,9,detail*2) | color(0.8,0.52,0.18)\n_wheel = torus(radius-7,7,segs=24*detail,rings=12*detail) | rot(90,0,0) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\n_hub = cyl(radius-11,17,segs=24*detail) | bevel(all,1.3,detail) | rot(90,0,0) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\n\naxles = cyl(4,152,axis=y,at=[(i*80,0,radius) for i in [-1,0,1]]) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\ninst(_wheel,at=[(80*i,68*j,radius) for i in [-1,0,1] for j in [-1,1]],name=\"wheels\")\ninst(_hub,at=[(80*i,68*j,radius) for i in [-1,0,1] for j in [-1,1]],name=\"hubs\")\nmast = cyl(4,60,z0=82,segs=24*detail) | move(80,0,0) | mat(\"alloy\",color=(0.59,0.62,0.65),metallic=0.82,roughness=0.26)\noptics = box(19,54,21,at=(80,0,143)) | bevel(all,3,detail) | mat(\"carbon\",color=(0.14,0.16,0.18),metallic=0.25,roughness=0.48)\ncells = box(18,30,3,at=[(i*20-96,j*32,83.5) for i in range(8) for j in [-1,0,1]]) | bevel(all,0.5,detail) | color(0.11,0.2,0.32)",
+  "notes": "Planetary exploration rover with rocker-bogie 6-wheel suspension, treaded aluminum wheels, gold MLI chassis, stereo mast-cam, high-gain dish antenna, and finned RTG.",
+  "script": "wheelbase = 1.9 # @param wheelbase m 1.4..2.4 \"Wheelbase\" step=0.1 group=\"Chassis\"\nunits(\"m\")\n# Warm thermal-blanket chassis & white composite equipment deck\nchassis = box(1.38,0.92,0.44,at=(0,0,0.68)) | bevel(all,0.06,3) | mat(\"thermal_white\",color=(0.88,0.87,0.84),metallic=0.12,roughness=0.38) | group(\"rover/body\")\nmli = box(1.22,0.96,0.28,at=(0,0,0.64)) | bevel(all,0.03,2) | mat(\"gold_mli\",color=(0.78,0.58,0.18),metallic=0.86,roughness=0.28) | group(\"rover/body\")\ndeck = box(1.48,1.08,0.06,at=(0,0,0.93)) | bevel(all,0.02,2) | mat(\"deck_ti\",color=(0.68,0.7,0.73),metallic=0.78,roughness=0.32) | group(\"rover/body\")\n# Solar array wing panels\nsolar = box(1.18,0.96,0.025,at=(-0.08,0,0.975)) | mat(\"solar_cell\",color=(0.07,0.12,0.26),metallic=0.45,roughness=0.16) | group(\"rover/solar\")\n# Finned aft RTG power source\nrtg_core = cyl(0.14,0.68,at=(-0.82,0,0.78),segs=20) | rot(0,-35,0) | mat(\"rtg_dark\",color=(0.18,0.19,0.21),metallic=0.65,roughness=0.42) | group(\"rover/rtg\")\nrtg_fins = box(0.02,0.42,0.56,at=(-0.82,0,0.78)) | rot(0,-35,0) | mat(\"rtg_fin\",color=(0.32,0.34,0.36),metallic=0.75,roughness=0.36) | group(\"rover/rtg\")\n# 6-wheel rocker-bogie aluminum wheels with hub drives & cleats\nxs = [-wheelbase/2, 0, wheelbase/2]\ntires = pipe(0.24,0.19,0.19,segs=28) | rot(90,0,0) | mat(\"ti_wheel\",color=(0.34,0.36,0.39),metallic=0.82,roughness=0.34)\ninst(tires,at=[(x,s*0.68,0.24) for x in xs for s in [-1,1]],name=\"wheels\") \nhubs = cyl(0.1,0.22,axis=y,at=[(x,s*0.68,0.24) for x in xs for s in [-1,1]],segs=18) | mat(\"hub_gold\",color=(0.72,0.55,0.2),metallic=0.85,roughness=0.28) | group(\"rover/wheels\")\n# Rocker-bogie suspension struts\nrocker_long = cyl(0.032,wheelbase,axis=x,at=[(0,s*0.58,0.48) for s in [-1,1]],segs=14) | mat(\"titanium\",color=(0.72,0.74,0.77),metallic=0.85,roughness=0.26) | group(\"rover/suspension\")\nlegs = cyl(0.028,0.34,at=[(x,s*0.58,0.34) for x in xs for s in [-1,1]],segs=12) | mat(\"titanium\",color=(0.72,0.74,0.77),metallic=0.85,roughness=0.26) | group(\"rover/suspension\")\n# Articulated camera mast & stereo Navcam/Mastcam head\nmast = cyl(0.045,0.78,at=(0.48,0.18,1.32),segs=16) | mat(\"mast_white\",color=(0.88,0.88,0.86),metallic=0.2,roughness=0.35) | group(\"rover/mast\")\ncam_head = box(0.22,0.34,0.16,at=(0.52,0.18,1.76)) | bevel(all,0.025,2) | mat(\"cam_white\",color=(0.9,0.9,0.88),metallic=0.15,roughness=0.32) | group(\"rover/mast\")\nlenses = cyl(0.042,0.06,axis=x,at=[(0.64,0.18+d,1.76) for d in [-0.09,0.09]],segs=18) | mat(\"lens\",color=(0.05,0.09,0.16),metallic=0.2,roughness=0.06) | group(\"rover/mast\")\n# Parabolic high-gain dish antenna\ndish_stem = cyl(0.028,0.34,at=(-0.38,-0.28,1.12),segs=14) | mat(\"titanium\",color=(0.72,0.74,0.77),metallic=0.85,roughness=0.26) | group(\"rover/comms\")\ndish = revolve([(0,0),(0.05,0),(0.26,0.06),(0.3,0.11),(0.28,0.12),(0.04,0.02),(0,0.02)],segs=32) | rot(0,32,-25) | move(-0.38,-0.28,1.28) | mat(\"dish_white\",color=(0.9,0.9,0.88),metallic=0.2,roughness=0.3) | group(\"rover/comms\")\nfeed = cyl(0.018,0.22,at=(-0.29,-0.32,1.42),segs=12) | rot(0,32,-25) | mat(\"feed_gold\",color=(0.78,0.58,0.18),metallic=0.85,roughness=0.25) | group(\"rover/comms\")",
   "parameters": [
     {
-      "name": "radius",
-      "value": 30,
-      "unit": "mm",
-      "min": 28,
-      "max": 36,
-      "step": 1,
-      "label": "Outer radius",
-      "group": "Profile"
+      "name": "wheelbase",
+      "value": 1.9,
+      "unit": "m",
+      "min": 1.4,
+      "max": 2.4,
+      "step": 0.1,
+      "label": "Wheelbase",
+      "group": "Chassis"
     }
   ],
   "preview": "previews/orbital-rover.png",
   "stats": {
-    "faces": 3392,
-    "tris": 53360,
+    "faces": 962,
+    "tris": 3488,
     "watertight": true,
     "size": [
-      226,
-      152,
-      127.5
+      2.4787915712306035,
+      1.58,
+      2.08
     ],
-    "parts": 5
+    "parts": 16
   },
-  "units": "mm"
+  "units": "m"
 }

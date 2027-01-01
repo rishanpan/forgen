@@ -69,7 +69,7 @@ export class Library {
       for (const e of list) {
         if (
           e.preview !== "previews/" + e.id + ".png" ||
-          (!e.stats.watertight && !(e.stats.tris > 0 && /\b(?:quadruped_dog|quadruped_horse|humanoid_base|mannequin|bird|rock|boulder_cluster|cliff_face|vehicle|canyon_flight|hd_vehicle|hd_animal|hd_character)\s*\(|load\(\s*"forgen_/.test(e.script))) ||
+          (!e.stats.watertight && !(e.stats.tris > 0 && /\b(?:quadruped_dog|quadruped_horse|humanoid_base|mannequin|bird|rock|boulder_cluster|cliff_face|vehicle|canyon_flight|hd_vehicle|hd_animal|hd_character|hd_landscape)\s*\(|load\(\s*"forgen_/.test(e.script))) ||
           this.entries.has(e.id)
         )
           throw Error("Invalid reference index");

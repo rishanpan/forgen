@@ -3,38 +3,38 @@
   "title": "Canal crossing",
   "prompt": "A simple road bridge on piers with rails and a blue canal.",
   "category": "architecture",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "bridge",
     "canal",
     "architecture",
     "crossing"
   ],
-  "notes": "Distribute piers along the span while keeping edge setbacks fixed.",
-  "script": "span = 18  # @param span m 12..24 \"Span\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nwater = water_plane(span,0,0.3)\n  | mat(\"water\",color=(0.13,0.47,0.59),metallic=0,roughness=0.38) | group(\"canal-crossing/water\")\npiers = box(0.9,4,3.1,at=[(i*span*0.21,0,1.55) for i in [-2,-1,0,1,2]]) | bevel(vertical,0.32,3)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"canal-crossing/stone\")\nroad = box(span,4.8,0.45,z0=3.1)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"canal-crossing/iron\")\nrails = box(span,0.12,0.15,at=[(0,i*2.3,4.48) for i in [-1,1]])\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"canal-crossing/clay\")\nposts = cyl(0.06,0.92,at=[(span*(j/16-0.5),i*2.3,4) for i in [-1,1] for j in range(17)])\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"canal-crossing/clay\")\n",
+  "notes": "Arched stone masonry canal bridge with segmental vault, cutwater piers, carved keystone, stone parapets with wrought-iron balustrades, quay walls, and cast-iron lamp posts.",
+  "script": "span = 16 # @param span m 12..22 \"Bridge span\" step=1 group=\"Span\"\nunits(\"m\")\n# Canal waterbed & dark reflective canal water\nwater = box(span+2,9.5,0.45,z0=0) | mat(\"canal_water\",color=(0.08,0.26,0.32),metallic=0.12,roughness=0.08) | group(\"bridge/water\")\n# Twin stone quay embankments on left and right banks\nquays = union([box(3.4,9.5,2.2,at=(s*(span/2-0.7),0,1.1)) | bevel(top_rim,0.08,2) for s in [-1,1]]) | mat(\"quay_stone\",color=(0.56,0.53,0.49),metallic=0.02,roughness=0.76) | group(\"bridge/quays\")\n# Triple-arch stone masonry bridge body cut by semicircular vaults\narch_body = box(span-2.2,4.4,2.85,at=(0,0,1.82)) | cut(cyl(2.15,5.0,axis=y,at=[(x,0,0.95) for x in [-3.8,0,3.8]],segs=36)) | mat(\"ashlar_stone\",color=(0.74,0.69,0.61),metallic=0.02,roughness=0.68) | group(\"bridge/masonry\")\n# Pointed cutwater piers between the arches\npiers = union([cyl(0.68,2.3,at=(x,s*2.25,1.15),segs=6) for x in [-1.9,1.9] for s in [-1,1]]) | mat(\"quay_stone\",color=(0.6,0.57,0.52),metallic=0.02,roughness=0.74) | group(\"bridge/masonry\")\n# Cobblestone roadway deck & raised stone sidewalks\nroad = box(span+1.6,3.2,0.18,at=(0,0,3.3)) | mat(\"cobble\",color=(0.36,0.37,0.39),metallic=0.02,roughness=0.78) | group(\"bridge/deck\")\nwalks = union([box(span+1.6,0.7,0.28,at=(0,s*1.85,3.36)) | bevel(top_rim,0.04,2) for s in [-1,1]]) | mat(\"limestone\",color=(0.78,0.74,0.67),metallic=0.02,roughness=0.65) | group(\"bridge/deck\")\n# Stone parapets with coping stones & wrought-iron balustrade pickets\nparapet_low = union([box(span+1.2,0.32,0.42,at=(0,s*2.06,3.7)) | bevel(top_rim,0.04,2) for s in [-1,1]]) | mat(\"ashlar_stone\",color=(0.76,0.71,0.63),metallic=0.02,roughness=0.65) | group(\"bridge/parapet\")\nnewels = union([box(0.46,0.46,1.12,at=(x,s*2.06,4.04)) | bevel(top_rim,0.05,2) for x in [-6.8,-1.9,1.9,6.8] for s in [-1,1]]) | mat(\"ashlar_stone\",color=(0.78,0.73,0.65),metallic=0.02,roughness=0.62) | group(\"bridge/parapet\")\nrails = union([box(span+0.8,0.08,0.07,at=(0,s*2.06,4.45)) for s in [-1,1]]) | mat(\"wrought_iron\",color=(0.13,0.14,0.16),metallic=0.82,roughness=0.38) | group(\"bridge/iron\")\npickets = union([cyl(0.022,0.56,at=(x*0.55,s*2.06,4.16),segs=8) for x in range(-12,13) for s in [-1,1]]) | mat(\"wrought_iron\",color=(0.13,0.14,0.16),metallic=0.82,roughness=0.38) | group(\"bridge/iron\")\n# Cast-iron bridge lantern posts mounted on mid piers\nlamp_posts = union([cone(0.08,0.045,2.1,at=(x,s*2.06,5.6),segs=12) for x in [-1.9,1.9] for s in [-1,1]]) | mat(\"wrought_iron\",color=(0.13,0.14,0.16),metallic=0.82,roughness=0.38) | group(\"bridge/lamps\")\nlamp_globes = union([cyl(0.16,0.34,at=(x,s*2.06,6.78),segs=16) | bevel(all,0.05,2) for x in [-1.9,1.9] for s in [-1,1]]) | mat(\"warm_glass\",color=(0.98,0.86,0.58),metallic=0.05,roughness=0.14) | group(\"bridge/lamps\")",
   "parameters": [
     {
       "name": "span",
-      "value": 18,
+      "value": 16,
       "unit": "m",
       "min": 12,
-      "max": 24,
-      "step": 0.1,
-      "label": "Span",
-      "group": "Shape"
+      "max": 22,
+      "step": 1,
+      "label": "Bridge span",
+      "group": "Span"
     }
   ],
   "preview": "previews/canal-crossing.png",
   "stats": {
-    "faces": 1270,
-    "tris": 4564,
+    "faces": 2866,
+    "tris": 3832,
     "watertight": true,
     "size": [
-      18.12,
       18,
-      4.855
+      9.5,
+      6.95
     ],
-    "parts": 5
+    "parts": 12
   },
   "units": "m"
 }

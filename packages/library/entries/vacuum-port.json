@@ -3,38 +3,38 @@
   "title": "Vacuum port",
   "prompt": "A barbed hose adapter on a hex wrench base.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "hose",
     "pipe",
     "pneumatic",
     "barb"
   ],
-  "notes": "Build three hose retention ramps into a hollow radial profile.",
-  "script": "bore = 4  # @param bore mm 2..5 \"Bore\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nhex = cyl(13,7,segs=6,z0=0) | bevel(all,0.6) | cut(cyl(bore,16))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"vacuum-port/brass\")\ntube = revolve([(bore,7),(8,7),(8,12),(6,17),(8,17),(6,22),(8,22),(6,27),(bore,27)])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"vacuum-port/steel\")\n",
+  "notes": "Machined stainless steel KF-25 vacuum port and triple-barb hose adapter with chamfered hex wrench flats, O-ring centering lip, and precision bore.",
+  "script": "bore = 8 # @param bore mm 5..14 \"Inner bore\" step=1 group=\"Port\"\nunits(\"mm\")\n# Machined stainless steel KF flange base & hex wrench flats\nflange = pipe(20,bore,6,z0=0,segs=48) | bevel(all,1,2) | mat(\"stainless\",color=(0.78,0.8,0.83),metallic=0.92,roughness=0.2) | group(\"port/flange\")\nhex = cyl(15,10,segs=6,z0=6) | bevel(all,0.9,2) | cut(cyl(bore,14,z0=4,segs=28)) | mat(\"brass\",color=(0.8,0.6,0.24),metallic=0.9,roughness=0.22) | group(\"port/hex\")\n# Stepped triple-barb stainless hose tail\nbarbs = revolve([(bore,16),(12.5,16),(12.5,21),(10,22),(12.8,24),(10,29),(12.6,31),(10,36),(12.2,38),(9.8,44),(bore,44)],segs=48) | mat(\"stainless\",color=(0.78,0.8,0.83),metallic=0.92,roughness=0.18) | group(\"port/barbs\")",
   "parameters": [
     {
       "name": "bore",
-      "value": 4,
+      "value": 8,
       "unit": "mm",
-      "min": 2,
-      "max": 5,
+      "min": 5,
+      "max": 14,
       "step": 1,
-      "label": "Bore",
-      "group": "Shape"
+      "label": "Inner bore",
+      "group": "Port"
     }
   ],
   "preview": "previews/vacuum-port.png",
   "stats": {
-    "faces": 520,
-    "tris": 776,
+    "faces": 2338,
+    "tris": 3616,
     "watertight": true,
     "size": [
-      25.399999999999995,
-      22.516660498395403,
-      27
+      39.93452677917406,
+      39.934526779174064,
+      44
     ],
-    "parts": 2
+    "parts": 3
   },
   "units": "mm"
 }

@@ -3,38 +3,58 @@
   "title": "Kitchen bay",
   "prompt": "An L-shaped kitchen with an island and hanging lights.",
   "category": "interior",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "kitchen",
     "island",
     "counter",
     "room"
   ],
-  "notes": "Align the island worktop and pendants on a common centerline.",
-  "script": "width = 2.8  # @param width m 2..3.6 \"Width\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nfloor = ground_slab(6,5,0.16)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"kitchen-bay/oak\")\nrear = open_wall(6,0.2,3,2.8,1.5,0.95) | move(0,2.4,0)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"kitchen-bay/ivory\")\nside = box(0.2,4.8,3,at=(-2.9,-0.1,1.5))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"kitchen-bay/moss\")\ncounter = box(5.6,0.8,0.9,at=(0,1.9,0.45))\n  | mat(\"pine\",color=(0.09,0.29,0.19),metallic=0,roughness=0.38) | group(\"kitchen-bay/pine\")\nreturnunit = box(0.8,3.4,0.9,at=(-2.4,-0.2,0.45))\n  | mat(\"pine\",color=(0.09,0.29,0.19),metallic=0,roughness=0.38) | group(\"kitchen-bay/pine\")\nislandbase = box(width,1,0.94,at=(0.5,-0.6,0.47))\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"kitchen-bay/oak\")\nstonework = box(width+0.2,1.2,0.09,at=(0.5,-0.6,0.985)) | bevel(all,0.03)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"kitchen-bay/ivory\")\ncords = cyl(0.02,0.8,at=[(0.5+i*0.8,-0.6,2.6) for i in [-1,0,1]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"kitchen-bay/iron\")\nlamps = cone(0.23,0.05,0.28,at=[(0.5+i*0.8,-0.6,2.06) for i in [-1,0,1]])\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"kitchen-bay/brass\")\n",
+  "notes": "Modern architectural kitchen cutaway with sage shaker cabinets, marble countertops, island with bar stools, stainless range hood, sink and brass faucet, and pendant lights.",
+  "script": "width = 6.2 # @param width m 5..8 \"Kitchen width\" step=0.2 group=\"Layout\"\nunits(\"m\")\nD = 5.0\nH = 3.1\n# Warm tile floor & cutaway plaster walls\nfloor = box(width,D,0.18,z0=0) | mat(\"stone_tile\",color=(0.79,0.76,0.7),metallic=0.02,roughness=0.52) | group(\"kitchen/room\")\nwall_b = box(width,0.2,H,at=(0,D/2-0.1,0.18+H/2)) | mat(\"plaster\",color=(0.92,0.9,0.86),metallic=0.0,roughness=0.76) | group(\"kitchen/room\")\nwall_l = box(0.2,D,H,at=(-width/2+0.1,0,0.18+H/2)) | mat(\"plaster\",color=(0.92,0.9,0.86),metallic=0.0,roughness=0.76) | group(\"kitchen/room\")\n# L-shaped sage-green shaker base cabinets & marble countertops\nbase_b = box(width-0.4,0.68,0.88,at=(0.1,D/2-0.54,0.62)) | bevel(all,0.015,2) | mat(\"sage_cab\",color=(0.25,0.36,0.31),metallic=0.04,roughness=0.48) | group(\"kitchen/cabinets\")\nbase_l = box(0.68,D-1.2,0.88,at=(-width/2+0.54,-0.3,0.62)) | bevel(all,0.015,2) | mat(\"sage_cab\",color=(0.25,0.36,0.31),metallic=0.04,roughness=0.48) | group(\"kitchen/cabinets\")\nctr_b = box(width-0.36,0.74,0.055,at=(0.1,D/2-0.54,1.08)) | bevel(all,0.01,2) | mat(\"marble\",color=(0.93,0.92,0.9),metallic=0.04,roughness=0.22) | group(\"kitchen/counters\")\nctr_l = box(0.74,D-1.15,0.055,at=(-width/2+0.54,-0.3,1.08)) | bevel(all,0.01,2) | mat(\"marble\",color=(0.93,0.92,0.9),metallic=0.04,roughness=0.22) | group(\"kitchen/counters\")\n# Upper wall cabinets & brushed stainless chimney range hood\nuppers = union([box(1.55,0.38,0.86,at=(x,D/2-0.39,2.15)) | bevel(all,0.015,2) for x in [-1.65, 1.75]]) | mat(\"sage_cab\",color=(0.25,0.36,0.31),metallic=0.04,roughness=0.48) | group(\"kitchen/cabinets\")\nhood_base = box(0.98,0.56,0.14,at=(0.05,D/2-0.48,1.88)) | bevel(all,0.02,2) | mat(\"stainless\",color=(0.76,0.78,0.8),metallic=0.88,roughness=0.24) | group(\"kitchen/appliances\")\nhood_flue = box(0.36,0.32,1.15,at=(0.05,D/2-0.36,2.52)) | mat(\"stainless\",color=(0.76,0.78,0.8),metallic=0.88,roughness=0.24) | group(\"kitchen/appliances\")\ncooktop = box(0.84,0.54,0.03,at=(0.05,D/2-0.54,1.115)) | mat(\"glass_black\",color=(0.08,0.09,0.1),metallic=0.2,roughness=0.08) | group(\"kitchen/appliances\")\n# Walnut & marble center kitchen island with 3 bar stools\nisland = box(2.55,1.02,0.88,at=(0.45,-0.35,0.62)) | bevel(all,0.02,2) | mat(\"walnut\",color=(0.38,0.23,0.13),metallic=0.02,roughness=0.44) | group(\"kitchen/island\")\nisland_top = box(2.68,1.18,0.06,at=(0.45,-0.35,1.09)) | bevel(all,0.015,2) | mat(\"marble\",color=(0.94,0.93,0.91),metallic=0.04,roughness=0.2) | group(\"kitchen/island\")\n# 3 bar stools along island overhang\n_stool = union([cyl(0.18,0.06,at=(0,0,0.76),segs=24) | bevel(all,0.015,2) | mat(\"leather\",color=(0.46,0.26,0.14),metallic=0.04,roughness=0.52), union([cyl(0.016,0.56,at=(0.13*cos(i*1.57+0.78),0.13*sin(i*1.57+0.78),0.46),segs=10) for i in range(4)]) | mat(\"iron\",color=(0.14,0.15,0.17),metallic=0.8,roughness=0.35)])\ninst(_stool,at=[(x,-1.18,0) for x in [-0.35,0.45,1.25]],name=\"stools\") \n# Twin brass dome pendant lights over island\npendants = union([cone(0.18,0.04,0.2,at=(x,-0.35,2.35),segs=24) for x in [-0.15,1.05]]) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"kitchen/lights\")\ncords = union([cyl(0.012,0.75,at=(x,-0.35,2.78),segs=10) for x in [-0.15,1.05]]) | mat(\"iron\",color=(0.12,0.13,0.15),metallic=0.5,roughness=0.4) | group(\"kitchen/lights\")",
   "parameters": [
     {
       "name": "width",
-      "value": 2.8,
+      "value": 6.2,
       "unit": "m",
-      "min": 2,
-      "max": 3.6,
-      "step": 0.1,
-      "label": "Width",
-      "group": "Shape"
+      "min": 5,
+      "max": 8,
+      "step": 0.2,
+      "label": "Kitchen width",
+      "group": "Layout"
+    },
+    {
+      "name": "D",
+      "value": 5,
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "label": "D",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 3.1,
+      "unit": "",
+      "min": 0,
+      "max": 6.2,
+      "step": 0.031,
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/kitchen-bay.png",
   "stats": {
-    "faces": 340,
-    "tris": 992,
+    "faces": 664,
+    "tris": 3652,
     "watertight": true,
     "size": [
-      6,
+      6.2,
       5,
-      3.16
+      3.2800000000000002
     ],
-    "parts": 9
+    "parts": 15
   },
   "units": "m"
 }

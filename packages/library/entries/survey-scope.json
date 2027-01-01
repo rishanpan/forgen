@@ -3,38 +3,38 @@
   "title": "Survey scope",
   "prompt": "Make a collapsible brass telescope with dark collars.",
   "category": "prop",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "scope",
     "optical",
     "spyglass",
     "lens"
   ],
-  "notes": "Align concentric tubes on the viewing axis.",
-  "script": "extension = 66  # @param extension mm 32..96 \"Extension\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbody = pipe(25,20,100,z0=0) | rot(0,90,0)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"survey-scope/brass\")\nslide = pipe(20,17,extension,z0=100) | rot(0,90,0)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-scope/iron\")\neye = pipe(23,12,10,z0=100+extension) | rot(0,90,0)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"survey-scope/brass\")\nrim = pipe(29,25,14,z0=0) | rot(0,90,0)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"survey-scope/rubber\")\nlens = cyl(20,3,z0=3) | rot(0,90,0)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"survey-scope/glass\")\n",
+  "notes": "Precision brass and matte-black surveying spotting scope with extendable lens hood, knurled focus ring, coated objective lens, eyepiece, and tripod mount.",
+  "script": "length = 260 # @param length mm 180..360 \"Scope length\" step=10 group=\"Form\"\nunits(\"mm\")\ns = length / 260.0\n# Stepped matte-anodized optical barrel with brass trim rings\nbarrel = revolve([(0,0),(21*s,0),(21*s,28*s),(18*s,34*s),(18*s,68*s),(22*s,76*s),(22*s,148*s),(28*s,162*s),(29*s,245*s),(26*s,245*s),(26*s,228*s),(0,228*s)],segs=48) | rot(0,90,0) | move(-125*s,0,46*s) | mat(\"anodized_black\",color=(0.14,0.15,0.17),metallic=0.55,roughness=0.34) | group(\"scope/barrel\")\nbrass_rings = union([pipe(23.4*s,21.5*s,8*s,z0=z*s,segs=48) for z in [78, 138, 168]]) | rot(0,90,0) | move(-125*s,0,46*s) | mat(\"brass\",color=(0.78,0.58,0.22),metallic=0.9,roughness=0.22) | group(\"scope/trim\")\n# Knurled rubberized focus collar\nknurl_base = cyl(24.5*s,34*s,axis=x,at=(-15*s,0,46*s),segs=48) | mat(\"rubber_grip\",color=(0.1,0.1,0.11),metallic=0.05,roughness=0.82) | group(\"scope/focus\")\n# Multi-coated objective lens & eyepiece glass\nobj_lens = cyl(25.5*s,4*s,axis=x,at=(104*s,0,46*s),segs=36) | mat(\"ar_glass\",color=(0.08,0.24,0.34),metallic=0.2,roughness=0.05) | group(\"scope/optics\")\neye_cup = pipe(21*s,14*s,18*s,segs=36) | rot(0,90,0) | move(-138*s,0,46*s) | mat(\"rubber_grip\",color=(0.09,0.09,0.1),metallic=0.05,roughness=0.85) | group(\"scope/optics\")\n# Tripod mounting collar & machined dovetail foot\ncollar = pipe(26*s,21.5*s,22*s,segs=40) | rot(0,90,0) | move(-28*s,0,46*s) | mat(\"brass\",color=(0.78,0.58,0.22),metallic=0.88,roughness=0.24) | group(\"scope/mount\")\nfoot = box(54*s,34*s,14*s,at=(-17*s,0,10*s)) | bevel(all,2.5*s,2) | mat(\"anodized_black\",color=(0.16,0.17,0.19),metallic=0.65,roughness=0.3) | group(\"scope/mount\")\nstem = box(22*s,18*s,16*s,at=(-17*s,0,22*s)) | mat(\"brass\",color=(0.78,0.58,0.22),metallic=0.88,roughness=0.24) | group(\"scope/mount\")",
   "parameters": [
     {
-      "name": "extension",
-      "value": 66,
+      "name": "length",
+      "value": 260,
       "unit": "mm",
-      "min": 32,
-      "max": 96,
-      "step": 1,
-      "label": "Extension",
-      "group": "Shape"
+      "min": 180,
+      "max": 360,
+      "step": 10,
+      "label": "Scope length",
+      "group": "Form"
     }
   ],
   "preview": "previews/survey-scope.png",
   "stats": {
-    "faces": 546,
-    "tris": 1148,
+    "faces": 1564,
+    "tris": 3152,
     "watertight": true,
     "size": [
-      176,
+      267,
       58,
-      58
+      72.00000000000001
     ],
-    "parts": 5
+    "parts": 8
   },
   "units": "mm"
 }

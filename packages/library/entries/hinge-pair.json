@@ -3,38 +3,38 @@
   "title": "Hinge pair",
   "prompt": "Build two hinge leaves with interlocking knuckles and a pin.",
   "category": "assembly",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "assembly",
     "hinge",
     "pin",
     "joint"
   ],
-  "notes": "Alternate knuckles on a shared Z axis with axial gaps.",
-  "script": "length = 72  # @param length mm 55..100 \"Length\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nleft = box(30,4,length,at=(-20,0,length/2)) | cut(cyl(3,9,axis=y,at=[(-24,0,length*i) for i in [0.22,0.78]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"hinge-pair/steel\")\nright = box(30,4,length,at=(20,0,length/2)) | cut(cyl(3,9,axis=y,at=[(24,0,length*i) for i in [0.22,0.78]]))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"hinge-pair/steel\")\nends = pipe(6,3,length/3-0.5,at=[(0,0,length*i/6) for i in [1,5]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"hinge-pair/iron\")\ncenter = pipe(6,3,length/3-0.5,z0=length/3+0.25)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"hinge-pair/brass\")\npin = cyl(2.9,length+2,z0=-1)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"hinge-pair/steel\")\ncap = cyl(5,2,z0=length+1)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"hinge-pair/brass\")\n",
+  "notes": "Architectural brushed-brass butt hinge with interlocking 5-knuckle barrel, finial pin caps, chamfered leaves, and 6 countersunk screw holes.",
+  "script": "length = 92 # @param length mm 60..130 \"Hinge height\" step=4 group=\"Form\"\nunits(\"mm\")\n# Left & right brushed brass leaves with countersunk mounting bores\nleft = box(34,4.5,length,at=(-21,0,length/2)) | bevel(all,0.9,2) | cut(cyl(3.2,10,axis=y,at=[(-23,0,z) for z in [length*0.2,length*0.5,length*0.8]],segs=16)) | mat(\"brushed_brass\",color=(0.78,0.6,0.24),metallic=0.9,roughness=0.24) | group(\"hinge/leaves\")\nright = box(34,4.5,length,at=(21,0,length/2)) | bevel(all,0.9,2) | cut(cyl(3.2,10,axis=y,at=[(23,0,z) for z in [length*0.2,length*0.5,length*0.8]],segs=16)) | mat(\"brushed_brass\",color=(0.78,0.6,0.24),metallic=0.9,roughness=0.24) | group(\"hinge/leaves\")\n# 5-knuckle barrel & stainless hinge pin with turned finials\nknuckles = union([cyl(6.8,length/5-1.2,at=(0,0,(i+0.5)*length/5),segs=28) | bevel(all,0.9,2) for i in range(5)]) | mat(\"brushed_brass\",color=(0.76,0.58,0.22),metallic=0.9,roughness=0.24) | group(\"hinge/barrel\")\npin = cyl(4.2,length+14,at=(0,0,length/2),segs=20) | mat(\"stainless\",color=(0.8,0.82,0.85),metallic=0.92,roughness=0.18) | group(\"hinge/pin\")\nfinials = union([cyl(6.4,5,at=(0,0,z),segs=24) | bevel(all,2,3) for z in [-4,length+4]]) | mat(\"brushed_brass\",color=(0.82,0.64,0.26),metallic=0.92,roughness=0.2) | group(\"hinge/pin\")",
   "parameters": [
     {
       "name": "length",
-      "value": 72,
+      "value": 92,
       "unit": "mm",
-      "min": 55,
-      "max": 100,
-      "step": 1,
-      "label": "Length",
-      "group": "Shape"
+      "min": 60,
+      "max": 130,
+      "step": 4,
+      "label": "Hinge height",
+      "group": "Form"
     }
   ],
   "preview": "previews/hinge-pair.png",
   "stats": {
-    "faces": 1012,
-    "tris": 1576,
+    "faces": 4088,
+    "tris": 5936,
     "watertight": true,
     "size": [
-      70,
-      12,
-      76
+      76,
+      13.52303744909329,
+      106
     ],
-    "parts": 6
+    "parts": 5
   },
   "units": "mm"
 }

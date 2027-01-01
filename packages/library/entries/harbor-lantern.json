@@ -3,37 +3,37 @@
   "title": "Harbor lantern",
   "prompt": "Make a vintage brass lantern with a wire cage and chimney.",
   "category": "prop",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "lantern",
     "lamp",
     "light"
   ],
-  "notes": "Repeat the guard rods around the glass chimney.",
-  "script": "height = 94  # @param height mm 60..130 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = cyl(40,12,z0=0) | bevel(top_rim,3,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/iron\")\nlamp = cyl(26,height,z0=12) | bevel(all,4,3)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"harbor-lantern/glass\")\ncage = cyl(1.8,height,at=[(32*cos(i*pi/3),32*sin(i*pi/3),12+height/2) for i in range(6)])\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/brass\")\nhood = cone(41,15,20,z0=height+12)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/iron\")\nflue = pipe(15,12,13,z0=height+32)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"harbor-lantern/brass\")\n",
+  "notes": "Nautical brass and weathered-iron Fresnel storm lantern with stepped oil fount, ribbed glass globe, vertical cage bars, vented cowl, and bail handle.",
+  "script": "height = 240 # @param height mm 160..340 \"Lantern height\" step=10 group=\"Form\"\nunits(\"mm\")\ns = height / 240.0\n# Stepped nautical oil fount base & filler cap\nbase = revolve([(0,0),(62*s,0),(62*s,10*s),(56*s,16*s),(54*s,34*s),(48*s,46*s),(50*s,52*s),(0,52*s)],segs=48) | mat(\"aged_brass\",color=(0.66,0.48,0.2),metallic=0.86,roughness=0.3) | group(\"lantern/base\")\ncap = cyl(8*s,10*s,at=(36*s,0,46*s),segs=16) | rot(0,22,0) | mat(\"brass_bright\",color=(0.82,0.64,0.26),metallic=0.9,roughness=0.22) | group(\"lantern/base\")\n# Ribbed Fresnel glass lens cylinder\nglass = revolve([(0,52*s),(39*s,52*s),(43*s,68*s),(40*s,82*s),(44*s,98*s),(40*s,114*s),(44*s,130*s),(40*s,146*s),(38*s,162*s),(0,162*s)],segs=48) | mat(\"fresnel_glass\",color=(0.78,0.88,0.92),metallic=0.05,roughness=0.08) | group(\"lantern/glass\")\n# Warm brass burner wick inside\nburner = cyl(14*s,28*s,at=(0,0,70*s),segs=24) | mat(\"wick_glow\",color=(0.96,0.72,0.28),metallic=0.2,roughness=0.25) | group(\"lantern/core\")\n# 6 vertical protective brass cage rods & mid ring\nrods = union([cyl(3.2*s,118*s,at=(50*s*cos(i*1.0472),50*s*sin(i*1.0472),108*s),segs=12) for i in range(6)]) | mat(\"iron_cage\",color=(0.2,0.22,0.24),metallic=0.82,roughness=0.36) | group(\"lantern/cage\")\nmid_ring = pipe(53*s,48*s,6*s,z0=106*s,segs=48) | mat(\"iron_cage\",color=(0.2,0.22,0.24),metallic=0.82,roughness=0.36) | group(\"lantern/cage\")\n# Tiered vented smoke cowl & top ring\ncowl = revolve([(0,160*s),(54*s,160*s),(52*s,168*s),(44*s,178*s),(48*s,184*s),(36*s,196*s),(32*s,214*s),(40*s,220*s),(22*s,234*s),(12*s,238*s),(0,238*s)],segs=48) | mat(\"aged_brass\",color=(0.66,0.48,0.2),metallic=0.86,roughness=0.3) | group(\"lantern/cowl\")\n# Hinged carrying bail handle\nbail = pipe(44*s,39*s,6*s,segs=36) | rot(90,0,0) | cut(box(110*s,40*s,110*s,at=(0,0,-55*s))) | move(0,0,224*s) | mat(\"brass_bright\",color=(0.82,0.64,0.26),metallic=0.9,roughness=0.22) | group(\"lantern/handle\")",
   "parameters": [
     {
       "name": "height",
-      "value": 94,
+      "value": 240,
       "unit": "mm",
-      "min": 60,
-      "max": 130,
-      "step": 1,
-      "label": "Height",
-      "group": "Shape"
+      "min": 160,
+      "max": 340,
+      "step": 10,
+      "label": "Lantern height",
+      "group": "Form"
     }
   ],
   "preview": "previews/harbor-lantern.png",
   "stats": {
-    "faces": 1394,
-    "tris": 2716,
+    "faces": 1716,
+    "tris": 3156,
     "watertight": true,
     "size": [
-      82,
-      82,
-      139
+      124,
+      124,
+      268
     ],
-    "parts": 5
+    "parts": 8
   },
   "units": "mm"
 }

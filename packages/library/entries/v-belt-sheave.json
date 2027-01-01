@@ -3,36 +3,36 @@
   "title": "V belt sheave",
   "prompt": "A turned V-groove pulley with a projecting hub.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "pulley",
     "sheave",
     "belt",
     "shaft"
   ],
-  "notes": "The two sloping sides of the groove share a revolved profile.",
-  "script": "radius = 34  # @param radius mm 27..48 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nwheel = revolve([(7,0),(radius,0),(radius,3),(radius-7,7),(radius-7,10),(radius,14),(radius,17),(7,17)],segs=64)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"v-belt-sheave/iron\")\nboss = standoff(14,7,8) | move(0,0,17)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"v-belt-sheave/brass\")\nrim = pipe(radius-2,radius-4,0.7,z0=17)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"v-belt-sheave/steel\")\n",
+  "notes": "Cast-iron twin-groove V-belt drive sheave with machined tapered bushing, 6 lightening holes, and 3 hex hub lock bolts.",
+  "script": "radius = 64 # @param radius mm 42..96 \"Sheave radius\" step=2 group=\"Pulley\"\nunits(\"mm\")\n# Twin-groove V-belt sheave profile with machined web\nprof = [(14,0),(radius-4,0),(radius,2),(radius,5),(radius-10,10),(radius,15),(radius,19),(radius-10,24),(radius,29),(radius,32),(radius-4,34),(14,34)]\nwheel = revolve(prof,segs=64) | cut(bolt_circle(6,radius*0.56,7.5,40)) | mat(\"cast_iron\",color=(0.24,0.26,0.3),metallic=0.78,roughness=0.34) | group(\"sheave/rim\")\nhub = pipe(24,12,40,z0=-3,segs=40) | bevel(all,1.5,2) | mat(\"machined_steel\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.22) | group(\"sheave/hub\")\nbolts = union([cyl(3.8,5,at=(18.5*cos(i*2.0944),18.5*sin(i*2.0944),38),segs=6) for i in range(3)]) | mat(\"black_oxide\",color=(0.16,0.17,0.19),metallic=0.85,roughness=0.28) | group(\"sheave/hardware\")",
   "parameters": [
     {
       "name": "radius",
-      "value": 34,
+      "value": 64,
       "unit": "mm",
-      "min": 27,
-      "max": 48,
-      "step": 1,
-      "label": "Radius",
-      "group": "Shape"
+      "min": 42,
+      "max": 96,
+      "step": 2,
+      "label": "Sheave radius",
+      "group": "Pulley"
     }
   ],
   "preview": "previews/v-belt-sheave.png",
   "stats": {
-    "faces": 928,
-    "tris": 1600,
+    "faces": 3304,
+    "tris": 4500,
     "watertight": true,
     "size": [
-      68,
-      68,
-      25
+      128,
+      128,
+      43.5
     ],
     "parts": 3
   },

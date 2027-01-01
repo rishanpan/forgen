@@ -10,12 +10,12 @@
     "sea",
     "landscape"
   ],
-  "notes": "Use clamped noise for a sharp escarpment above a tide line.",
-  "script": "seed = 35  # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n\nbluff = cliff(26,52,7,seed)\n  | mat(\"stone\",color=(0.45,0.43,0.38),metallic=0,roughness=0.38) | group(\"basalt-shore/stone\")\nsea = water_plane(26.08,1.61,2.2)\n  | mat(\"water\",color=(0.13,0.47,0.59),metallic=0,roughness=0.38) | group(\"basalt-shore/water\")\nboulders = rock_bank(13,1.8,seed) | move(0,-5,1.65)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"basalt-shore/iron\")\n",
+  "notes": "Staged HD rocky coastal shore with scanned basalt cliffs, boulders, coastal vegetation, and water.",
+  "script": "seed = 34 # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n# part landscape\nhd_landscape(preset=\"basalt_shore\", seed=seed)",
   "parameters": [
     {
       "name": "seed",
-      "value": 35,
+      "value": 34,
       "unit": "count",
       "min": 1,
       "max": 999,
@@ -26,15 +26,15 @@
   ],
   "preview": "previews/basalt-shore.png",
   "stats": {
-    "faces": 11654,
-    "tris": 11864,
+    "faces": 1856,
+    "tris": 2961588,
     "watertight": true,
     "size": [
-      26.08,
-      26.08,
-      7.660651396535102
+      170,
+      170,
+      26.63507000000001
     ],
-    "parts": 3
+    "parts": 2
   },
   "units": "m"
 }

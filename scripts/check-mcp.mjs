@@ -43,9 +43,14 @@ const original = globalThis.fetch;
 const entry = JSON.parse(
   readFileSync("packages/library/entries/angle-cleat.json", "utf8"),
 );
-const terrain = JSON.parse(
-  readFileSync("packages/library/entries/tidal-island.json", "utf8"),
-);
+const terrain = {
+  id: "tidal-island-fixture",
+  title: "Tidal island",
+  units: "m",
+  tags: ["island", "terrain", "landscape"],
+  stats: { size: [120, 120, 24] },
+  script: 'extent = 120 # @param extent m 60..200 "Extent" step=10 group="Terrain"\nrelief = 22 # @param relief m 8..40 "Relief" step=2 group="Terrain"\nseed = 17 # @param seed count 1..999 "Seed" step=1 group="Terrain"\nunits("m")\nlandscape(size=extent,height=relief,seed=seed,shape="island",sea=0.18,erosion=0.6,scatter=0.4,palette="alpine")',
+};
 const auth = (t) => ({ Authorization: "Bearer " + t });
 const subject = "user_mcp",
   session = issuer.token(subject, {

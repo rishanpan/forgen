@@ -3,38 +3,38 @@
   "title": "Sleeve bearing",
   "prompt": "A bronze journal bushing with flange and an oil groove.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "bronze",
     "sleeve",
     "shaft",
     "bearing"
   ],
-  "notes": "Turn a stepped cross-section with a recessed outer band.",
-  "script": "length = 32  # @param length mm 24..55 \"Length\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbush = revolve([(8,0),(12,0),(12,9),(11,10),(11,12),(12,13),(12,length),(17,length),(17,length+3),(16,length+4),(8,length+4)],segs=64)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"sleeve-bearing/brass\")\nliner = pipe(8,7.5,length+4,z0=0)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"sleeve-bearing/iron\")\n",
+  "notes": "Flanged oil-impregnated sintered bronze sleeve bearing with chamfered lead-in bore, annular oil-distribution groove, and radial lubrication port.",
+  "script": "length = 34 # @param length mm 20..52 \"Bearing length\" step=2 group=\"Bearing\"\nunits(\"mm\")\ns = length / 34.0\n# Flanged sintered-bronze sleeve bearing with external relief & oil groove\nbush = revolve([(9,1.2),(10.2,0),(14.2,0),(15,1.2),(15,14*s),(14,15*s),(14,17*s),(15,18*s),(15,27*s),(20.5,27*s),(21.5,28.5*s),(21.5,32.8*s),(20.3,34*s),(10.2,34*s),(9,32.8*s)],segs=56) | cut(cyl(2.6,34,axis=x,at=(0,0,16*s),segs=16)) | mat(\"sintered_bronze\",color=(0.74,0.52,0.22),metallic=0.88,roughness=0.28) | group(\"bearing/bronze\")",
   "parameters": [
     {
       "name": "length",
-      "value": 32,
+      "value": 34,
       "unit": "mm",
-      "min": 24,
-      "max": 55,
-      "step": 1,
-      "label": "Length",
-      "group": "Shape"
+      "min": 20,
+      "max": 52,
+      "step": 2,
+      "label": "Bearing length",
+      "group": "Bearing"
     }
   ],
   "preview": "previews/sleeve-bearing.png",
   "stats": {
-    "faces": 896,
-    "tris": 1664,
+    "faces": 1056,
+    "tris": 1764,
     "watertight": true,
     "size": [
-      34,
-      34,
-      36
+      43,
+      43,
+      34
     ],
-    "parts": 2
+    "parts": 1
   },
   "units": "mm"
 }

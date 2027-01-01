@@ -849,8 +849,131 @@ export const hdCharacterTemplate: TemplateEntry = defineTemplate({
   },
 });
 
+const LANDSCAPE_PRESETS = [
+  "alpine",
+  "snow_pass",
+  "cirque",
+  "canyon",
+  "caldera",
+  "basalt_shore",
+  "dunes",
+  "foothills",
+  "tidal_island",
+  "volcanic_cay",
+] as const;
+
+const PRESET_TO_BIOME: Record<(typeof LANDSCAPE_PRESETS)[number], SceneBiome> = {
+  alpine: "mountain_road",
+  snow_pass: "snowy_forest",
+  cirque: "snowy_forest",
+  canyon: "canyon",
+  caldera: "mountain_road",
+  basalt_shore: "meadow",
+  dunes: "canyon",
+  foothills: "forest",
+  tidal_island: "meadow_sunset",
+  volcanic_cay: "meadow_sunset",
+};
+
+const hdLandscapeParams = {
+  preset: { type: "enum" as const, options: LANDSCAPE_PRESETS, default: "alpine", description: "HD landscape biome preset" },
+  seed: { type: "number" as const, default: 42, min: 1, max: 999, description: "Terrain and vegetation scatter seed" },
+  cliff_scale: { type: "number" as const, default: 1.0, min: 0.4, max: 2.5, description: "Scale multiplier for scanned cliffs and peaks" },
+  water_level: { type: "number" as const, default: 0.0, min: -4.0, max: 4.0, description: "Relative water plane elevation offset" },
+  tree_density: { type: "number" as const, default: 1.0, min: 0.0, max: 2.0, description: "Conifer and broadleaf vegetation density" },
+  rock_density: { type: "number" as const, default: 1.0, min: 0.0, max: 2.0, description: "Scanned boulder and scree scatter density" },
+  grass_density: { type: "number" as const, default: 1.0, min: 0.0, max: 2.0, description: "Ground grass clump density" },
+  shrub_density: { type: "number" as const, default: 1.0, min: 0.0, max: 2.0, description: "Understory shrub density" },
+  pebble_density: { type: "number" as const, default: 1.0, min: 0.0, max: 2.0, description: "Foreground pebble and twig scatter density" },
+  relief_scale: { type: "number" as const, default: 1.0, min: 0.4, max: 2.2, description: "Vertical relief multiplier" },
+  horizon_scale: { type: "number" as const, default: 1.0, min: 0.6, max: 2.0, description: "Distant ridge horizon scale" },
+  fog_density: { type: "number" as const, default: 1.0, min: 0.0, max: 2.0, description: "Atmospheric distance haze factor" },
+  sun_elevation: { type: "number" as const, default: 32, min: 5, max: 80, description: "Sun elevation angle in degrees" },
+  sun_azimuth: { type: "number" as const, default: 45, min: -180, max: 180, description: "Sun azimuth angle in degrees" },
+  exposure: { type: "number" as const, default: 1.0, min: 0.5, max: 1.8, description: "Scene exposure bias" },
+} as const satisfies Record<string, ParamSpec>;
+
+export const hdLandscapeTemplate: TemplateEntry = defineTemplate({
+  id: "hd_landscape",
+  title: "HD Landscape (Alpine, Canyon, Caldera, Coastal, Dunes, Snow Pass)",
+  category: "nature",
+  description:
+    "Staged HD terrain landscape with v0.2.7 PBR textures, sky/fog lighting, scanned cliffs, boulders, and vegetation.",
+  keywords: [
+    "hd landscape",
+    "hd terrain",
+    "alpine",
+    "canyon",
+    "caldera",
+    "basalt shore",
+    "dune field",
+    "snow pass",
+    "tidal island",
+    "volcanic cay",
+  ],
+  unit: "m",
+  params: hdLandscapeParams,
+  estimateTris: (_p, detail) => (detail === "draft" ? 25000 : detail === "standard" ? 65000 : 120000),
+  generate(raw, detail = "standard") {
+    const preset = String(raw.preset ?? "alpine") as (typeof LANDSCAPE_PRESETS)[number];
+    const seed = Math.round(Number(raw.seed ?? 42));
+    const biome = PRESET_TO_BIOME[preset] ?? "mountain_road";
+    const staged = buildStagedScene({
+      biome,
+      detail,
+      seed,
+      subjectRadius: 5.5,
+      subjectHeight: 2.8,
+    });
+    const extras: string[] = [];
+    const hz = (x: number, y: number) => staged.model.heightAt(x, y);
+    if (preset === "alpine" || preset === "cirque" || preset === "snow_pass") {
+      const z1 = hz(-14, 18);
+      const z2 = hz(16, 22);
+      extras.push(
+        '_cliff_a = load("forgen_rock_mountainside.glb") | group("scene/rocks")',
+        'inst(_cliff_a, at=[(-14,18,' + fmt(z1 - 1.2) + '),(16,22,' + fmt(z2 - 1.4) + ')], rot=[(0,0,28),(0,0,-42)], scale=[(2.4,2.4,2.6),(2.1,2.1,2.2)], name="landscape_peaks")',
+      );
+    } else if (preset === "caldera" || preset === "foothills" || preset === "basalt_shore" || preset === "tidal_island" || preset === "volcanic_cay") {
+      const wz = preset === "caldera" ? hz(0, 0) - 0.15 : hz(0, 0) + 0.45;
+      const waterR = preset === "caldera" ? 24 : 52;
+      const wColor =
+        preset === "tidal_island" || preset === "volcanic_cay"
+          ? "(0.08,0.34,0.44)"
+          : "(0.09,0.24,0.33)";
+      extras.push(
+        'lake_water = cyl(' + waterR + ', 0.25, at=(0,8,' + fmt(wz) + '), segs=48) | mat("water", color=' + wColor + ', metallic=0.1, roughness=0.12) | group("scene/water")',
+      );
+      const c1 = hz(-11, 14);
+      const c2 = hz(12, 16);
+      const cliffFile =
+        preset === "basalt_shore" || preset === "volcanic_cay"
+          ? "forgen_rock_namaqualand_cliff_01.glb"
+          : "forgen_rock_namaqualand_cliff_02.glb";
+      extras.push(
+        '_shore_cliff = load("' + cliffFile + '") | group("scene/rocks")',
+        'inst(_shore_cliff, at=[(-11,14,' + fmt(c1 - 0.8) + '),(12,16,' + fmt(c2 - 0.9) + ')], rot=[(0,0,18),(0,0,-32)], scale=[(1.6,1.6,1.7),(1.4,1.4,1.5)], name="landscape_cliffs")',
+      );
+    } else if (preset === "canyon" || preset === "dunes") {
+      const c1 = hz(-10, 12);
+      const c2 = hz(14, 15);
+      extras.push(
+        '_desert_crag = load("forgen_rock_namaqualand_cliff_01.glb") | group("scene/rocks")',
+        'inst(_desert_crag, at=[(-10,12,' + fmt(c1 - 0.6) + '),(14,15,' + fmt(c2 - 0.7) + ')], rot=[(0,0,22),(0,0,-54)], scale=[(1.5,1.5,1.5),(1.3,1.3,1.4)], name="landscape_crags")',
+      );
+    }
+    return [
+      staged.headerLine,
+      'units("m")',
+      ...staged.envLines,
+      ...extras,
+    ].join("\n");
+  },
+});
+
 export const hdAssetsTemplates: readonly TemplateEntry[] = [
   hdVehicleTemplate,
   hdAnimalTemplate,
   hdCharacterTemplate,
+  hdLandscapeTemplate,
 ];

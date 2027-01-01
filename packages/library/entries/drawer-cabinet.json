@@ -3,37 +3,57 @@
   "title": "Drawer cabinet",
   "prompt": "A low credenza with three oak drawer fronts and brass pulls.",
   "category": "furniture",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "cabinet",
     "drawer",
     "storage"
   ],
-  "notes": "Leave reveals around the stacked fronts.",
-  "script": "width = 820  # @param width mm 640..1020 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncasebody = box(width,410,595,z0=80) | bevel(all,10,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"drawer-cabinet/iron\")\nfeet = cone(26,34,80,at=[(i*(width/2-53),j*155,40) for i in [-1,1] for j in [-1,1]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"drawer-cabinet/iron\")\nfronts = box(width-34,24,180,at=[(0,-217,190+i*188) for i in range(3)]) | bevel(all,5)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"drawer-cabinet/oak\")\npulls = box(165,22,14,at=[(0,-240,231+i*188) for i in range(3)]) | bevel(all,5)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"drawer-cabinet/brass\")\n",
+  "notes": "Mid-century walnut 4-drawer chest with mitered overhanging top, recessed flush drawers, sculpted brushed-brass pulls, and splayed tapered legs.",
+  "script": "width = 860 # @param width mm 640..1150 \"Cabinet width\" step=20 group=\"Form\"\nunits(\"mm\")\nD = 440\nH = 740\n# Mitered walnut carcass & beveled overhanging top\ncarcass = box(width,D,H,z0=160) | bevel(all,8,3) | mat(\"walnut\",color=(0.38,0.23,0.13),metallic=0.02,roughness=0.44) | group(\"cabinet/body\")\ntop = box(width+24,D+20,24,z0=160+H-10) | bevel(all,6,3) | mat(\"walnut_top\",color=(0.42,0.26,0.15),metallic=0.02,roughness=0.4) | group(\"cabinet/body\")\n# 4 flush inset drawers with crisp shadow reveals & sculpted brass bar pulls\nzs = [258, 434, 610, 786]\ndrawers = union([box(width-44,24,158,at=(0,-D/2-6,z)) | bevel(all,4,2) for z in zs]) | mat(\"walnut_front\",color=(0.46,0.29,0.17),metallic=0.02,roughness=0.42) | group(\"cabinet/drawers\")\npulls = union([box(180,22,12,at=(0,-D/2-26,z+12)) | bevel(all,3,2) for z in zs]) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"cabinet/hardware\")\nstandoffs = union([cyl(5,16,axis=y,at=(sx*70,-D/2-18,z+12),segs=12) for z in zs for sx in [-1,1]]) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"cabinet/hardware\")\n# Splayed tapered walnut legs with brass ferrules\nlegs = union([cone(24,14,175,at=(sx*(width/2-68),sy*(D/2-68),86),segs=16) | rot(sy*8,-sx*8,0) for sx in [-1,1] for sy in [-1,1]]) | mat(\"walnut\",color=(0.35,0.21,0.12),metallic=0.02,roughness=0.46) | group(\"cabinet/legs\")\nferrules = union([cone(16.5,14,42,at=(sx*(width/2-78),sy*(D/2-78),21),segs=16) for sx in [-1,1] for sy in [-1,1]]) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"cabinet/legs\")",
   "parameters": [
     {
       "name": "width",
-      "value": 820,
+      "value": 860,
       "unit": "mm",
       "min": 640,
-      "max": 1020,
+      "max": 1150,
+      "step": 20,
+      "label": "Cabinet width",
+      "group": "Form"
+    },
+    {
+      "name": "D",
+      "value": 440,
+      "unit": "",
+      "min": 0,
+      "max": 880,
       "step": 1,
-      "label": "Width",
-      "group": "Shape"
+      "label": "D",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 740,
+      "unit": "",
+      "min": 0,
+      "max": 1480,
+      "step": 1,
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/drawer-cabinet.png",
   "stats": {
-    "faces": 406,
-    "tris": 916,
+    "faces": 1496,
+    "tris": 1880,
     "watertight": true,
     "size": [
-      820,
-      456,
-      675
+      884,
+      487,
+      914
     ],
-    "parts": 4
+    "parts": 7
   },
   "units": "mm"
 }

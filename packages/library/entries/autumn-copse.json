@@ -9,51 +9,51 @@
     "nature",
     "parametric"
   ],
-  "notes": "Adjust the grouped dimensions to rebuild the autumn birch tree with its fitted details and finishes.",
-  "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\nbirch(size=dim0,yaw=dim1,density=dim2)",
+  "notes": "Autumn deciduous tree with flared root buttresses, recursive branching limbs, and dense copper-gold lobed leaf-spray cards.",
+  "script": "dim0 = 9.5 # @param dim0 m 2.5..22 \"height\" step=0.01 group=\"Form\"\ndim1 = 0.36 # @param dim1 ratio 0.2..0.55 \"trunk Height Ratio\" step=0.01 group=\"Form\"\ndim2 = 0.36 # @param dim2 m 0.12..1.2 \"trunk Base Radius\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nbroadleaf_tree(height=dim0,trunkHeightRatio=dim1,trunkBaseRadius=dim2,species=\"autumn_oak\")",
   "parameters": [
     {
       "name": "dim0",
-      "value": 1,
+      "value": 9.5,
       "unit": "m",
-      "min": 0.5,
-      "max": 2,
+      "min": 2.5,
+      "max": 22,
       "step": 0.01,
-      "label": "size",
+      "label": "height",
       "group": "Form"
     },
     {
       "name": "dim1",
-      "value": 0,
-      "unit": "deg",
-      "min": -180,
-      "max": 180,
+      "value": 0.36,
+      "unit": "ratio",
+      "min": 0.2,
+      "max": 0.55,
       "step": 0.01,
-      "label": "yaw",
+      "label": "trunk Height Ratio",
       "group": "Form"
     },
     {
       "name": "dim2",
-      "value": 8,
-      "unit": "count",
-      "min": 4,
-      "max": 12,
-      "step": 1,
-      "label": "density",
+      "value": 0.36,
+      "unit": "m",
+      "min": 0.12,
+      "max": 1.2,
+      "step": 0.01,
+      "label": "trunk Base Radius",
       "group": "Form"
     }
   ],
   "preview": "previews/autumn-copse.png",
   "stats": {
-    "faces": 27610,
-    "tris": 52192,
+    "faces": 1544,
+    "tris": 86164,
     "watertight": true,
     "size": [
-      4.335691130426674,
-      3.841649772582562,
-      4.79127239065836
+      11.481,
+      11.350999999999999,
+      11.391
     ],
-    "parts": 145
+    "parts": 54
   },
   "units": "m"
 }

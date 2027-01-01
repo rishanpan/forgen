@@ -3,38 +3,48 @@
   "title": "Motor foot",
   "prompt": "A four bolt rectangular motor mount with a central clearance hole.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "mount",
     "plate",
     "motor",
     "bracket"
   ],
-  "notes": "Keep a constant edge margin when resizing the plate.",
-  "script": "width = 88  # @param width mm 76..120 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = mounting_plate(width,64,7,8,3) | cut(cyl(18,18))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"motor-foot/iron\")\nregister = standoff(22,18,3) | move(0,0,7)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"motor-foot/steel\")\nrails = box(width-24,3,2,at=[(0,i*26,8) for i in [-1,1]]) | bevel(all,0.4)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"motor-foot/brass\")\n",
+  "notes": "Cast-iron NEMA electric motor slide mounting base with chamfered gusseted perimeter, twin slotted adjustment rails, tensioning jackscrew, and machined mounting bosses.",
+  "script": "width = 132 # @param width mm 95..175 \"Base width\" step=4 group=\"Base\"\nunits(\"mm\")\nD = 96\n# Cast-iron motor slide baseplate with central clearance bore & corner slots\nplate = box(width,D,11,z0=0) | bevel(vertical,6,3) | bevel(top_rim,1.5,2) | cut(cyl(24,18,segs=36)) | cut(cyl(4.5,18,at=[(sx*(width/2-12),sy*(D/2-12),5) for sx in [-1,1] for sy in [-1,1]],segs=16)) | mat(\"cast_iron\",color=(0.24,0.27,0.31),metallic=0.72,roughness=0.42) | group(\"motor/base\")\n# Raised machined slide rails with mounting slots\nrails = union([box(width-24,16,9,at=(0,s*(D/2-16),15)) | bevel(all,1.5,2) for s in [-1,1]]) | mat(\"machined_steel\",color=(0.72,0.75,0.78),metallic=0.88,roughness=0.24) | group(\"motor/rails\")\n# Twin brass belt-tensioning jackscrews with hex heads\nscrews = union([cyl(4,28,axis=x,at=(width/2+10,s*(D/2-16),15),segs=16) for s in [-1,1]]) | mat(\"brass\",color=(0.8,0.6,0.24),metallic=0.9,roughness=0.22) | group(\"motor/tensioners\")\nheads = union([cyl(7,6,axis=x,at=(width/2+24,s*(D/2-16),15),segs=6) for s in [-1,1]]) | mat(\"brass\",color=(0.8,0.6,0.24),metallic=0.9,roughness=0.22) | group(\"motor/tensioners\")",
   "parameters": [
     {
       "name": "width",
-      "value": 88,
+      "value": 132,
       "unit": "mm",
-      "min": 76,
-      "max": 120,
+      "min": 95,
+      "max": 175,
+      "step": 4,
+      "label": "Base width",
+      "group": "Base"
+    },
+    {
+      "name": "D",
+      "value": 96,
+      "unit": "",
+      "min": 0,
+      "max": 192,
       "step": 1,
-      "label": "Width",
-      "group": "Shape"
+      "label": "D",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/motor-foot.png",
   "stats": {
-    "faces": 1012,
-    "tris": 1144,
+    "faces": 716,
+    "tris": 884,
     "watertight": true,
     "size": [
-      88,
-      64,
-      10
+      159,
+      96,
+      22
     ],
-    "parts": 3
+    "parts": 4
   },
   "units": "mm"
 }

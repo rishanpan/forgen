@@ -3,36 +3,36 @@
   "title": "Compound gear",
   "prompt": "Stack a small pinion on a large driven wheel.",
   "category": "gear-mechanism",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "gear",
     "compound",
     "reduction",
     "gearbox"
   ],
-  "notes": "Keep the shaft bores coaxial while changing the reduction ratio.",
-  "script": "teeth = 38  # @param teeth count 30..50 \"Teeth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlarge = gear(teeth,m=2,h=6,bore=5)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"compound-gear/iron\")\nsmall = gear(16,m=2,h=9,bore=5) | move(0,0,7.5)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"compound-gear/brass\")\ncollar = standoff(9,5,3) | move(0,0,12)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"compound-gear/steel\")\n",
+  "notes": "Precision dual-stage compound spur gear assembly with lightened steel bull gear, bronze pinion, keyed bore, and chamfered hub.",
+  "script": "teeth = 36 # @param teeth count 24..52 \"Bull gear teeth\" step=2 group=\"Gear\"\nunits(\"mm\")\nlarge = gear(teeth,m=2.2,h=11,bore=10) | cut(bolt_circle(6,teeth*0.62,6.5,14)) | mat(\"hardened_steel\",color=(0.46,0.5,0.55),metallic=0.88,roughness=0.26) | group(\"gear/bull\")\npinion = gear(16,m=2.2,h=14,bore=10) | move(0,0,11) | mat(\"phosphor_bronze\",color=(0.76,0.56,0.24),metallic=0.9,roughness=0.24) | group(\"gear/pinion\")\nhub = pipe(17,10,29,z0=-2,segs=36) | bevel(all,1.2,2) | mat(\"machined_steel\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.2) | group(\"gear/hub\")",
   "parameters": [
     {
       "name": "teeth",
-      "value": 38,
+      "value": 36,
       "unit": "count",
-      "min": 30,
-      "max": 50,
-      "step": 1,
-      "label": "Teeth",
-      "group": "Shape"
+      "min": 24,
+      "max": 52,
+      "step": 2,
+      "label": "Bull gear teeth",
+      "group": "Gear"
     }
   ],
   "preview": "previews/compound-gear.png",
   "stats": {
-    "faces": 2360,
-    "tris": 3168,
+    "faces": 4950,
+    "tris": 6002,
     "watertight": true,
     "size": [
-      80,
-      79.83207649476074,
-      18
+      83.60000000000001,
+      83.60000000000001,
+      32.5
     ],
     "parts": 3
   },

@@ -3,37 +3,57 @@
   "title": "Travel trunk",
   "prompt": "Model a leather travel chest with bands and a brass clasp.",
   "category": "prop",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "trunk",
     "luggage",
     "chest"
   ],
-  "notes": "Pair strap positions about the center and soften the lid.",
-  "script": "width = 140  # @param width mm 110..180 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nboxbody = box(width,78,60,z0=0) | bevel(all,4,3)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"travel-trunk/oak\")\ncover = box(width,78,20,z0=60) | bevel(top_rim,8,4)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"travel-trunk/clay\")\nstraps = box(8,80,82,at=[(i*width*0.31,0,40) for i in [-1,1]]) | bevel(all,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"travel-trunk/iron\")\nclasp = box(18,5,21,at=(0,-41,59)) | bevel(all,1)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"travel-trunk/brass\")\npin = cyl(3,2,axis=y,at=(0,-44,56))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"travel-trunk/iron\")\n",
+  "notes": "Vintage oak and brass steamer trunk with hardwood slats, brass corner protectors, buckled leather straps, recessed hasp latches, and side handles.",
+  "script": "width = 860 # @param width mm 600..1100 \"Trunk width\" step=20 group=\"Form\"\nunits(\"mm\")\nD = 480\nH = 440\n# Main hardwood chest & hinged beveled lid\nchest = box(width,D,H*0.72,z0=14) | bevel(all,10,3) | mat(\"chest_walnut\",color=(0.38,0.23,0.13),metallic=0.02,roughness=0.58) | group(\"trunk/body\")\nlid = box(width+4,D+4,H*0.28,z0=14+H*0.72) | bevel(all,12,3) | mat(\"chest_walnut\",color=(0.36,0.21,0.12),metallic=0.02,roughness=0.58) | group(\"trunk/body\")\n# Horizontal hardwood protective battens\nslats = union([box(width+14,D+14,22,at=(0,0,z)) | bevel(all,3,2) for z in [80, 195, 315, 410]]) | mat(\"oak_slat\",color=(0.54,0.36,0.2),metallic=0.02,roughness=0.62) | group(\"trunk/slats\")\n# Brass corner bumpers & edge trim\ncorners = union([box(56,56,56,at=(sx*(width/2-18),sy*(D/2-18),sz)) | bevel(all,5,2) for sx in [-1,1] for sy in [-1,1] for sz in [36, H-8]]) | mat(\"aged_brass\",color=(0.76,0.58,0.22),metallic=0.88,roughness=0.26) | group(\"trunk/brass\")\n# Twin saddle-leather straps with brass buckles\nstraps = union([box(46,D+24,H+18,at=(sx*width*0.27,0,H/2+12)) | bevel(all,4,2) for sx in [-1,1]]) | mat(\"leather\",color=(0.26,0.13,0.07),metallic=0.04,roughness=0.65) | group(\"trunk/leather\")\nbuckles = union([box(58,18,54,at=(sx*width*0.27,-D/2-14,H*0.58)) | bevel(all,3,2) for sx in [-1,1]]) | mat(\"aged_brass\",color=(0.76,0.58,0.22),metallic=0.88,roughness=0.24) | group(\"trunk/brass\")\n# Center brass lockplate & side carry handles\nlock = box(78,18,96,at=(0,-D/2-10,14+H*0.72)) | bevel(all,4,2) | mat(\"aged_brass\",color=(0.76,0.58,0.22),metallic=0.88,roughness=0.24) | group(\"trunk/brass\")\nhandles = union([box(26,150,24,at=(sx*(width/2+14),0,H*0.5)) | bevel(all,5,2) for sx in [-1,1]]) | mat(\"leather\",color=(0.26,0.13,0.07),metallic=0.04,roughness=0.65) | group(\"trunk/leather\")",
   "parameters": [
     {
       "name": "width",
-      "value": 140,
+      "value": 860,
       "unit": "mm",
-      "min": 110,
-      "max": 180,
+      "min": 600,
+      "max": 1100,
+      "step": 20,
+      "label": "Trunk width",
+      "group": "Form"
+    },
+    {
+      "name": "D",
+      "value": 480,
+      "unit": "",
+      "min": 0,
+      "max": 960,
       "step": 1,
-      "label": "Width",
-      "group": "Shape"
+      "label": "D",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 440,
+      "unit": "",
+      "min": 0,
+      "max": 880,
+      "step": 1,
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/travel-trunk.png",
   "stats": {
-    "faces": 248,
-    "tris": 456,
+    "faces": 1646,
+    "tris": 2060,
     "watertight": true,
     "size": [
-      140,
-      85,
-      82
+      914,
+      515,
+      458
     ],
-    "parts": 5
+    "parts": 8
   },
   "units": "mm"
 }

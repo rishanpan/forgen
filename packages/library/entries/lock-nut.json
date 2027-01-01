@@ -3,38 +3,38 @@
   "title": "Lock nut",
   "prompt": "A chamfered hex nut with a nylon insert collar.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "nut",
     "hex",
     "lock",
     "fastener"
   ],
-  "notes": "Bore the across-flats blank after beveling its edges.",
-  "script": "thickness = 9  # @param thickness mm 6..18 \"Thickness\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nnut = cyl(13,thickness,segs=6,z0=0) | bevel(all,0.8) | cut(cyl(5.2,thickness+2,z0=-1))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"lock-nut/steel\")\nlip = standoff(9.7,7.6,3) | move(0,0,thickness)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"lock-nut/steel\")\ninsert = pipe(7.6,5,3.2,z0=thickness)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"lock-nut/moss\")\n",
+  "notes": "DIN 985 zinc-plated hex nylon-insert lock nut with chamfered washer flange, crimped collar, teal polymer locking ring, and threaded internal bore.",
+  "script": "thickness = 15 # @param thickness mm 10..24 \"Nut height\" step=1 group=\"Nut\"\nunits(\"mm\")\n# Chamfered hex nut body with flanged washer base\nhex_body = cyl(17,thickness*0.72,segs=6,z0=2) | bevel(all,1.4,3) | cut(cyl(8.5,thickness+10,segs=36)) | mat(\"zinc_steel\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.22) | group(\"nut/body\")\nflange = pipe(19,8.5,2.6,z0=0,segs=48) | bevel(all,0.7,2) | mat(\"zinc_steel\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.22) | group(\"nut/body\")\ncollar = pipe(14.2,9.2,thickness*0.36,z0=thickness*0.66,segs=48) | bevel(top_rim,1.6,3) | mat(\"zinc_steel\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.22) | group(\"nut/body\")\nnylon = pipe(11.8,8.2,thickness*0.34,z0=thickness*0.68,segs=48) | bevel(top_rim,0.8,2) | mat(\"nylon_blue\",color=(0.14,0.42,0.68),metallic=0.04,roughness=0.42) | group(\"nut/insert\")",
   "parameters": [
     {
       "name": "thickness",
-      "value": 9,
+      "value": 15,
       "unit": "mm",
-      "min": 6,
-      "max": 18,
+      "min": 10,
+      "max": 24,
       "step": 1,
-      "label": "Thickness",
-      "group": "Shape"
+      "label": "Nut height",
+      "group": "Nut"
     }
   ],
   "preview": "previews/lock-nut.png",
   "stats": {
-    "faces": 552,
-    "tris": 776,
+    "faces": 2675,
+    "tris": 3932,
     "watertight": true,
     "size": [
-      25.199999999999996,
-      22.5166604983954,
-      12.2
+      37.954168745421846,
+      37.954168745421846,
+      15.300000000000002
     ],
-    "parts": 3
+    "parts": 4
   },
   "units": "mm"
 }

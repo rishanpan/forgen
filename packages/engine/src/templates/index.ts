@@ -53,7 +53,7 @@ const CATEGORY_MODULES: readonly (readonly [
   ["architecture", architectureTemplates],
   ["furniture", furnitureTemplates],
   ["mechanical", mechanicalTemplates],
-  ["nature", [...natureTemplates, ...natureVariants, ...sceneryBases]],
+  ["nature", [...natureTemplates, ...natureVariants, ...sceneryBases, ...hdAssetsTemplates.filter((t) => t.category === "nature")]],
   ["props", [...propsTemplates, ...propsVariants]],
   [
     "characters",

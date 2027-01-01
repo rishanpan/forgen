@@ -3,37 +3,37 @@
   "title": "Vacuum flask",
   "prompt": "A matte water bottle with a brushed metal cap.",
   "category": "product",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "flask",
     "bottle",
     "insulated"
   ],
-  "notes": "Revolve the shoulder and leave a contrasting gasket line.",
-  "script": "height = 178  # @param height mm 135..240 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbottle = revolve([(0,0),(31,0),(35,5),(35,height),(31,height+8),(21,height+16),(21,height+24),(0,height+24)],segs=64)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"vacuum-flask/moss\")\nseal = cyl(23,3,z0=height+24)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"vacuum-flask/rubber\")\ncap = cyl(25,22,z0=height+27) | bevel(top_rim,3,3)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"vacuum-flask/steel\")\n",
+  "notes": "Insulated double-wall stainless steel vacuum flask with matte-sage powder coat, brushed steel base skirt, recessed grip band, knurled cap, and hinged carry loop.",
+  "script": "height = 230 # @param height mm 170..290 \"Bottle height\" step=5 group=\"Form\"\nunits(\"mm\")\n# Brushed stainless lower bumper skirt\nbase_skirt = revolve([(0,0),(33,0),(37.5,5),(38,24),(37,24),(0,24)],segs=48) | mat(\"brushed_steel\",color=(0.76,0.78,0.8),metallic=0.9,roughness=0.26) | group(\"flask/base\")\n# Matte powder-coated insulated body with tapered shoulder\nbody = revolve([(0,24),(37.5,24),(37.5,height-54),(35,height-36),(25.5,height-20),(25.5,height-8),(0,height-8)],segs=48) | mat(\"sage_powder\",color=(0.24,0.36,0.3),metallic=0.12,roughness=0.46) | group(\"flask/body\")\n# Silicone tactile grip band & stainless neck collar\ngrip_band = pipe(38.4,37,26,z0=height*0.46,segs=48) | bevel(all,1.5,2) | mat(\"silicone_charcoal\",color=(0.14,0.15,0.16),metallic=0.02,roughness=0.84) | group(\"flask/grip\")\nneck = pipe(26.8,24,10,z0=height-10,segs=48) | mat(\"brushed_steel\",color=(0.78,0.8,0.82),metallic=0.9,roughness=0.22) | group(\"flask/neck\")\n# Insulated screw cap with knurled ribs & stainless hinged carry loop\ncap = cyl(27.5,28,z0=height-2,segs=48) | bevel(top_rim,3.5,3) | mat(\"cap_matte\",color=(0.13,0.14,0.16),metallic=0.12,roughness=0.52) | group(\"flask/cap\")\nloop = pipe(22,17.5,7,segs=36) | rot(90,0,0) | move(0,0,height+26) | mat(\"brushed_steel\",color=(0.78,0.8,0.82),metallic=0.9,roughness=0.22) | group(\"flask/cap\")",
   "parameters": [
     {
       "name": "height",
-      "value": 178,
+      "value": 230,
       "unit": "mm",
-      "min": 135,
-      "max": 240,
-      "step": 1,
-      "label": "Height",
-      "group": "Shape"
+      "min": 170,
+      "max": 290,
+      "step": 5,
+      "label": "Bottle height",
+      "group": "Form"
     }
   ],
   "preview": "previews/vacuum-flask.png",
   "stats": {
-    "faces": 612,
-    "tris": 1208,
+    "faces": 2594,
+    "tris": 4316,
     "watertight": true,
     "size": [
-      70,
-      70,
-      227
+      76.7017901687611,
+      76.7017901687611,
+      278
     ],
-    "parts": 3
+    "parts": 6
   },
   "units": "mm"
 }

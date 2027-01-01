@@ -3,36 +3,36 @@
   "title": "Chess rook",
   "prompt": "A tournament rook with a heavy foot and crenellated crown.",
   "category": "prop",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "chess",
     "castle",
     "rook",
     "game"
   ],
-  "notes": "Carve battlements with perpendicular slots across a turned blank.",
-  "script": "height = 54  # @param height mm 42..72 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ntower = revolve([(0,0),(19,0),(19,5),(14,9),(12,13),(9,height-12),(15,height-10),(15,height),(0,height)]) | cut(box(6,40,10,z0=height-6)) | cut(box(40,6,10,z0=height-6))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"chess-rook/ivory\")\nband = torus(12,1.5,at=(0,0,13))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"chess-rook/brass\")\nfelt = cyl(17,2,z0=-2)\n  | mat(\"pine\",color=(0.09,0.29,0.19),metallic=0,roughness=0.38) | group(\"chess-rook/pine\")\n",
+  "notes": "Classic Staunton tournament chess rook with weighted felted base, concave-tapered column, turned collars, and 6-merlon crenellated battlement crown.",
+  "script": "height = 72 # @param height mm 48..95 \"Piece height\" step=2 group=\"Form\"\nunits(\"mm\")\ns = height / 72.0\nprof = [(0,0),(21*s,0),(21.5*s,3*s),(20*s,6*s),(17.5*s,9*s),(19*s,11.5*s),(15.5*s,14*s),(13.8*s,18*s),(11.6*s,30*s),(10.4*s,44*s),(11.8*s,51*s),(14.6*s,54*s),(13.6*s,56.5*s),(16.2*s,59.5*s),(16.6*s,72*s),(12.2*s,72*s),(12.2*s,64.5*s),(0,64.5*s)]\n_notches = union([box(38*s,5.2*s,10*s,at=(0,0,70*s)) | rot(0,0,i*60) for i in range(3)])\nbody = revolve(prof,segs=64) | cut(_notches) | mat(\"ivory_marble\",color=(0.88,0.84,0.75),metallic=0.04,roughness=0.22) | group(\"rook/body\")\nfelt = cyl(19.5*s,1.6*s,z0=-1.4*s,segs=48) | mat(\"baize_green\",color=(0.09,0.34,0.18),metallic=0.0,roughness=0.92) | group(\"rook/base\")\ncollar = pipe(16.8*s,15.2*s,2.0*s,z0=10.4*s,segs=48) | mat(\"brass_inlay\",color=(0.76,0.58,0.22),metallic=0.9,roughness=0.22) | group(\"rook/trim\")",
   "parameters": [
     {
       "name": "height",
-      "value": 54,
+      "value": 72,
       "unit": "mm",
-      "min": 42,
-      "max": 72,
-      "step": 1,
-      "label": "Height",
-      "group": "Shape"
+      "min": 48,
+      "max": 95,
+      "step": 2,
+      "label": "Piece height",
+      "group": "Form"
     }
   ],
   "preview": "previews/chess-rook.png",
   "stats": {
-    "faces": 932,
-    "tris": 1680,
+    "faces": 1698,
+    "tris": 2732,
     "watertight": true,
     "size": [
-      38,
-      38,
-      56
+      43,
+      43,
+      73.4
     ],
     "parts": 3
   },

@@ -3,38 +3,38 @@
   "title": "Shoulder spacer",
   "prompt": "A bored stepped standoff with a black insulating foot.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "spacer",
     "standoff",
     "pillar",
     "pcb"
   ],
-  "notes": "Use concentric pipes with the same inner diameter.",
-  "script": "rise = 20  # @param rise mm 10..36 \"Rise\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfoot = standoff(12,3,4)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"shoulder-spacer/rubber\")\nshaft = standoff(7,3,rise) | move(0,0,4)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"shoulder-spacer/brass\")\nneck = pipe(5,3,4,z0=rise+4)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"shoulder-spacer/steel\")\n",
+  "notes": "Precision CNC-turned stepped bronze and steel shoulder spacer with chamfered lead-ins, stress-relief undercut, knurled collar, and wrench flats.",
+  "script": "height = 38 # @param height mm 24..60 \"Spacer height\" step=2 group=\"Form\"\nunits(\"mm\")\ns = height / 38.0\n# Stepped brass/bronze precision shoulder bushing with chamfered bore & relief groove\nbody = revolve([(6,0),(16,0),(17,1.5),(17,6*s),(15,7.5*s),(11.5,7.5*s),(11.5,10*s),(12.5,11*s),(12.5,27*s),(10,28.5*s),(10,36.5*s),(8.8,38*s),(6,38*s)],segs=48) | mat(\"bearing_bronze\",color=(0.76,0.56,0.24),metallic=0.9,roughness=0.22) | group(\"spacer/body\")\nsleeve = pipe(10.6,6,10*s,z0=28*s,segs=48) | bevel(top_rim,1,2) | mat(\"chrome_steel\",color=(0.78,0.8,0.83),metallic=0.92,roughness=0.18) | group(\"spacer/sleeve\")",
   "parameters": [
     {
-      "name": "rise",
-      "value": 20,
+      "name": "height",
+      "value": 38,
       "unit": "mm",
-      "min": 10,
-      "max": 36,
-      "step": 1,
-      "label": "Rise",
-      "group": "Shape"
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "label": "Spacer height",
+      "group": "Form"
     }
   ],
   "preview": "previews/shoulder-spacer.png",
   "stats": {
-    "faces": 576,
-    "tris": 896,
+    "faces": 1056,
+    "tris": 1824,
     "watertight": true,
     "size": [
-      24,
-      24,
-      28
+      34,
+      34,
+      38
     ],
-    "parts": 3
+    "parts": 2
   },
   "units": "mm"
 }

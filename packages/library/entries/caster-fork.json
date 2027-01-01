@@ -3,38 +3,38 @@
   "title": "Caster fork",
   "prompt": "Model a swivel caster with a red wheel and exposed axle.",
   "category": "assembly",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "assembly",
     "caster",
     "wheel",
     "trolley"
   ],
-  "notes": "Center the tread and spacers between parallel fork plates.",
-  "script": "radius = 38  # @param radius mm 28..44 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nwheel = pipe(radius,20,26) | rot(90,0,0) | move(0,0,radius)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"caster-fork/red\")\nhub = pipe(20,6,28) | rot(90,0,0) | move(0,0,radius)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"caster-fork/iron\")\naxle = cyl(6,52,axis=y,at=(0,0,radius))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"caster-fork/steel\")\nfork = box(32,5,radius+21,at=[(0,i*19,1.5*radius+1.5) for i in [-1,1]]) | bevel(vertical,2)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"caster-fork/steel\")\ncrown = box(32,43,6,z0=2*radius+12)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"caster-fork/iron\")\npivot = cyl(14,12,z0=2*radius+18)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"caster-fork/brass\")\nplate = mounting_plate(64,54,5,7,3) | move(0,0,2*radius+30)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"caster-fork/steel\")\n",
+  "notes": "Heavy-duty industrial swivel caster with 4-bolt mounting plate, ball-race swivel yoke, stamped steel fork legs, hex axle bolt, and treaded polyurethane wheel with aluminum hub.",
+  "script": "radius = 52 # @param radius mm 36..78 \"Wheel radius\" step=2 group=\"Wheel\"\nunits(\"mm\")\n# Treaded polyurethane wheel tire & machined aluminum spoked hub\ntire = pipe(radius,radius*0.66,34,segs=48) | bevel(all,4,3) | rot(90,0,0) | move(0,0,radius) | mat(\"poly_crimson\",color=(0.56,0.13,0.12),metallic=0.08,roughness=0.44) | group(\"caster/wheel\")\nhub = pipe(radius*0.67,10,30,segs=40) | bevel(all,2,2) | rot(90,0,0) | move(0,0,radius) | mat(\"alu_hub\",color=(0.74,0.77,0.8),metallic=0.88,roughness=0.24) | group(\"caster/wheel\")\naxle = cyl(9,56,axis=y,at=(0,0,radius),segs=20) | mat(\"black_oxide\",color=(0.16,0.17,0.19),metallic=0.84,roughness=0.28) | group(\"caster/hardware\")\nnut = cyl(13,9,axis=y,at=(0,28,radius),segs=6) | bevel(all,1,2) | mat(\"zinc_steel\",color=(0.72,0.75,0.78),metallic=0.88,roughness=0.24) | group(\"caster/hardware\")\n# Stamped zinc-steel fork cheeks & offset swivel race\ncheeks = union([box(34,7,radius*1.45,at=(-10,s*22,radius*1.38)) | bevel(all,2,2) for s in [-1,1]]) | mat(\"zinc_steel\",color=(0.68,0.71,0.75),metallic=0.86,roughness=0.26) | group(\"caster/fork\")\ncrown = box(54,52,12,at=(-16,0,radius*2.12)) | bevel(all,3,2) | mat(\"zinc_steel\",color=(0.68,0.71,0.75),metallic=0.86,roughness=0.26) | group(\"caster/fork\")\nswivel_race = cyl(28,14,at=(-22,0,radius*2.24),segs=32) | bevel(all,2,2) | mat(\"steel_dark\",color=(0.24,0.26,0.29),metallic=0.84,roughness=0.3) | group(\"caster/swivel\")\n# 4-bolt rectangular top mounting plate\nplate = box(92,76,8,at=(-22,0,radius*2.38)) | bevel(vertical,6,3) | bevel(top_rim,1.2,2) | cut(cyl(5,14,at=[(-22+sx*32,sy*24,radius*2.38) for sx in [-1,1] for sy in [-1,1]],segs=16)) | mat(\"zinc_steel\",color=(0.7,0.73,0.76),metallic=0.86,roughness=0.26) | group(\"caster/plate\")",
   "parameters": [
     {
       "name": "radius",
-      "value": 38,
+      "value": 52,
       "unit": "mm",
-      "min": 28,
-      "max": 44,
-      "step": 1,
-      "label": "Radius",
-      "group": "Shape"
+      "min": 36,
+      "max": 78,
+      "step": 2,
+      "label": "Wheel radius",
+      "group": "Wheel"
     }
   ],
   "preview": "previews/caster-fork.png",
   "stats": {
-    "faces": 954,
-    "tris": 1432,
+    "faces": 5242,
+    "tris": 7412,
     "watertight": true,
     "size": [
+      119.888677264294,
       76,
-      54,
-      111
+      127.64867726429401
     ],
-    "parts": 7
+    "parts": 8
   },
   "units": "mm"
 }

@@ -10,31 +10,31 @@
     "dining",
     "oak"
   ],
-  "notes": "An oval walnut dining set with eight chairs, ceramic dishes and stemware. Keep the material boundaries and named assemblies independently editable.",
-  "script": "span = 3.8 # @param span m 3.6..5 \"Table length\" step=0.1 group=\"Furniture\"\nunits(\"m\")\ntop = table(span,1.32,0.76) | color(0.48,0.29,0.16)\n_seat = chair(0.56,0.55,0.91) | color(0.32,0.41,0.39)\ninst(_seat,at=[(i*0.89,j*0.97,0) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],rot=[(0,0,90-90*j) for i in range(4) for j in [-1,1]],name=\"seats\")\n_dish = revolve([(0,0),(0.1,0),(0.15,0.026),(0.148,0.032),(0.09,0.012),(0,0.012)],segs=24*detail) | color(0.92,0.88,0.78)\ninst(_dish,at=[(i*0.89,j*0.42,0.76) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],name=\"plates\")\n_glass = revolve([(0,0),(0.04,0),(0.04,0.004),(0.005,0.012),(0.005,0.09),(0.05,0.13),(0.045,0.2),(0.041,0.2),(0.04,0.13),(0,0.1)],segs=24*detail) | mat(\"crystal\",color=(0.65,0.8,0.83),alpha=0.55)\ninst(_glass,at=[(i*0.89+0.21,j*0.38,0.76) for i in [-1.5,-0.5,0.5,1.5] for j in [-1,1]],name=\"glasses\")",
+  "notes": "Grand walnut trestle banquet table with 8 upholstered high-back dining chairs, woven linen runner, ceramic place settings, stemmed wine glasses, and twin brass candelabras.",
+  "script": "span = 3.6 # @param span m 3.0..5.0 \"Table length\" step=0.2 group=\"Furniture\"\nunits(\"m\")\n# Beveled solid walnut tabletop with apron & sculpted trestle base\ntop = box(span,1.24,0.065,at=(0,0,0.75)) | bevel(all,0.016,3) | mat(\"walnut\",color=(0.35,0.2,0.11),metallic=0.02,roughness=0.42) | group(\"banquet/table\")\napron = box(span-0.32,0.92,0.08,at=(0,0,0.68)) | mat(\"walnut\",color=(0.31,0.18,0.1),metallic=0.02,roughness=0.48) | group(\"banquet/table\")\ntrestles = union([box(0.14,0.88,0.66,at=(s*(span/2-0.55),0,0.35)) | bevel(all,0.015,2) for s in [-1,1]]) | mat(\"walnut\",color=(0.31,0.18,0.1),metallic=0.02,roughness=0.48) | group(\"banquet/table\")\nfeet = union([box(0.24,1.06,0.07,at=(s*(span/2-0.55),0,0.035)) | bevel(all,0.015,2) for s in [-1,1]]) | mat(\"walnut\",color=(0.31,0.18,0.1),metallic=0.02,roughness=0.48) | group(\"banquet/table\")\nstretcher = box(span-1.0,0.1,0.09,at=(0,0,0.16)) | bevel(all,0.015,2) | mat(\"walnut\",color=(0.31,0.18,0.1),metallic=0.02,roughness=0.48) | group(\"banquet/table\")\n# Woven ivory linen runner\nrunner = box(span-0.12,0.36,0.008,at=(0,0,0.786)) | mat(\"linen\",color=(0.9,0.87,0.81),metallic=0.0,roughness=0.86) | group(\"banquet/linens\")\n# 8 upholstered walnut dining chairs arranged along both sides\nxs = [-1.26, -0.42, 0.42, 1.26]\n_c_legs = union([cyl(0.022,0.44,at=(sx*0.2,sy*0.21,0.22),segs=12) for sx in [-1,1] for sy in [-1,1]]) | mat(\"walnut\",color=(0.33,0.19,0.11),metallic=0.02,roughness=0.46)\n_c_seat = box(0.48,0.46,0.07,at=(0,0,0.465)) | bevel(all,0.02,3) | mat(\"velvet_sage\",color=(0.24,0.34,0.3),metallic=0.0,roughness=0.82)\n_c_back = box(0.46,0.06,0.48,at=(0,-0.21,0.72)) | bevel(all,0.02,3) | mat(\"velvet_sage\",color=(0.24,0.34,0.3),metallic=0.0,roughness=0.82)\n_c_posts = union([cyl(0.02,0.52,at=(sx*0.21,-0.22,0.7),segs=12) for sx in [-1,1]]) | mat(\"walnut\",color=(0.33,0.19,0.11),metallic=0.02,roughness=0.46)\n_chair = union([_c_legs, _c_seat, _c_back, _c_posts])\ninst(_chair,at=[(x,s*0.82,0) for x in xs for s in [-1,1]],rot=[(0,0,90-90*s) for x in xs for s in [-1,1]],name=\"chairs\") \n# Ceramic dinner plates & stemmed crystal wine glasses\n_plate = revolve([(0,0),(0.11,0),(0.155,0.024),(0.15,0.028),(0.105,0.01),(0,0.01)],segs=28) | mat(\"porcelain\",color=(0.94,0.92,0.88),metallic=0.04,roughness=0.18)\ninst(_plate,at=[(x,s*0.4,0.783) for x in xs for s in [-1,1]],name=\"plates\") \n_glass = revolve([(0,0),(0.036,0),(0.036,0.005),(0.005,0.014),(0.005,0.095),(0.044,0.135),(0.039,0.205),(0.035,0.205),(0.037,0.135),(0,0.105)],segs=24) | mat(\"crystal\",color=(0.86,0.91,0.94),metallic=0.05,roughness=0.06)\ninst(_glass,at=[(x+0.16*s,s*0.33,0.783) for x in xs for s in [-1,1]],name=\"glasses\") \n# Twin brass candelabras along the linen runner\n_cand = union([revolve([(0,0),(0.075,0),(0.055,0.02),(0.018,0.06),(0.014,0.26),(0.032,0.28),(0.024,0.31),(0,0.31)],segs=24), box(0.28,0.018,0.018,at=(0,0,0.24)), cyl(0.014,0.14,at=[(-0.13,0,0.32),(0,0,0.36),(0.13,0,0.32)],segs=14)]) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22)\ninst(_cand,at=[(-0.85,0,0.79),(0.85,0,0.79)],name=\"candelabras\") ",
   "parameters": [
     {
       "name": "span",
-      "value": 3.8,
+      "value": 3.6,
       "unit": "m",
-      "min": 3.6,
+      "min": 3,
       "max": 5,
-      "step": 0.1,
+      "step": 0.2,
       "label": "Table length",
       "group": "Furniture"
     }
   ],
   "preview": "previews/banquet.png",
   "stats": {
-    "faces": 695,
-    "tris": 17596,
+    "faces": 436,
+    "tris": 14516,
     "watertight": true,
     "size": [
-      3.8,
-      1.32,
-      0.76
+      3.6,
+      1.24,
+      0.79
     ],
-    "parts": 1
+    "parts": 6
   },
   "units": "m"
 }

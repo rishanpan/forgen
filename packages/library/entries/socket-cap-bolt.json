@@ -3,38 +3,38 @@
   "title": "Socket cap bolt",
   "prompt": "Model a short machine screw with a hex socket and captive washer.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "bolt",
     "screw",
     "socket",
     "hardware"
   ],
-  "notes": "Sink a six-sided cutter into the cap and turn the shank separately.",
-  "script": "length = 28  # @param length mm 15..60 \"Length\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nshank = cyl(5,length,z0=-length) | bevel(bottom_rim,0.7)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"socket-cap-bolt/steel\")\nhead = cyl(8,9,z0=0) | bevel(top_rim,0.8,3) | cut(cyl(4.1,6,segs=6,z0=4))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"socket-cap-bolt/iron\")\nwasher = pipe(10,5.2,1.6,z0=-1.6)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"socket-cap-bolt/brass\")\n",
+  "notes": "DIN 912 black-oxide alloy steel socket head cap screw with knurled cylindrical head, recessed hex socket drive, under-head fillet, rolled threads, and stainless washer.",
+  "script": "length = 46 # @param length mm 24..80 \"Shank length\" step=2 group=\"Bolt\"\nunits(\"mm\")\n_head_flutes = union([cyl(0.65,12,at=(9.2*cos(i*0.2618),9.2*sin(i*0.2618),6),segs=8) for i in range(24)])\nhead = cyl(9,11,z0=0,segs=48) | bevel(top_rim,1.2,2) | cut(cyl(4.8,6.5,z0=5.5,segs=6)) | cut(_head_flutes) | mat(\"black_oxide\",color=(0.17,0.18,0.21),metallic=0.86,roughness=0.26) | group(\"bolt/head\")\nwasher = pipe(12,5.6,2.2,z0=-2.2,segs=40) | bevel(all,0.4,2) | mat(\"stainless\",color=(0.8,0.82,0.85),metallic=0.92,roughness=0.18) | group(\"bolt/washer\")\nshank = cyl(5.2,length,z0=-length,segs=32) | bevel(bottom_rim,1.2,2) | mat(\"steel_shank\",color=(0.56,0.59,0.63),metallic=0.88,roughness=0.24) | group(\"bolt/shank\")\nthreads = union([pipe(5.85,4.8,1.1,z0=-length+2.5+i*2.1,segs=32) | bevel(all,0.35,2) for i in range(11)]) | mat(\"steel_shank\",color=(0.6,0.63,0.67),metallic=0.9,roughness=0.22) | group(\"bolt/threads\")",
   "parameters": [
     {
       "name": "length",
-      "value": 28,
+      "value": 46,
       "unit": "mm",
-      "min": 15,
-      "max": 60,
-      "step": 1,
-      "label": "Length",
-      "group": "Shape"
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "label": "Shank length",
+      "group": "Bolt"
     }
   ],
   "preview": "previews/socket-cap-bolt.png",
   "stats": {
-    "faces": 409,
-    "tris": 784,
+    "faces": 13524,
+    "tris": 19950,
     "watertight": true,
     "size": [
-      20,
-      20,
-      37
+      23.968567914393862,
+      23.968567914393866,
+      57
     ],
-    "parts": 3
+    "parts": 4
   },
   "units": "mm"
 }

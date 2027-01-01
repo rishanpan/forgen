@@ -3,38 +3,38 @@
   "title": "Reduction pair",
   "prompt": "Two meshing spur gears with visible axle ends.",
   "category": "gear-mechanism",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "transmission",
     "pair",
     "gears",
     "ratio"
   ],
-  "notes": "Set centre distance from the module and tooth counts and phase the pinion.",
-  "script": "thickness = 8  # @param thickness mm 4..14 \"Thickness\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ndriven = gear(32,m=2,h=thickness,bore=6)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"reduction-pair/steel\")\ndriver = gear(16,m=2,h=thickness,bore=4) | rot(0,0,11.25) | move(48,0,0)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"reduction-pair/clay\")\nshaft = cyl(6,thickness+10) | bevel(top_rim,0.6)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"reduction-pair/iron\")\naxle = cyl(4,thickness+8,at=(48,0,0))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"reduction-pair/brass\")\n",
+  "notes": "Mounted dual-stage spur gear reduction pair on a CNC-machined aluminum baseplate with pillow-block shafts, hardened steel bull gear, and phosphor-bronze drive pinion.",
+  "script": "thickness = 12 # @param thickness mm 8..20 \"Gear face width\" step=1 group=\"Gears\"\nunits(\"mm\")\n# Machined aluminum mounting baseplate with chamfered corners & bolt holes\nbase = box(142,88,10,z0=0) | bevel(vertical,6,3) | bevel(top_rim,1.2,2) | cut(cyl(4,14,at=[(sx*58,sy*32,5) for sx in [-1,1] for sy in [-1,1]],segs=16)) | mat(\"alu_base\",color=(0.24,0.27,0.31),metallic=0.78,roughness=0.32) | group(\"reduction/base\")\n# Twin hardened steel shafts & bronze bearing collars\ns1 = cyl(6.5,thickness+22,at=(-24,0,(thickness+22)/2+8),segs=24) | mat(\"chrome_steel\",color=(0.8,0.82,0.85),metallic=0.92,roughness=0.18) | group(\"reduction/shafts\")\ns2 = cyl(6.5,thickness+22,at=(24,0,(thickness+22)/2+8),segs=24) | mat(\"chrome_steel\",color=(0.8,0.82,0.85),metallic=0.92,roughness=0.18) | group(\"reduction/shafts\")\n# Meshing hardened-steel driven gear & phosphor-bronze pinion\ndriven = gear(32,m=2,h=thickness,bore=6.5) | cut(bolt_circle(6,20,4.5,thickness+4)) | move(-24,0,14) | mat(\"hardened_steel\",color=(0.56,0.6,0.65),metallic=0.88,roughness=0.24) | group(\"reduction/gears\")\npinion = gear(16,m=2,h=thickness,bore=6.5) | move(24,0,14) | mat(\"phosphor_bronze\",color=(0.78,0.58,0.24),metallic=0.9,roughness=0.22) | group(\"reduction/gears\")",
   "parameters": [
     {
       "name": "thickness",
-      "value": 8,
+      "value": 12,
       "unit": "mm",
-      "min": 4,
-      "max": 14,
+      "min": 8,
+      "max": 20,
       "step": 1,
-      "label": "Thickness",
-      "group": "Shape"
+      "label": "Gear face width",
+      "group": "Gears"
     }
   ],
   "preview": "previews/reduction-pair.png",
   "stats": {
-    "faces": 2020,
-    "tris": 2872,
+    "faces": 3873,
+    "tris": 4472,
     "watertight": true,
     "size": [
-      99.76470852107835,
-      68,
-      18
+      142,
+      88,
+      42
     ],
-    "parts": 4
+    "parts": 5
   },
   "units": "mm"
 }

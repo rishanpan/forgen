@@ -3,38 +3,48 @@
   "title": "Heat sink",
   "prompt": "Make a passive heatsink with thin parallel fins and four mounting holes.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "thermal",
     "heatsink",
     "cooling",
     "fins"
   ],
-  "notes": "Space the vertical fins between clear strips reserved for screws.",
-  "script": "fin_height = 22  # @param fin_height mm 8..40 \"Fin height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nplate = mounting_plate(70,60,5,6,2.5)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"heat-sink/steel\")\nfins = box(2.2,56,fin_height,at=[((i-5)*4.6,0,5+fin_height/2) for i in range(11)]) | bevel(top_rim,0.5,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"heat-sink/iron\")\n",
+  "notes": "Extruded black-anodized aluminum power heatsink with chamfered mounting flanges, counterbored bolt holes, 11 tapered cooling fins, and twin copper heatpipes.",
+  "script": "length = 96 # @param length mm 65..140 \"Heatsink length\" step=5 group=\"Form\"\nunits(\"mm\")\nW = 78\n# Machined aluminum baseplate with 4 countersunk mounting holes\nbase = box(length,W,10,z0=0) | bevel(vertical,4,2) | bevel(top_rim,1,2) | cut(cyl(3.2,14,at=[(sx*(length/2-8),sy*(W/2-8),5) for sx in [-1,1] for sy in [-1,1]],segs=16)) | mat(\"brushed_alu\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.24) | group(\"heatsink/base\")\n# 11 extruded black-anodized vertical cooling fins\nfins = union([box(length-16,2.8,36,at=(0,-30+i*6,28)) | bevel(top_rim,0.8,2) for i in range(11)]) | mat(\"anodized_black\",color=(0.15,0.16,0.19),metallic=0.82,roughness=0.3) | group(\"heatsink/fins\")\n# Twin sintered copper heatpipes embedded along base\npipes = union([cyl(3.6,length+6,axis=x,at=(0,s*14,8),segs=20) for s in [-1,1]]) | mat(\"copper\",color=(0.78,0.44,0.24),metallic=0.92,roughness=0.22) | group(\"heatsink/copper\")",
   "parameters": [
     {
-      "name": "fin_height",
-      "value": 22,
+      "name": "length",
+      "value": 96,
       "unit": "mm",
-      "min": 8,
-      "max": 40,
+      "min": 65,
+      "max": 140,
+      "step": 5,
+      "label": "Heatsink length",
+      "group": "Form"
+    },
+    {
+      "name": "W",
+      "value": 78,
+      "unit": "",
+      "min": 0,
+      "max": 156,
       "step": 1,
-      "label": "Fin height",
-      "group": "Shape"
+      "label": "W",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/heat-sink.png",
   "stats": {
-    "faces": 758,
-    "tris": 912,
+    "faces": 562,
+    "tris": 824,
     "watertight": true,
     "size": [
-      70,
-      60,
-      27
+      102,
+      78,
+      46
     ],
-    "parts": 2
+    "parts": 3
   },
   "units": "mm"
 }

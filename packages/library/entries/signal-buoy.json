@@ -3,37 +3,37 @@
   "title": "Signal buoy",
   "prompt": "A floating channel marker with a lantern on top.",
   "category": "prop",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "marine",
     "buoy",
     "beacon"
   ],
-  "notes": "Stack tapered solids and wrap the float with a rubbing strip.",
-  "script": "mast = 65  # @param mast mm 40..90 \"Mast\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nfloat = cone(38,31,28,z0=0) | bevel(top_rim,3)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"signal-buoy/red\")\ntrim = torus(36,3,at=(0,0,9))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"signal-buoy/ivory\")\ntower = cone(19,10,mast,z0=28)\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"signal-buoy/red\")\ncap = cyl(16,5,z0=28+mast)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"signal-buoy/iron\")\nbeacon = sphere(9,at=(0,0,40+mast))\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"signal-buoy/brass\")\n",
+  "notes": "Maritime channel navigation buoy with bolted steel float drum, lattice daymark tower, radar reflector, solar panel, and top Fresnel beacon.",
+  "script": "height = 3.2 # @param height m 2.2..4.5 \"Total height\" step=0.2 group=\"Form\"\nunits(\"m\")\ns = height / 3.2\n# Bolted maritime steel float hull & waterline collar\nhull = revolve([(0,0),(0.38*s,0),(0.82*s,0.32*s),(0.92*s,0.52*s),(0.92*s,0.92*s),(0.84*s,1.02*s),(0,1.02*s)],segs=40) | mat(\"buoy_red\",color=(0.74,0.14,0.11),metallic=0.25,roughness=0.42) | group(\"buoy/hull\")\nfender = pipe(0.98*s,0.9*s,0.14*s,z0=0.68*s,segs=40) | mat(\"rubber\",color=(0.1,0.11,0.12),metallic=0.05,roughness=0.82) | group(\"buoy/hull\")\n# 4 angled steel lattice tower legs & horizontal cross-braces\nlegs = union([cyl(0.036*s,1.72*s,at=(0.56*s*cos(i*1.5708+0.785),0.56*s*sin(i*1.5708+0.785),1.78*s),segs=12) | rot(10*sin(i*1.5708+0.785),-10*cos(i*1.5708+0.785),0) for i in range(4)]) | mat(\"buoy_red\",color=(0.74,0.14,0.11),metallic=0.35,roughness=0.38) | group(\"buoy/tower\")\nrings = union([pipe(0.56*s-k*0.09*s,0.51*s-k*0.09*s,0.045*s,z0=(1.32+k*0.46)*s,segs=32) for k in range(3)]) | mat(\"buoy_red\",color=(0.74,0.14,0.11),metallic=0.35,roughness=0.38) | group(\"buoy/tower\")\n# Daymark sign plates & angled solar panel\ndaymark = box(0.62*s,0.04*s,0.48*s,at=(0,0.42*s,1.98*s)) | mat(\"daymark_white\",color=(0.92,0.92,0.9),metallic=0.1,roughness=0.35) | group(\"buoy/daymark\")\nsolar = box(0.46*s,0.34*s,0.03*s,at=(0,-0.38*s,1.92*s)) | rot(35,0,0) | mat(\"solar_blue\",color=(0.08,0.14,0.28),metallic=0.45,roughness=0.18) | group(\"buoy/solar\")\n# Top beacon gallery & Fresnel lantern\nplatform = cyl(0.36*s,0.08*s,at=(0,0,2.58*s),segs=28) | bevel(all,0.015*s,2) | mat(\"steel_galv\",color=(0.56,0.59,0.62),metallic=0.78,roughness=0.34) | group(\"buoy/beacon\")\nbeacon_base = cyl(0.16*s,0.14*s,at=(0,0,2.69*s),segs=24) | mat(\"steel_galv\",color=(0.35,0.38,0.42),metallic=0.75,roughness=0.35) | group(\"buoy/beacon\")\nbeacon_lens = cyl(0.14*s,0.26*s,at=(0,0,2.89*s),segs=24) | mat(\"amber_lens\",color=(0.95,0.66,0.12),metallic=0.1,roughness=0.12) | group(\"buoy/beacon\")\nbeacon_cap = cone(0.17*s,0.04*s,0.14*s,at=(0,0,3.09*s),segs=24) | mat(\"buoy_red\",color=(0.74,0.14,0.11),metallic=0.35,roughness=0.38) | group(\"buoy/beacon\")",
   "parameters": [
     {
-      "name": "mast",
-      "value": 65,
-      "unit": "mm",
-      "min": 40,
-      "max": 90,
-      "step": 1,
-      "label": "Mast",
-      "group": "Shape"
+      "name": "height",
+      "value": 3.2,
+      "unit": "m",
+      "min": 2.2,
+      "max": 4.5,
+      "step": 0.2,
+      "label": "Total height",
+      "group": "Form"
     }
   ],
   "preview": "previews/signal-buoy.png",
   "stats": {
-    "faces": 1126,
-    "tris": 2356,
+    "faces": 1472,
+    "tris": 2632,
     "watertight": true,
     "size": [
-      78,
-      78,
-      114
+      1.96,
+      2.5404040286982195,
+      3.1599999999999997
     ],
-    "parts": 5
+    "parts": 10
   },
-  "units": "mm"
+  "units": "m"
 }

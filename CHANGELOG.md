@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.8 — 2027-01-01
+- Upgraded 79 of 137 public library models across landscapes, vehicles, boats, nature, characters, props, products, architecture, furniture, interiors, enclosures, and mechanical parts.
+- Added the `hd_landscape` staged terrain template and moved all 10 landscape entries onto PBR terrain with scanned cliffs, boulders, water, and vegetation.
+- Replaced low-detail entries with bundled HD assets and photorealistic botanical trees (cargo pickup, autumn tree, woodland fox, explorer, and clothed characters) and upgraded speedboats to the ultra-detail deep-V planing hull template.
+- Rebuilt parametric generators for flagged props, architecture, furniture, interiors, and mechanical parts with chamfered geometry, realistic metallic/wood/stone PBR finishes, and regenerated all 137 library previews and gallery thumbnails.
+
 ## 0.2.7.2 — 2027-01-01
 - Upgraded the studio's Clerk integration from @clerk/clerk-react 5.61.3 to @clerk/react 6.22.4, so sign-in and sign-up no longer stop with Clerk's outdated-version notice. The API already used @clerk/backend 3.41.0.
 - Allowed Clerk's abuse and fraud protection hosts in the frontend Content-Security-Policy, which Google sign-up needs before it continues to Google.

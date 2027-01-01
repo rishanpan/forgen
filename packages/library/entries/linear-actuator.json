@@ -3,38 +3,38 @@
   "title": "Linear actuator",
   "prompt": "A hydraulic cylinder assembly with a clevis eye.",
   "category": "assembly",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "assembly",
     "actuator",
     "cylinder",
     "piston"
   ],
-  "notes": "Drive the extension and rod eye from a single stroke parameter.",
-  "script": "stroke = 56  # @param stroke mm 24..120 \"Stroke\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbarrel = pipe(22,12,100,z0=0)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"linear-actuator/clay\")\nends = pipe(25,12,10,at=[(0,0,i) for i in [5,95]])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"linear-actuator/iron\")\nrod = cyl(11.9,stroke+20,z0=80)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"linear-actuator/steel\")\neye = pipe(16,7,18) | rot(90,0,0) | move(0,0,stroke+112)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"linear-actuator/brass\")\nbase = mounting_plate(74,74,8,9,3) | move(0,0,-8)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"linear-actuator/iron\")\n",
+  "notes": "Industrial tie-rod hydraulic linear actuator with anodized steel barrel, bolted square end caps, 4 stainless tie rods, clevis eye mounts, hydraulic ports, and chrome piston rod.",
+  "script": "stroke = 115 # @param stroke mm 75..165 \"Barrel length\" step=5 group=\"Actuator\"\nunits(\"mm\")\n# Honed dark-slate steel cylinder barrel & square bolted end caps\nbarrel = cyl(24,stroke,z0=26,segs=40) | mat(\"barrel_slate\",color=(0.2,0.25,0.31),metallic=0.72,roughness=0.32) | group(\"actuator/barrel\")\ncap_bot = box(58,58,18,z0=12) | bevel(all,3,2) | mat(\"cast_iron\",color=(0.26,0.28,0.31),metallic=0.78,roughness=0.36) | group(\"actuator/caps\")\ncap_top = box(58,58,18,z0=24+stroke) | bevel(all,3,2) | mat(\"cast_iron\",color=(0.26,0.28,0.31),metallic=0.78,roughness=0.36) | group(\"actuator/caps\")\n# 4 stainless tie rods with hex nuts\nrods = union([cyl(3.8,stroke+34,at=(sx*22,sy*22,25+stroke/2),segs=14) for sx in [-1,1] for sy in [-1,1]]) | mat(\"stainless\",color=(0.78,0.8,0.83),metallic=0.9,roughness=0.22) | group(\"actuator/rods\")\n# Hydraulic fluid ports on caps\nports = union([cyl(7.5,12,axis=x,at=(33,0,z),segs=6) for z in [21, 33+stroke]]) | mat(\"brass\",color=(0.8,0.6,0.24),metallic=0.9,roughness=0.22) | group(\"actuator/ports\")\n# Hard-chrome piston rod & clevis eye mount at top and bottom\ngland = cyl(17,12,z0=42+stroke,segs=32) | bevel(top_rim,2,2) | mat(\"bronze\",color=(0.74,0.54,0.22),metallic=0.88,roughness=0.24) | group(\"actuator/rod\")\nrod = cyl(11,68,z0=48+stroke,segs=32) | mat(\"chrome_rod\",color=(0.86,0.88,0.9),metallic=0.96,roughness=0.12) | group(\"actuator/rod\")\neye_top = pipe(16,8.5,18,segs=32) | bevel(all,1.5,2) | rot(90,0,0) | move(0,0,124+stroke) | mat(\"machined_steel\",color=(0.68,0.71,0.75),metallic=0.88,roughness=0.24) | group(\"actuator/clevis\")\neye_bot = pipe(16,8.5,18,segs=32) | bevel(all,1.5,2) | rot(90,0,0) | move(0,0,2) | mat(\"machined_steel\",color=(0.68,0.71,0.75),metallic=0.88,roughness=0.24) | group(\"actuator/clevis\")",
   "parameters": [
     {
       "name": "stroke",
-      "value": 56,
+      "value": 115,
       "unit": "mm",
-      "min": 24,
-      "max": 120,
-      "step": 1,
-      "label": "Stroke",
-      "group": "Shape"
+      "min": 75,
+      "max": 165,
+      "step": 5,
+      "label": "Barrel length",
+      "group": "Actuator"
     }
   ],
   "preview": "previews/linear-actuator.png",
   "stats": {
-    "faces": 1150,
-    "tris": 1752,
+    "faces": 2570,
+    "tris": 4036,
     "watertight": true,
     "size": [
-      74,
-      74,
-      192
+      68,
+      58,
+      268.86132012815926
     ],
-    "parts": 5
+    "parts": 9
   },
   "units": "mm"
 }

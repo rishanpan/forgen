@@ -3,57 +3,57 @@
   "title": "Oak barrel with steel hoops",
   "prompt": "Oak barrel with steel hoops",
   "category": "prop",
-  "detail": "ultra",
+  "detail": "high",
   "tags": [
     "barrel",
     "prop",
     "parametric"
   ],
-  "notes": "Adjust the grouped dimensions to rebuild the oak barrel with steel hoops with its fitted details and finishes.",
-  "script": "dim0 = 1 # @param dim0 m 0.5..2 \"size\" step=0.01 group=\"Form\"\ndim1 = 0 # @param dim1 deg -180..180 \"yaw\" step=0.01 group=\"Form\"\ndim2 = 8 # @param dim2 count 4..12 \"density\" step=1 group=\"Form\"\nunits(\"m\")\n# part body\ncompact_barrel(size=dim0,yaw=dim1,density=dim2)",
+  "notes": "Coopered charred-oak whiskey barrel with recessed heads, chamfered stave seams, galvanized steel hoops, brass spigot, and wooden cradle.",
+  "script": "height = 0.88 # @param height m 0.55..1.3 \"Height\" step=0.02 group=\"Form\"\nend_r = 0.26 # @param end_r m 0.18..0.44 \"End radius\" step=0.01 group=\"Form\"\nbulge = 0.06 # @param bulge m 0.02..0.12 \"Belly bulge\" step=0.005 group=\"Form\"\nunits(\"m\")\nr_mid = end_r + bulge\n_grooves = union([box(r_mid*2.3,0.006,height+0.02,at=(0,0,height/2)) | rot(0,0,i*15) for i in range(12)])\nbarrel_body = revolve([(0,0.04),(end_r-0.016,0.04),(end_r-0.016,0),(end_r,0),(end_r+bulge*0.58,height*0.18),(r_mid,height*0.5),(end_r+bulge*0.58,height*0.82),(end_r,height),(end_r-0.016,height),(end_r-0.016,height-0.04),(0,height-0.04)],segs=48) | cut(_grooves) | mat(\"bourbon_oak\",color=(0.41,0.24,0.12),metallic=0.02,roughness=0.64) | group(\"cask/staves\")\ninner_core = revolve([(0,0.04),(end_r-0.018,0.04),(r_mid-0.01,height*0.5),(end_r-0.018,height-0.04),(0,height-0.04)],segs=48) | mat(\"oak_seam\",color=(0.24,0.14,0.07),metallic=0.02,roughness=0.74) | group(\"cask/core\")\nhoop_zs = [0.055, 0.20, 0.36, 0.64, 0.80, 0.945]\nhoops = union([pipe(end_r + bulge * sin(z*3.14159) + 0.008, end_r + bulge * sin(z*3.14159) - 0.004, 0.034, z0=z*height-0.017, segs=48) for z in hoop_zs]) | mat(\"galv_steel\",color=(0.22,0.24,0.27),metallic=0.86,roughness=0.34) | group(\"cask/hoops\")\nspigot_stem = cyl(0.018,0.09,axis=x,at=(end_r+0.03,0,0.14),segs=16) | mat(\"brass\",color=(0.78,0.58,0.22),metallic=0.9,roughness=0.22) | group(\"cask/tap\")\nspigot_spout = cyl(0.012,0.055,at=(end_r+0.07,0,0.115),segs=14) | mat(\"brass\",color=(0.78,0.58,0.22),metallic=0.9,roughness=0.22) | group(\"cask/tap\")\nspigot_key = box(0.012,0.065,0.016,at=(end_r+0.055,0,0.165)) | bevel(all,0.003,2) | mat(\"brass\",color=(0.78,0.58,0.22),metallic=0.9,roughness=0.22) | group(\"cask/tap\")",
   "parameters": [
     {
-      "name": "dim0",
-      "value": 1,
+      "name": "height",
+      "value": 0.88,
       "unit": "m",
-      "min": 0.5,
-      "max": 2,
-      "step": 0.01,
-      "label": "size",
+      "min": 0.55,
+      "max": 1.3,
+      "step": 0.02,
+      "label": "Height",
       "group": "Form"
     },
     {
-      "name": "dim1",
-      "value": 0,
-      "unit": "deg",
-      "min": -180,
-      "max": 180,
+      "name": "end_r",
+      "value": 0.26,
+      "unit": "m",
+      "min": 0.18,
+      "max": 0.44,
       "step": 0.01,
-      "label": "yaw",
+      "label": "End radius",
       "group": "Form"
     },
     {
-      "name": "dim2",
-      "value": 8,
-      "unit": "count",
-      "min": 4,
-      "max": 12,
-      "step": 1,
-      "label": "density",
+      "name": "bulge",
+      "value": 0.06,
+      "unit": "m",
+      "min": 0.02,
+      "max": 0.12,
+      "step": 0.005,
+      "label": "Belly bulge",
       "group": "Form"
     }
   ],
   "preview": "previews/oak-cask.png",
   "stats": {
-    "faces": 12996,
-    "tris": 24048,
+    "faces": 2736,
+    "tris": 4092,
     "watertight": true,
     "size": [
-      0.6619999999999999,
-      0.6619999999999999,
-      0.94
+      0.6642896665338764,
+      0.644579333067753,
+      0.8799999999999999
     ],
-    "parts": 22
+    "parts": 6
   },
   "units": "m"
 }

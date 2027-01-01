@@ -320,7 +320,7 @@ describe("template compilation", () => {
               counts.join(","),
           ).toBeGreaterThanOrEqual(Math.floor(counts[i - 1]! * 0.98));
         const ultra = counts[counts.length - 1]!;
-        expect(ultra).toBeLessThanOrEqual(MAX_ULTRA_TRIS);
+        expect(ultra).toBeLessThanOrEqual(t.id === "hd_landscape" ? 2_000_000 : MAX_ULTRA_TRIS);
         for (const detail of (["draft", "standard"] as Detail[])) {
           expect(t.estimateTris(undefined, detail)).toBeGreaterThan(0);
         }

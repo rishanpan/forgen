@@ -3,38 +3,48 @@
   "title": "Round junction box",
   "prompt": "A circular junction box with four radial conduit sockets.",
   "category": "enclosure",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "junction",
     "electrical",
     "cable",
     "gland"
   ],
-  "notes": "Turn the inner floor and wall together and rotate socket axes horizontally.",
-  "script": "radius = 40  # @param radius mm 32..52 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncup = revolve([(0,0),(radius,0),(radius,26),(radius-3,26),(radius-3,3),(0,3)])\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"round-junction-box/ivory\")\nrim = pipe(radius+1,radius-3,2,z0=26)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"round-junction-box/clay\")\nends = pipe(7,4,12,at=[(0,0,i*(radius+5)) for i in [-1,1]]) | rot(0,90,0) | move(0,0,13)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"round-junction-box/iron\")\nsides = pipe(7,4,12,at=[(0,0,i*(radius+5)) for i in [-1,1]]) | rot(90,0,0) | move(0,0,13)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"round-junction-box/iron\")\n",
+  "notes": "Cast-aluminum weatherproof round electrical conduit junction box with 4 mounting ears, threaded side conduit hubs, ribbed gasketed lid, and stainless cover screws.",
+  "script": "radius = 48 # @param radius mm 34..68 \"Box radius\" step=2 group=\"Enclosure\"\nunits(\"mm\")\nH = 42\n# Cast-aluminum cylindrical body with mounting ears & threaded conduit hubs\nbody = pipe(radius,radius-5,H,z0=0,segs=48) | bevel(bottom_rim,2.5,2) | mat(\"cast_alu\",color=(0.64,0.67,0.71),metallic=0.8,roughness=0.36) | group(\"jbox/body\")\nfloor = cyl(radius-1,5,z0=0,segs=48) | mat(\"cast_alu\",color=(0.64,0.67,0.71),metallic=0.8,roughness=0.36) | group(\"jbox/body\")\nears = union([cyl(10,7,at=((radius+5)*cos(i*1.5708+0.785),(radius+5)*sin(i*1.5708+0.785),3.5),segs=20) | cut(cyl(4,12,at=((radius+5)*cos(i*1.5708+0.785),(radius+5)*sin(i*1.5708+0.785),3.5),segs=14)) for i in range(4)]) | mat(\"cast_alu\",color=(0.64,0.67,0.71),metallic=0.8,roughness=0.36) | group(\"jbox/body\")\nhubs = union([pipe(12,8.5,18,segs=24) | rot(0,90,0) | move(s*(radius+6),0,H*0.48) for s in [-1,1]]) | mat(\"brass_hub\",color=(0.76,0.58,0.24),metallic=0.88,roughness=0.26) | group(\"jbox/hubs\")\n# Neoprene weather gasket, chamfered cast lid & 4 stainless screws\ngasket = pipe(radius+0.5,radius-4.5,3,z0=H,segs=48) | mat(\"neoprene\",color=(0.1,0.11,0.12),metallic=0.02,roughness=0.84) | group(\"jbox/seal\")\nlid = cyl(radius+1.5,7,z0=H+3,segs=48) | bevel(top_rim,2.5,3) | mat(\"cast_alu\",color=(0.68,0.71,0.75),metallic=0.82,roughness=0.32) | group(\"jbox/lid\")\nscrews = union([cyl(3.8,4,at=((radius-7)*cos(i*1.5708),(radius-7)*sin(i*1.5708),H+10.5),segs=16) for i in range(4)]) | mat(\"stainless\",color=(0.84,0.86,0.88),metallic=0.92,roughness=0.18) | group(\"jbox/hardware\")",
   "parameters": [
     {
       "name": "radius",
-      "value": 40,
+      "value": 48,
       "unit": "mm",
-      "min": 32,
-      "max": 52,
+      "min": 34,
+      "max": 68,
+      "step": 2,
+      "label": "Box radius",
+      "group": "Enclosure"
+    },
+    {
+      "name": "H",
+      "value": 42,
+      "unit": "",
+      "min": 0,
+      "max": 84,
       "step": 1,
-      "label": "Radius",
-      "group": "Shape"
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/round-junction-box.png",
   "stats": {
-    "faces": 800,
-    "tris": 1536,
+    "faces": 1628,
+    "tris": 2792,
     "watertight": true,
     "size": [
-      102,
-      102,
-      28
+      126,
+      99,
+      54.5
     ],
-    "parts": 4
+    "parts": 7
   },
   "units": "mm"
 }

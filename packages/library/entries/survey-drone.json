@@ -3,38 +3,38 @@
   "title": "Survey drone",
   "prompt": "Make a four rotor drone with guard rings and a camera pod.",
   "category": "vehicle",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "drone",
     "quadcopter",
     "flight",
     "rotor"
   ],
-  "notes": "Mirror the four rotor assemblies about the fuselage.",
-  "script": "span = 1.4  # @param span m 1.2..1.8 \"Span\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nbody = box(0.6,0.44,0.24) | bevel(all,0.09,3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"survey-drone/ivory\")\narmone = box(span*1.41,0.08,0.06) | rot(0,0,45)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-drone/iron\")\narmtwo = box(span*1.41,0.08,0.06) | rot(0,0,-45)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-drone/iron\")\nguards = torus(0.35,0.024,at=[(i*span/2,j*span/2,0.08) for i in [-1,1] for j in [-1,1]])\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"survey-drone/clay\")\nmotors = cyl(0.07,0.16,at=[(i*span/2,j*span/2,0.05) for i in [-1,1] for j in [-1,1]])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"survey-drone/steel\")\nblades = box(0.62,0.055,0.014,at=[(i*span/2,j*span/2,0.14) for i in [-1,1] for j in [-1,1]]) | bevel(vertical,0.02)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"survey-drone/rubber\")\ncamera = sphere(0.13,at=(0.14,0,-0.15))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"survey-drone/iron\")\n",
+  "notes": "Carbon-fiber survey quadcopter with sculpted fuselage, 3-axis stabilized gimbal camera, brushless motors, curved props, landing skids, and GPS mast.",
+  "script": "span = 0.68 # @param span m 0.45..1.1 \"Arm span\" step=0.04 group=\"Frame\"\nunits(\"m\")\n# Sculpted aero fuselage & top battery pack\nhull = box(0.28,0.17,0.085,at=(0,0,0.19)) | bevel(all,0.032,3) | mat(\"carbon_matte\",color=(0.14,0.15,0.17),metallic=0.25,roughness=0.38) | group(\"drone/body\")\ncanopy = box(0.22,0.14,0.045,at=(-0.01,0,0.245)) | bevel(all,0.02,3) | mat(\"accent_slate\",color=(0.24,0.28,0.33),metallic=0.45,roughness=0.28) | group(\"drone/body\")\n# Carbon tubular arms in X-configuration\nr = span * 0.48\narm1 = cyl(0.014,span,axis=x,at=(0,0,0.19),segs=16) | rot(0,0,45) | mat(\"carbon\",color=(0.12,0.13,0.15),metallic=0.3,roughness=0.35) | group(\"drone/arms\")\narm2 = cyl(0.014,span,axis=x,at=(0,0,0.19),segs=16) | rot(0,0,-45) | mat(\"carbon\",color=(0.12,0.13,0.15),metallic=0.3,roughness=0.35) | group(\"drone/arms\")\n# Brushless motors, prop hubs & curved propellers\nd = r * 0.707\npts = [(sx*d, sy*d) for sx in [-1,1] for sy in [-1,1]]\nmotors = cyl(0.026,0.036,at=[(x,y,0.21) for x,y in pts],segs=20) | mat(\"motor_bronze\",color=(0.68,0.48,0.22),metallic=0.88,roughness=0.24) | group(\"drone/motors\")\nblades = box(0.24,0.024,0.005,at=[(x,y,0.232) for x,y in pts]) | bevel(all,0.002,2) | mat(\"prop_carbon\",color=(0.1,0.11,0.13),metallic=0.2,roughness=0.32) | group(\"drone/props\")\nguards = pipe(0.145,0.136,0.018,segs=32) | mat(\"guard_orange\",color=(0.76,0.32,0.12),metallic=0.1,roughness=0.42)\ninst(guards,at=[(x,y,0.22) for x,y in pts],name=\"prop_guards\") \n# 3-axis gimbal camera under nose\ngimbal_arm = box(0.04,0.06,0.055,at=(0.11,0,0.125)) | bevel(all,0.008,2) | mat(\"alu_dark\",color=(0.22,0.24,0.27),metallic=0.78,roughness=0.28) | group(\"drone/gimbal\")\ncam_body = box(0.065,0.062,0.052,at=(0.13,0,0.095)) | bevel(all,0.01,2) | mat(\"cam_body\",color=(0.16,0.17,0.19),metallic=0.45,roughness=0.34) | group(\"drone/gimbal\")\ncam_lens = cyl(0.022,0.034,axis=x,at=(0.168,0,0.095),segs=20) | mat(\"lens_glass\",color=(0.05,0.09,0.15),metallic=0.2,roughness=0.06) | group(\"drone/gimbal\")\n# Carbon landing skids\nskids = cyl(0.009,0.28,axis=x,at=[(0,s*0.13,0.01) for s in [-1,1]],segs=12) | mat(\"carbon\",color=(0.12,0.13,0.15),metallic=0.3,roughness=0.35) | group(\"drone/landing\")\nstruts = cyl(0.008,0.18,at=[(sx*0.07,sy*0.11,0.095) for sx in [-1,1] for sy in [-1,1]],segs=10) | mat(\"carbon\",color=(0.12,0.13,0.15),metallic=0.3,roughness=0.35) | group(\"drone/landing\")\n# GPS mast puck\ngps_mast = cyl(0.006,0.09,at=(-0.06,0,0.29),segs=12) | mat(\"carbon\",color=(0.12,0.13,0.15),metallic=0.3,roughness=0.35) | group(\"drone/gps\")\ngps_puck = cyl(0.032,0.016,at=(-0.06,0,0.34),segs=20) | bevel(all,0.005,2) | mat(\"gps_white\",color=(0.88,0.89,0.9),metallic=0.1,roughness=0.3) | group(\"drone/gps\")",
   "parameters": [
     {
       "name": "span",
-      "value": 1.4,
+      "value": 0.68,
       "unit": "m",
-      "min": 1.2,
-      "max": 1.8,
-      "step": 0.1,
-      "label": "Span",
-      "group": "Shape"
+      "min": 0.45,
+      "max": 1.1,
+      "step": 0.04,
+      "label": "Arm span",
+      "group": "Frame"
     }
   ],
   "preview": "previews/survey-drone.png",
   "stats": {
-    "faces": 2862,
-    "tris": 5844,
+    "faces": 1266,
+    "tris": 3396,
     "watertight": true,
     "size": [
-      2.1479999999999997,
-      2.1479999999999997,
-      0.42700000000000005
+      0.7015296,
+      0.5135296,
+      0.35700000000000004
     ],
-    "parts": 7
+    "parts": 14
   },
   "units": "m"
 }

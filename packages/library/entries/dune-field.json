@@ -10,12 +10,12 @@
     "dunes",
     "sand"
   ],
-  "notes": "Modulate low hills with a second noise octave and a narrow rock band.",
-  "script": "seed = 124  # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n\ndunes = heightfield(grid=[[0.53+0.24*sin(j*0.42+i*0.18+3*noise(i/16,j/16,0,seed))+0.18*noise(i/8,j/8,1,seed) for i in range(56)] for j in range(56)],cell=28/55,base=-0.72,z_scale=4)\n  | mat(\"sand\",color=(0.83,0.68,0.44),metallic=0,roughness=0.38) | group(\"dune-field/sand\")\noutcrop = rock_bank(9,2.2,seed) | move(0,-8,2.58)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"dune-field/clay\")\nbase = ground_slab(28,28,0.65) | move(0,0,-0.72)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"dune-field/oak\")\n",
+  "notes": "Staged HD desert canyon and sand dunes with PBR terrain and scanned arid crags.",
+  "script": "seed = 63 # @param seed count 1..999 \"Seed\" step=1 group=\"Shape\"\nunits(\"m\")\n# part landscape\nhd_landscape(preset=\"dunes\", seed=seed)",
   "parameters": [
     {
       "name": "seed",
-      "value": 124,
+      "value": 63,
       "unit": "count",
       "min": 1,
       "max": 999,
@@ -26,15 +26,15 @@
   ],
   "preview": "previews/dune-field.png",
   "stats": {
-    "faces": 13102,
-    "tris": 13352,
+    "faces": 4480,
+    "tris": 637400,
     "watertight": true,
     "size": [
-      28,
-      28,
-      5.025726158028238
+      190,
+      190,
+      44.37339000000001
     ],
-    "parts": 3
+    "parts": 5
   },
   "units": "m"
 }

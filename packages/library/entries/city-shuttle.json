@@ -3,38 +3,38 @@
   "title": "City shuttle",
   "prompt": "Model a small electric bus with a long window band.",
   "category": "vehicle",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "bus",
     "vehicle",
     "shuttle",
     "van"
   ],
-  "notes": "Wrap the cabin with a dark belt and rhythmically spaced mullions.",
-  "script": "wheelbase = 3.8  # @param wheelbase m 3.1..4.1 \"Wheelbase\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\ntires = cyl(0.43,0.31,axis=y,at=[(i*wheelbase/2,j*0.91,0.43) for i in [-1,1] for j in [-1,1]])\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"city-shuttle/rubber\")\nhubs = cyl(0.23,0.33,axis=y,at=[(i*wheelbase/2,j*0.91,0.43) for i in [-1,1] for j in [-1,1]])\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"city-shuttle/steel\")\nbody = box(5.6,1.78,0.94,z0=0.45) | bevel(all,0.14,3)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"city-shuttle/moss\")\nwindows = box(5.54,1.75,1,z0=1.39) | bevel(vertical,0.19,4)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"city-shuttle/iron\")\npillars = box(0.07,1.77,1,at=[(i*0.82,0,1.89) for i in range(6)]) | move(-2.05,0,0)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"city-shuttle/ivory\")\nroof = box(5.6,1.78,0.22,z0=2.39) | bevel(all,0.09,3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"city-shuttle/ivory\")\nvent = box(2,1.2,0.18,z0=2.61) | bevel(all,0.06)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"city-shuttle/steel\")\n",
+  "notes": "Modern electric autonomous city transit shuttle with chamfered aerodynamic body, recessed panoramic tinted glass, LED light bars, roof HVAC pods, and alloy wheels.",
+  "script": "wheelbase = 3.2 # @param wheelbase m 2.6..4.0 \"Wheelbase\" step=0.1 group=\"Chassis\"\nunits(\"m\")\nL = wheelbase + 1.95\nW = 2.15\nH = 2.38\n# Aerodynamic shuttle body with wheel arch cutouts\nbody = box(L,W,H,at=(0,0,0.42+H/2)) | bevel(all,0.24,4) | cut(cyl(0.48,W+0.2,axis=y,at=[(i*wheelbase/2,0,0.44) for i in [-1,1]],segs=28)) | mat(\"body_pearl\",color=(0.88,0.9,0.92),metallic=0.22,roughness=0.26) | group(\"shuttle/body\")\nskirt = box(L-0.06,W+0.02,0.52,at=(0,0,0.68)) | bevel(all,0.12,3) | cut(cyl(0.48,W+0.2,axis=y,at=[(i*wheelbase/2,0,0.44) for i in [-1,1]],segs=28)) | mat(\"accent_emerald\",color=(0.12,0.42,0.34),metallic=0.35,roughness=0.28) | group(\"shuttle/body\")\n# Recessed dark panoramic wrap-around glazing\nside_glass = box(L-0.75,W+0.03,0.98,at=(0,0,1.88)) | bevel(all,0.08,3) | mat(\"tinted_glass\",color=(0.06,0.09,0.12),metallic=0.18,roughness=0.06) | group(\"shuttle/glass\")\nend_glass = box(L+0.03,W-0.36,1.05,at=(0,0,1.88)) | bevel(all,0.08,3) | mat(\"tinted_glass\",color=(0.06,0.09,0.12),metallic=0.18,roughness=0.06) | group(\"shuttle/glass\")\n# Window pillars & sliding door seam\npillars = box(0.11,W+0.05,1.02,at=[(x,0,1.88) for x in [-1.55,-0.55,0.55,1.55]]) | mat(\"pillar_dark\",color=(0.1,0.11,0.13),metallic=0.3,roughness=0.35) | group(\"shuttle/trim\")\n# Roof HVAC & lidar sensor pod\nhvac = box(2.3,1.38,0.22,at=(0,0,2.88)) | bevel(all,0.08,3) | mat(\"roof_pod\",color=(0.2,0.23,0.27),metallic=0.25,roughness=0.4) | group(\"shuttle/roof\")\nlidar = cyl(0.11,0.14,at=[(i*(L/2-0.38),0,2.86) for i in [-1,1]],segs=20) | mat(\"lidar\",color=(0.08,0.1,0.12),metallic=0.5,roughness=0.2) | group(\"shuttle/roof\")\n# Front & rear LED light bars and bumpers\nbumper = box(L+0.08,W-0.12,0.28,at=(0,0,0.52)) | bevel(all,0.07,3) | mat(\"bumper\",color=(0.14,0.15,0.17),metallic=0.1,roughness=0.55) | group(\"shuttle/trim\")\nheadlight = box(0.06,1.45,0.09,at=(L/2+0.01,0,1.12)) | bevel(all,0.02,2) | mat(\"led_white\",color=(0.95,0.97,1.0),metallic=0.1,roughness=0.12) | group(\"shuttle/lights\")\ntaillight = box(0.06,1.45,0.09,at=(-L/2-0.01,0,1.12)) | bevel(all,0.02,2) | mat(\"led_red\",color=(0.85,0.1,0.08),metallic=0.1,roughness=0.18) | group(\"shuttle/lights\")\n# Rubber tires & multi-spoke alloy rims\ntires = cyl(0.42,0.28,axis=y,at=[(i*wheelbase/2,j*0.95,0.42) for i in [-1,1] for j in [-1,1]],segs=32) | bevel(all,0.05,3) | mat(\"tire\",color=(0.08,0.08,0.09),metallic=0.02,roughness=0.85) | group(\"shuttle/wheels\")\nrims = cyl(0.26,0.3,axis=y,at=[(i*wheelbase/2,j*0.95,0.42) for i in [-1,1] for j in [-1,1]],segs=24) | mat(\"alloy\",color=(0.76,0.78,0.82),metallic=0.88,roughness=0.22) | group(\"shuttle/wheels\")\nhubs = cyl(0.09,0.32,axis=y,at=[(i*wheelbase/2,j*0.95,0.42) for i in [-1,1] for j in [-1,1]],segs=16) | mat(\"hub_dark\",color=(0.16,0.18,0.2),metallic=0.7,roughness=0.3) | group(\"shuttle/wheels\")",
   "parameters": [
     {
       "name": "wheelbase",
-      "value": 3.8,
+      "value": 3.2,
       "unit": "m",
-      "min": 3.1,
-      "max": 4.1,
+      "min": 2.6,
+      "max": 4,
       "step": 0.1,
       "label": "Wheelbase",
-      "group": "Shape"
+      "group": "Chassis"
     }
   ],
   "preview": "previews/city-shuttle.png",
   "stats": {
-    "faces": 584,
-    "tris": 1496,
+    "faces": 5168,
+    "tris": 7528,
     "watertight": true,
     "size": [
-      5.6,
-      2.1500000000000004,
-      2.7899999999999996
+      5.23,
+      2.2199999999999998,
+      2.987978127389337
     ],
-    "parts": 7
+    "parts": 13
   },
   "units": "m"
 }

@@ -10,37 +10,37 @@
     "speedboat",
     "speed boat"
   ],
-  "notes": "Deep-V planing sport cruiser with rub rail, swim platform and ladder, swept wrap-around windshield, teak sole, helm console with plotter and wheel, bucket seats, wakeboard tower, bow rails, cleats, and outboard or sterndrive propulsion.",
-  "script": "dim0 = 8.6 # @param dim0 m 5.5..14 \"length\" step=0.01 group=\"Form\"\ndim1 = 2.55 # @param dim1 m 1.9..3.8 \"beam\" step=0.01 group=\"Form\"\ndim2 = 1.28 # @param dim2 m 0.9..1.85 \"hull depth\" step=0.01 group=\"Form\"\nunits(\"m\")\n# part body\nspeedboat(length=dim0,beam=dim1,hull_depth=dim2)",
+  "notes": "Deep-V offshore planing sport cruiser with teak deck, twin outboards, swept wake arch, stainless bow rails, and swim platform.",
+  "script": "dim0 = 9.4 # @param dim0 m 5.5..14 \"Length\" step=0.2 group=\"Form\"\ndim1 = 2.75 # @param dim1 m 1.9..3.8 \"Beam\" step=0.05 group=\"Form\"\ndim2 = 1.38 # @param dim2 m 0.9..1.85 \"Hull depth\" step=0.04 group=\"Form\"\nunits(\"m\")\n# part body\nspeedboat(length=dim0,beam=dim1,hull_depth=dim2,engine_count=2,wake_tower=true,bow_rail=true,swim_platform=true)",
   "parameters": [
     {
       "name": "dim0",
-      "value": 8.6,
+      "value": 9.4,
       "unit": "m",
       "min": 5.5,
       "max": 14,
-      "step": 0.01,
-      "label": "length",
+      "step": 0.2,
+      "label": "Length",
       "group": "Form"
     },
     {
       "name": "dim1",
-      "value": 2.55,
+      "value": 2.75,
       "unit": "m",
       "min": 1.9,
       "max": 3.8,
-      "step": 0.01,
-      "label": "beam",
+      "step": 0.05,
+      "label": "Beam",
       "group": "Form"
     },
     {
       "name": "dim2",
-      "value": 1.28,
+      "value": 1.38,
       "unit": "m",
       "min": 0.9,
       "max": 1.85,
-      "step": 0.01,
-      "label": "hull depth",
+      "step": 0.04,
+      "label": "Hull depth",
       "group": "Form"
     }
   ],
@@ -50,9 +50,9 @@
     "tris": 15524,
     "watertight": true,
     "size": [
-      9.416219363695188,
-      2.6906735780132918,
-      2.9798000000000004
+      10.29193541136086,
+      2.892613209551503,
+      3.1958000000000006
     ],
     "parts": 46
   },

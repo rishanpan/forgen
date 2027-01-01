@@ -3,37 +3,37 @@
   "title": "Pedestal table",
   "prompt": "A circular cafe table with a flared foot.",
   "category": "furniture",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "table",
     "cafe",
     "pedestal"
   ],
-  "notes": "Taper the support and match the edge band to the top radius.",
-  "script": "radius = 390  # @param radius mm 260..540 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbase = cone(245,69,60,z0=0)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"pedestal-table/iron\")\nstem = cyl(48,620,z0=60)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"pedestal-table/iron\")\ntop = cyl(radius,39,z0=680,segs=64) | bevel(all,8,3)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"pedestal-table/oak\")\nband = pipe(radius+1,radius,8,z0=694,segs=64)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"pedestal-table/brass\")\n",
+  "notes": "Sculpted walnut pedestal dining table with beveled bullnose top, recessed apron, turned central column, and 4 splayed saber feet with brass toe caps.",
+  "script": "diameter = 1120 # @param diameter mm 800..1500 \"Tabletop diameter\" step=20 group=\"Form\"\nunits(\"mm\")\nR = diameter / 2.0\nH = 745\n# Beveled bullnose circular walnut tabletop & recessed shadow apron\ntop = cyl(R,34,z0=H-34,segs=64) | bevel(all,11,4) | mat(\"walnut\",color=(0.4,0.24,0.14),metallic=0.02,roughness=0.38) | group(\"table/top\")\napron = cyl(R*0.62,28,z0=H-60,segs=48) | bevel(bottom_rim,6,2) | mat(\"walnut_dark\",color=(0.32,0.19,0.11),metallic=0.02,roughness=0.45) | group(\"table/top\")\n# Turned classical central pedestal column\ncolumn = revolve([(0,90),(92,90),(105,130),(84,180),(62,260),(54,480),(74,590),(112,645),(135,685),(0,685)],segs=48) | mat(\"walnut\",color=(0.38,0.22,0.13),metallic=0.02,roughness=0.4) | group(\"table/column\")\n# 4 curved splayed saber feet with brushed brass toe sabots\nlegs = union([box(320,58,64,at=(175,0,58)) | rot(0,15,0) | bevel(all,10,3) | rot(0,0,i*90) for i in range(4)]) | mat(\"walnut\",color=(0.36,0.21,0.12),metallic=0.02,roughness=0.42) | group(\"table/feet\")\nsabots = union([box(56,56,42,at=(325,0,21)) | bevel(all,6,2) | rot(0,0,i*90) for i in range(4)]) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"table/feet\")",
   "parameters": [
     {
-      "name": "radius",
-      "value": 390,
+      "name": "diameter",
+      "value": 1120,
       "unit": "mm",
-      "min": 260,
-      "max": 540,
-      "step": 1,
-      "label": "Radius",
-      "group": "Shape"
+      "min": 800,
+      "max": 1500,
+      "step": 20,
+      "label": "Tabletop diameter",
+      "group": "Form"
     }
   ],
   "preview": "previews/pedestal-table.png",
   "stats": {
-    "faces": 2118,
-    "tris": 3316,
+    "faces": 4308,
+    "tris": 5976,
     "watertight": true,
     "size": [
-      782,
-      782,
-      719
+      1119.4599303136038,
+      1119.4599303136038,
+      804.0339815695631
     ],
-    "parts": 4
+    "parts": 5
   },
   "units": "mm"
 }

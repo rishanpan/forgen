@@ -3,37 +3,37 @@
   "title": "Field camera",
   "prompt": "A compact retro camera with a stepped lens and shutter release.",
   "category": "product",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "camera",
     "photography",
     "lens"
   ],
-  "notes": "Build the lens barrel from cylinders on the Y axis.",
-  "script": "width = 132  # @param width mm 115..164 \"Width\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbody = box(width,41,77,z0=0) | bevel(all,5,3)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"field-camera/rubber\")\ntopplate = box(width,41,12,z0=76) | bevel(vertical,5,3)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"field-camera/steel\")\nlens = cyl(32,32,axis=y,at=(0,-36,39))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"field-camera/iron\")\nring = pipe(33,28,6) | rot(90,0,0) | move(0,-52,39)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"field-camera/brass\")\noptic = cyl(26,4,axis=y,at=(0,-53,39))\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"field-camera/glass\")\nshutter = cyl(8,5,at=(width/3,0,90.5))\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"field-camera/clay\")\nfinder = box(26,22,12,z0=88) | bevel(all,2)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"field-camera/iron\")\n",
+  "notes": "Full-frame mirrorless SLR field camera with sculpted magnesium body, textured grip, pentaprism viewfinder with hot shoe, multi-ring stepped prime lens, and knurled dials.",
+  "script": "width = 136 # @param width mm 110..165 \"Body width\" step=2 group=\"Form\"\nunits(\"mm\")\n# Brushed magnesium top/bottom plates & textured leatherette body\nbody = box(width,42,84,z0=0) | bevel(all,5,3) | mat(\"leatherette\",color=(0.11,0.11,0.12),metallic=0.05,roughness=0.78) | group(\"camera/body\")\ntop_plate = box(width+1,43,18,z0=68) | bevel(all,3.5,3) | mat(\"magnesium\",color=(0.24,0.25,0.28),metallic=0.78,roughness=0.32) | group(\"camera/plates\")\nbot_plate = box(width+1,43,9,z0=0) | bevel(all,2.5,2) | mat(\"magnesium\",color=(0.24,0.25,0.28),metallic=0.78,roughness=0.32) | group(\"camera/plates\")\n# Ergonomic right-hand grip\ngrip = cyl(19,82,at=(width/2-18,-14,41),segs=28) | bevel(all,4,2) | mat(\"leatherette\",color=(0.1,0.1,0.11),metallic=0.05,roughness=0.8) | group(\"camera/body\")\n# Pentaprism EVF hump & hot shoe\nprism = extrude2d([(-24,0),(-14,22),(14,22),(24,0)],40) | rot(90,0,0) | move(-4,20,84) | bevel(all,2.5,2) | mat(\"magnesium\",color=(0.22,0.23,0.26),metallic=0.76,roughness=0.32) | group(\"camera/prism\")\nhotshoe = box(22,20,4,at=(-4,0,107)) | mat(\"chrome\",color=(0.82,0.84,0.86),metallic=0.92,roughness=0.18) | group(\"camera/prism\")\n# Multi-ring stepped prime lens barrel + aperture ring + curved AR glass\nmount = cyl(33,8,axis=y,at=(-4,-24,42),segs=48) | mat(\"chrome\",color=(0.82,0.84,0.86),metallic=0.92,roughness=0.18) | group(\"camera/lens\")\nbarrel1 = cyl(31,22,axis=y,at=(-4,-38,42),segs=48) | mat(\"lens_black\",color=(0.13,0.14,0.16),metallic=0.55,roughness=0.34) | group(\"camera/lens\")\nfocus_ring = cyl(32.5,20,axis=y,at=(-4,-58,42),segs=48) | mat(\"rubber_ring\",color=(0.09,0.09,0.1),metallic=0.05,roughness=0.84) | group(\"camera/lens\")\naccent_ring = cyl(31.8,3.5,axis=y,at=(-4,-70,42),segs=48) | mat(\"brass_ring\",color=(0.78,0.58,0.22),metallic=0.9,roughness=0.22) | group(\"camera/lens\")\nhood = pipe(32,28.5,14,segs=48) | rot(90,0,0) | move(-4,-78,42) | mat(\"lens_black\",color=(0.13,0.14,0.16),metallic=0.45,roughness=0.36) | group(\"camera/lens\")\nfront_glass = cyl(26,4,axis=y,at=(-4,-72,42),segs=36) | mat(\"ar_glass\",color=(0.07,0.18,0.28),metallic=0.2,roughness=0.05) | group(\"camera/lens\")\n# Knurled top dials & brass shutter button\ndial_r = cyl(11,9,at=(width/2-26,-2,89),segs=28) | bevel(top_rim,1.2,2) | mat(\"dial_metal\",color=(0.18,0.19,0.21),metallic=0.82,roughness=0.26) | group(\"camera/controls\")\ndial_l = cyl(10,8,at=(-width/2+24,0,88.5),segs=28) | bevel(top_rim,1.2,2) | mat(\"dial_metal\",color=(0.18,0.19,0.21),metallic=0.82,roughness=0.26) | group(\"camera/controls\")\nshutter = cyl(5.2,6,at=(width/2-14,-14,88),segs=20) | mat(\"brass_btn\",color=(0.82,0.62,0.24),metallic=0.9,roughness=0.2) | group(\"camera/controls\")",
   "parameters": [
     {
       "name": "width",
-      "value": 132,
+      "value": 136,
       "unit": "mm",
-      "min": 115,
-      "max": 164,
-      "step": 1,
-      "label": "Width",
-      "group": "Shape"
+      "min": 110,
+      "max": 165,
+      "step": 2,
+      "label": "Body width",
+      "group": "Form"
     }
   ],
   "preview": "previews/field-camera.png",
   "stats": {
-    "faces": 388,
-    "tris": 888,
+    "faces": 1404,
+    "tris": 2968,
     "watertight": true,
     "size": [
-      132,
-      75.5,
-      100
+      137.39247878917445,
+      106.5,
+      109
     ],
-    "parts": 7
+    "parts": 15
   },
   "units": "mm"
 }

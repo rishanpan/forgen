@@ -3,38 +3,58 @@
   "title": "Reading nook",
   "prompt": "A corner room with a window, daybed and side table.",
   "category": "interior",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "room",
     "window",
     "living",
     "sofa"
   ],
-  "notes": "Place a low seat under a wall opening with a clear sill.",
-  "script": "length = 3.2  # @param length m 2.4..4 \"Length\" step=0.1 group=\"Shape\"\nunits(\"m\")\n\nfloor = ground_slab(6,5,0.16)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"reading-nook/oak\")\nrear = open_wall(6,0.2,3,2.8,1.5,0.95) | move(0,2.4,0)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"reading-nook/ivory\")\nside = box(0.2,4.8,3,at=(-2.9,-0.1,1.5))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"reading-nook/moss\")\nseat = box(length,1.3,0.46,at=(-0.5,1.3,0.23)) | bevel(all,0.11,3)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"reading-nook/clay\")\nback = box(length,0.3,0.48,at=(-0.5,1.8,0.7)) | bevel(all,0.09,3)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"reading-nook/clay\")\ntable = column(0.29,0.56) | move(1.9,1.3,0)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"reading-nook/oak\")\ntop = cyl(0.52,0.08,at=(1.9,1.3,0.6))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"reading-nook/ivory\")\n",
+  "notes": "Cozy architectural reading nook cutaway with hardwood floor, woven rug, built-in floor-to-ceiling bookcase, tufted leather armchair, brass floor lamp, and framed window.",
+  "script": "width = 5.4 # @param width m 4.2..7 \"Nook width\" step=0.2 group=\"Layout\"\nunits(\"m\")\nD = 4.6\nH = 3.0\n# Oak plank floor & cutaway sage/cream walls\nfloor = box(width,D,0.16,z0=0) | mat(\"oak_floor\",color=(0.62,0.46,0.3),metallic=0.02,roughness=0.5) | group(\"nook/room\")\nwall_b = box(width,0.18,H,at=(0,D/2-0.09,0.16+H/2)) | mat(\"nook_cream\",color=(0.91,0.88,0.82),metallic=0.0,roughness=0.78) | group(\"nook/room\")\nwall_l = box(0.18,D,H,at=(-width/2+0.09,0,0.16+H/2)) | mat(\"nook_sage\",color=(0.28,0.39,0.34),metallic=0.0,roughness=0.76) | group(\"nook/room\")\n# Framed recessed window on back wall\nwin_frame = box(1.55,0.12,1.55,at=(0.75,D/2-0.18,1.72)) | mat(\"trim_white\",color=(0.94,0.93,0.9),metallic=0.0,roughness=0.5) | group(\"nook/window\")\nwin_glass = box(1.35,0.14,1.35,at=(0.75,D/2-0.19,1.72)) | mat(\"daylight_glass\",color=(0.68,0.82,0.92),metallic=0.1,roughness=0.08) | group(\"nook/window\")\n# Built-in walnut bookcase along left wall with books\nbc_frame = box(0.42,2.4,2.45,at=(-width/2+0.39,0.55,1.38)) | bevel(all,0.02,2) | mat(\"walnut\",color=(0.36,0.22,0.13),metallic=0.02,roughness=0.46) | group(\"nook/bookcase\")\nbc_books = union([box(0.28,2.1,0.28,at=(-width/2+0.44,0.55,0.58+i*0.44)) for i in range(5)]) | mat(\"book_mix\",color=(0.56,0.32,0.2),metallic=0.02,roughness=0.72) | group(\"nook/bookcase\")\n# Woven rug, plush cognac lounge chair & walnut side table\nrug = box(2.8,2.3,0.025,at=(0.35,-0.25,0.17)) | bevel(all,0.01,2) | mat(\"rug_ivory\",color=(0.82,0.78,0.71),metallic=0.0,roughness=0.92) | group(\"nook/rug\")\nchair_seat = box(0.88,0.82,0.28,at=(-0.55,-0.35,0.46)) | bevel(all,0.08,3) | mat(\"cognac\",color=(0.55,0.29,0.14),metallic=0.04,roughness=0.52) | group(\"nook/chair\")\nchair_back = box(0.88,0.24,0.68,at=(-0.55,0.02,0.84)) | bevel(all,0.08,3) | mat(\"cognac\",color=(0.55,0.29,0.14),metallic=0.04,roughness=0.52) | group(\"nook/chair\")\nchair_arms = union([box(0.16,0.78,0.34,at=(-0.55+s*0.42,-0.32,0.62)) | bevel(all,0.05,3) for s in [-1,1]]) | mat(\"cognac\",color=(0.55,0.29,0.14),metallic=0.04,roughness=0.52) | group(\"nook/chair\")\n# Round walnut side table & arched brass floor lamp\nside_top = cyl(0.32,0.04,at=(0.55,-0.35,0.68),segs=32) | bevel(all,0.01,2) | mat(\"walnut\",color=(0.38,0.23,0.13),metallic=0.02,roughness=0.42) | group(\"nook/table\")\nside_leg = cyl(0.04,0.52,at=(0.55,-0.35,0.42),segs=16) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"nook/table\")\nlamp_base = cyl(0.18,0.04,at=(-1.35,0.45,0.18),segs=24) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"nook/lamp\")\nlamp_stem = cyl(0.02,1.68,at=(-1.35,0.45,1.02),segs=14) | mat(\"brass\",color=(0.8,0.62,0.24),metallic=0.9,roughness=0.22) | group(\"nook/lamp\")\nlamp_shade = cone(0.24,0.14,0.32,at=(-1.35,0.45,1.88),segs=28) | mat(\"linen_shade\",color=(0.94,0.9,0.8),metallic=0.0,roughness=0.72) | group(\"nook/lamp\")",
   "parameters": [
     {
-      "name": "length",
-      "value": 3.2,
+      "name": "width",
+      "value": 5.4,
       "unit": "m",
-      "min": 2.4,
-      "max": 4,
-      "step": 0.1,
-      "label": "Length",
-      "group": "Shape"
+      "min": 4.2,
+      "max": 7,
+      "step": 0.2,
+      "label": "Nook width",
+      "group": "Layout"
+    },
+    {
+      "name": "D",
+      "value": 4.6,
+      "unit": "",
+      "min": 0,
+      "max": 9.2,
+      "step": 0.046,
+      "label": "D",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 3,
+      "unit": "",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/reading-nook.png",
   "stats": {
-    "faces": 578,
-    "tris": 988,
+    "faces": 1212,
+    "tris": 2004,
     "watertight": true,
     "size": [
-      6,
-      5,
+      5.4,
+      4.6,
       3.16
     ],
-    "parts": 7
+    "parts": 16
   },
   "units": "m"
 }

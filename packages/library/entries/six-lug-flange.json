@@ -3,38 +3,38 @@
   "title": "Six lug flange",
   "prompt": "Make a round pipe flange with six bolt holes and a raised neck.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "pipe",
     "flange",
     "fastener",
     "bore"
   ],
-  "notes": "Cut all holes through a chamfered annulus in a single batch.",
-  "script": "neck = 12  # @param neck mm 5..25 \"Neck\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nplate = pipe(40,15,7,z0=0) | bevel(top_rim,0.7,2) | cut(bolt_circle(6,31,3.5,7))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"six-lug-flange/steel\")\nhub = standoff(21,15,neck) | move(0,0,7)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"six-lug-flange/iron\")\nseat = pipe(23,21,1.3,z0=7)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"six-lug-flange/brass\")\n",
+  "notes": "Machined stainless steel 6-lug bolted pipe flange with raised gasket face, chamfered hub neck, 6 stainless hex bolts, and neoprene sealing ring.",
+  "script": "radius = 52 # @param radius mm 38..75 \"Flange radius\" step=2 group=\"Flange\"\nunits(\"mm\")\n# Machined stainless steel flange plate & raised hub neck\nplate = pipe(radius,20,10,z0=0,segs=56) | bevel(all,1.5,2) | cut(bolt_circle(6,radius*0.76,4.5,14)) | mat(\"stainless\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.22) | group(\"flange/plate\")\nneck = pipe(28,20,24,z0=8,segs=48) | bevel(top_rim,1.8,2) | mat(\"stainless\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.22) | group(\"flange/neck\")\ngasket = pipe(32,20.5,2.5,z0=10,segs=48) | mat(\"neoprene\",color=(0.12,0.13,0.15),metallic=0.05,roughness=0.8) | group(\"flange/gasket\")\nbolts = union([cyl(6.5,6,at=(radius*0.76*cos(i*1.0472),radius*0.76*sin(i*1.0472),13),segs=6) | bevel(top_rim,0.8,2) for i in range(6)]) | mat(\"black_oxide\",color=(0.18,0.19,0.21),metallic=0.85,roughness=0.28) | group(\"flange/bolts\")",
   "parameters": [
     {
-      "name": "neck",
-      "value": 12,
+      "name": "radius",
+      "value": 52,
       "unit": "mm",
-      "min": 5,
-      "max": 25,
-      "step": 1,
-      "label": "Neck",
-      "group": "Shape"
+      "min": 38,
+      "max": 75,
+      "step": 2,
+      "label": "Flange radius",
+      "group": "Flange"
     }
   ],
   "preview": "previews/six-lug-flange.png",
   "stats": {
-    "faces": 1597,
-    "tris": 1904,
+    "faces": 3544,
+    "tris": 4800,
     "watertight": true,
     "size": [
-      80,
-      80,
-      19
+      103.91582812017558,
+      103.91582812017558,
+      32
     ],
-    "parts": 3
+    "parts": 4
   },
   "units": "mm"
 }

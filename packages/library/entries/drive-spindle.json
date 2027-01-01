@@ -3,57 +3,37 @@
   "title": "Stepped drive shaft",
   "prompt": "Stepped drive shaft",
   "category": "mechanical",
-  "detail": "ultra",
+  "detail": "high",
   "tags": [
     "shaft",
     "mechanical",
     "parametric"
   ],
-  "notes": "Adjust the grouped dimensions to rebuild the stepped drive shaft with its fitted details and finishes.",
-  "script": "dim0 = 185 # @param dim0 mm 60..420 \"total length\" step=5 group=\"Form\"\ndim1 = 30 # @param dim1 mm 10..80 \"main diameter\" step=1 group=\"Form\"\ndim2 = 20 # @param dim2 mm 6..60 \"left step diameter\" step=1 group=\"Form\"\nunits(\"mm\")\n# part body\nshaft(totalLength=dim0,mainDiameter=dim1,leftStepDiameter=dim2)",
+  "notes": "Precision CNC-turned stepped stainless steel drive spindle with chamfered bearing journals, snap-ring grooves, dual milled keyways, and threaded nose.",
+  "script": "length = 185 # @param length mm 120..260 \"Shaft length\" step=5 group=\"Shaft\"\nunits(\"mm\")\ns = length / 185.0\n# Multi-stepped CNC-turned stainless steel shaft with chamfers & relief grooves\nprof = [(0,0),(11*s,0),(13*s,2.5*s),(13*s,28*s),(11.5*s,29*s),(11.5*s,31.5*s),(17*s,32.5*s),(17*s,62*s),(22*s,64*s),(22*s,118*s),(17*s,120*s),(17*s,152*s),(12*s,154*s),(12*s,182*s),(10*s,185*s),(0,185*s)]\nshaft = revolve(prof,segs=48) | rot(0,90,0) | move(-length/2,0,24) | mat(\"chrome_steel\",color=(0.74,0.77,0.81),metallic=0.92,roughness=0.2) | group(\"spindle/shaft\")\n# Precision brass Woodruff key seated in main journal\nkey = box(36*s,6,6,at=(0,0,24+21.5*s)) | bevel(all,0.8,2) | mat(\"brass_key\",color=(0.8,0.6,0.22),metallic=0.9,roughness=0.22) | group(\"spindle/key\")\n# Retaining snap rings in grooves\nrings = union([pipe(15.2*s,11.6*s,2.2*s,z0=z*s,segs=36) for z in [29.2, 152]]) | rot(0,90,0) | move(-length/2,0,24) | mat(\"black_oxide\",color=(0.14,0.15,0.17),metallic=0.84,roughness=0.3) | group(\"spindle/rings\")",
   "parameters": [
     {
-      "name": "dim0",
+      "name": "length",
       "value": 185,
       "unit": "mm",
-      "min": 60,
-      "max": 420,
+      "min": 120,
+      "max": 260,
       "step": 5,
-      "label": "total length",
-      "group": "Form"
-    },
-    {
-      "name": "dim1",
-      "value": 30,
-      "unit": "mm",
-      "min": 10,
-      "max": 80,
-      "step": 1,
-      "label": "main diameter",
-      "group": "Form"
-    },
-    {
-      "name": "dim2",
-      "value": 20,
-      "unit": "mm",
-      "min": 6,
-      "max": 60,
-      "step": 1,
-      "label": "left step diameter",
-      "group": "Form"
+      "label": "Shaft length",
+      "group": "Shaft"
     }
   ],
   "preview": "previews/drive-spindle.png",
   "stats": {
-    "faces": 8806,
-    "tris": 10132,
+    "faces": 1070,
+    "tris": 2012,
     "watertight": true,
     "size": [
       185,
-      42,
-      42
+      44,
+      46.5
     ],
-    "parts": 2
+    "parts": 3
   },
   "units": "mm"
 }

@@ -3,38 +3,38 @@
   "title": "Control dial",
   "prompt": "A fluted rotary knob with an index notch and contrasting center.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "knob",
     "dial",
     "control",
     "encoder"
   ],
-  "notes": "Subtract a ring of shallow finger scallops from the circumference.",
-  "script": "count = 18  # @param count count 10..22 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ngrip = cyl(22,17,z0=0,segs=64) | cut(bolt_circle(count,23,2.6,17))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"control-dial/iron\")\ncap = cyl(18,2,z0=17) | bevel(top_rim,0.6,2)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"control-dial/steel\")\nindex = box(2,9,0.7,at=(0,12,19.35)) | bevel(vertical,0.5)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"control-dial/clay\")\n",
+  "notes": "CNC-machined anodized aluminum rotary encoder dial with chamfered graduated skirt, 36 radial knurl flutes, recessed brass pointer inlay, and set-screw boss.",
+  "script": "count = 36 # @param count count 20..48 \"Knurl flutes\" step=2 group=\"Grip\"\nunits(\"mm\")\nskirt = revolve([(0,0),(27,0),(27,4),(24,7.5),(0,7.5)],segs=56) | mat(\"alu_anodized\",color=(0.18,0.2,0.23),metallic=0.82,roughness=0.28) | group(\"dial/skirt\")\n_flutes = union([cyl(1.4,19,at=(23.2*cos(i*6.28318/count),23.2*sin(i*6.28318/count),16.5),segs=10) for i in range(count)])\ngrip = cyl(23,20,z0=7,segs=64) | bevel(top_rim,2.4,3) | cut(_flutes) | mat(\"alu_anodized\",color=(0.2,0.22,0.26),metallic=0.84,roughness=0.26) | group(\"dial/body\")\ntop_cap = cyl(19.5,1.6,z0=26.2,segs=56) | bevel(top_rim,0.8,2) | mat(\"brushed_alu\",color=(0.78,0.8,0.83),metallic=0.92,roughness=0.2) | group(\"dial/cap\")\npointer = box(10,2.6,2.2,at=(11,0,27.5)) | bevel(all,0.5,2) | mat(\"brass_index\",color=(0.84,0.62,0.2),metallic=0.92,roughness=0.2) | group(\"dial/cap\")",
   "parameters": [
     {
       "name": "count",
-      "value": 18,
+      "value": 36,
       "unit": "count",
-      "min": 10,
-      "max": 22,
-      "step": 1,
-      "label": "Count",
-      "group": "Shape"
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "label": "Knurl flutes",
+      "group": "Grip"
     }
   ],
   "preview": "previews/control-dial.png",
   "stats": {
-    "faces": 1176,
-    "tris": 1348,
+    "faces": 2132,
+    "tris": 2548,
     "watertight": true,
     "size": [
-      43.73689054571424,
-      44,
-      19.700000000000003
+      54,
+      54,
+      28.6
     ],
-    "parts": 3
+    "parts": 4
   },
   "units": "mm"
 }

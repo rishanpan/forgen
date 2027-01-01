@@ -3,37 +3,37 @@
   "title": "Desk clock",
   "prompt": "A round analog clock on a small rectangular stand.",
   "category": "product",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "clock",
     "time",
     "dial"
   ],
-  "notes": "Use radial tick positions and rotate the face toward the viewer.",
-  "script": "radius = 65  # @param radius mm 55..86 \"Radius\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nshellbody = cyl(radius,30,axis=y,at=(0,0,radius+6))\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"desk-clock/clay\")\nface = cyl(radius-5,3,axis=y,at=(0,-16,radius+6))\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"desk-clock/ivory\")\nticks = cyl(1.7,2,axis=y,at=[((radius-12)*cos(i*pi/6),-18,radius+6+(radius-12)*sin(i*pi/6)) for i in range(12)])\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"desk-clock/iron\")\nminute = box(3,2,42,at=(0,-20,radius+26))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"desk-clock/iron\")\nhour = box(30,2,4,at=(14,-22,radius+6))\n  | mat(\"red\",color=(0.68,0.08,0.04),metallic=0,roughness=0.38) | group(\"desk-clock/red\")\nbase = box(76,38,9,z0=0) | bevel(all,3)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"desk-clock/iron\")\n",
+  "notes": "Mid-century brushed brass and matte-obsidian mechanical desk clock with stepped bezel, recessed cream dial, 12 metallic indices, tapered hands, and twin feet.",
+  "script": "radius = 58 # @param radius mm 40..85 \"Dial radius\" step=2 group=\"Form\"\nunits(\"mm\")\ndrum = cyl(radius,34,axis=y,at=(0,0,radius+12),segs=56) | bevel(all,4,3) | mat(\"obsidian\",color=(0.12,0.13,0.15),metallic=0.4,roughness=0.36) | group(\"clock/case\")\nbezel = pipe(radius+1.5,radius-7,10,segs=56) | rot(90,0,0) | move(0,-16,radius+12) | mat(\"brass\",color=(0.8,0.62,0.25),metallic=0.9,roughness=0.22) | group(\"clock/bezel\")\ndial = cyl(radius-6.5,2,axis=y,at=(0,-16.5,radius+12),segs=56) | mat(\"cream_dial\",color=(0.94,0.91,0.84),metallic=0.02,roughness=0.42) | group(\"clock/dial\")\nticks = union([box(2.8,3,9 if i%3==0 else 5.5,at=(0,-18.2,radius-13)) | rot(0,i*30,0) | move(0,0,radius+12) for i in range(12)]) | mat(\"brass\",color=(0.76,0.56,0.2),metallic=0.9,roughness=0.22) | group(\"clock/dial\")\nhour_hand = box(4.2,2.5,radius*0.48,at=(0,-19.8,radius*0.2)) | rot(0,-58,0) | move(0,0,radius+12) | mat(\"hand_dark\",color=(0.1,0.11,0.13),metallic=0.6,roughness=0.28) | group(\"clock/hands\")\nmin_hand = box(3.0,2.5,radius*0.72,at=(0,-21.0,radius*0.3)) | rot(0,42,0) | move(0,0,radius+12) | mat(\"hand_dark\",color=(0.1,0.11,0.13),metallic=0.6,roughness=0.28) | group(\"clock/hands\")\nsec_hand = box(1.4,2.0,radius*0.76,at=(0,-22.2,radius*0.28)) | rot(0,155,0) | move(0,0,radius+12) | mat(\"hand_red\",color=(0.78,0.14,0.1),metallic=0.2,roughness=0.3) | group(\"clock/hands\")\npinion = cyl(4.5,6,axis=y,at=(0,-20.5,radius+12),segs=20) | mat(\"brass\",color=(0.82,0.64,0.26),metallic=0.92,roughness=0.18) | group(\"clock/hands\")\nfeet = union([cyl(6.5,26,segs=20) | rot(0,s*26,0) | move(s*radius*0.56,0,14) for s in [-1,1]]) | mat(\"brass\",color=(0.8,0.62,0.25),metallic=0.9,roughness=0.22) | group(\"clock/stand\")\ncrown = cyl(7.5,9,at=(0,0,radius*2+16),segs=24) | bevel(all,1.5,2) | mat(\"brass\",color=(0.8,0.62,0.25),metallic=0.9,roughness=0.22) | group(\"clock/stand\")",
   "parameters": [
     {
       "name": "radius",
-      "value": 65,
+      "value": 58,
       "unit": "mm",
-      "min": 55,
-      "max": 86,
-      "step": 1,
-      "label": "Radius",
-      "group": "Shape"
+      "min": 40,
+      "max": 85,
+      "step": 2,
+      "label": "Dial radius",
+      "group": "Form"
     }
   ],
   "preview": "previews/desk-clock.png",
   "stats": {
-    "faces": 514,
-    "tris": 1804,
+    "faces": 2442,
+    "tris": 3884,
     "watertight": true,
     "size": [
-      130,
-      42,
-      136
+      119,
+      40.5,
+      137.03373505601817
     ],
-    "parts": 6
+    "parts": 10
   },
   "units": "mm"
 }

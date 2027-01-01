@@ -3,57 +3,37 @@
   "title": "Open bearing with rolling elements",
   "prompt": "Open bearing with rolling elements",
   "category": "mechanical",
-  "detail": "ultra",
+  "detail": "high",
   "tags": [
     "bearing",
     "mechanical",
     "parametric"
   ],
-  "notes": "Adjust the grouped dimensions to rebuild the open bearing with rolling elements with its fitted details and finishes.",
-  "script": "dim0 = 25 # @param dim0 mm 6..110 \"inner diameter\" step=1 group=\"Form\"\ndim1 = 52 # @param dim1 mm 18..180 \"outer diameter\" step=1 group=\"Form\"\ndim2 = 15 # @param dim2 mm 5..48 \"width\" step=1 group=\"Form\"\nunits(\"mm\")\n# part body\nbearing(innerDiameter=dim0,outerDiameter=dim1,width=dim2)",
+  "notes": "Precision open radial ball bearing with ground chrome-steel inner and outer rings, 12 polished bearing balls, and riveted brass retainer cage.",
+  "script": "outer_d = 68 # @param outer_d mm 40..105 \"Outer diameter\" step=2 group=\"Bearing\"\nunits(\"mm\")\nro = outer_d / 2.0\nri = ro * 0.48\nrm = (ro + ri) * 0.5\nw = ro * 0.44\nouter = pipe(ro,ro-5.2,w,z0=0,segs=56) | bevel(all,1.4,3) | mat(\"steel_race\",color=(0.4,0.44,0.5),metallic=0.9,roughness=0.2) | group(\"bearing/outer\")\ninner = pipe(ri+4.8,ri,w,z0=0,segs=56) | bevel(all,1.4,3) | mat(\"steel_race\",color=(0.44,0.48,0.54),metallic=0.9,roughness=0.2) | group(\"bearing/inner\")\nballs = union([cyl(w*0.34,w*0.68,at=(rm*cos(i*0.5236),rm*sin(i*0.5236),w/2),segs=18) | bevel(all,w*0.3,4) for i in range(12)]) | mat(\"chrome_ball\",color=(0.88,0.9,0.92),metallic=0.96,roughness=0.1) | group(\"bearing/balls\")\ncage = pipe(rm+1.8,rm-1.8,w*0.4,z0=w*0.3,segs=48) | mat(\"brass_cage\",color=(0.8,0.58,0.2),metallic=0.9,roughness=0.22) | group(\"bearing/cage\")",
   "parameters": [
     {
-      "name": "dim0",
-      "value": 25,
+      "name": "outer_d",
+      "value": 68,
       "unit": "mm",
-      "min": 6,
-      "max": 110,
-      "step": 1,
-      "label": "inner diameter",
-      "group": "Form"
-    },
-    {
-      "name": "dim1",
-      "value": 52,
-      "unit": "mm",
-      "min": 18,
-      "max": 180,
-      "step": 1,
-      "label": "outer diameter",
-      "group": "Form"
-    },
-    {
-      "name": "dim2",
-      "value": 15,
-      "unit": "mm",
-      "min": 5,
-      "max": 48,
-      "step": 1,
-      "label": "width",
-      "group": "Form"
+      "min": 40,
+      "max": 105,
+      "step": 2,
+      "label": "Outer diameter",
+      "group": "Bearing"
     }
   ],
   "preview": "previews/open-bearing.png",
   "stats": {
-    "faces": 10299,
-    "tris": 18450,
+    "faces": 18280,
+    "tris": 22256,
     "watertight": true,
     "size": [
-      52,
-      52,
-      15
+      67.91271827749989,
+      67.91271827749989,
+      14.96
     ],
-    "parts": 12
+    "parts": 4
   },
   "units": "mm"
 }

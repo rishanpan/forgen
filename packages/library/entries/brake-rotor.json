@@ -3,38 +3,38 @@
   "title": "Brake rotor",
   "prompt": "Build a ventilated brake disc with two concentric bolt patterns.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "disc",
     "rotor",
     "brake",
     "hub"
   ],
-  "notes": "Separate the wheel stud pattern from the cooling perforations.",
-  "script": "count = 20  # @param count count 12..32 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ndisc = pipe(66,22,5,z0=0,segs=80) | cut(bolt_circle(count,58,3,5)) | cut(bolt_circle(5,31,3.5,5))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"brake-rotor/steel\")\nhat = pipe(40,22,7,z0=5) | cut(bolt_circle(5,31,3.5,7) | move(0,0,5))\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"brake-rotor/iron\")\nring = pipe(25,22,2,z0=12)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"brake-rotor/clay\")\n",
+  "notes": "Ventilated cross-drilled and slotted performance disc brake rotor with anodized aluminum hat, cooling vane channels, chamfered lug bores, and stainless rotor bobbins.",
+  "script": "radius = 155 # @param radius mm 115..200 \"Rotor radius\" step=5 group=\"Rotor\"\nunits(\"mm\")\n# Cross-drilled & ventilated cast-iron friction ring\ndisc = pipe(radius,radius*0.58,22,z0=0,segs=72) | bevel(all,1.5,2) | cut(bolt_circle(16,radius*0.84,4.5,26)) | cut(bolt_circle(16,radius*0.72,4.5,26)) | mat(\"cast_rotor\",color=(0.66,0.68,0.71),metallic=0.88,roughness=0.26) | group(\"rotor/disc\")\n# Internal cooling vane channel groove around outer perimeter\nvent_groove = pipe(radius+1,radius-12,8,z0=7,segs=72)\n# Anodized dark-bronze floating aluminum bell hat with 5 lug bores & center pilot\nhat = pipe(radius*0.56,radius*0.22,32,z0=0,segs=56) | bevel(top_rim,3,3) | cut(bolt_circle(5,radius*0.38,7.5,38)) | mat(\"anodized_bronze\",color=(0.24,0.22,0.2),metallic=0.82,roughness=0.28) | group(\"rotor/hat\")\n# 10 stainless floating rotor bobbins joining hat to friction ring\nbobbins = union([cyl(6,10,at=(radius*0.57*cos(i*0.6283),radius*0.57*sin(i*0.6283),21),segs=16) | bevel(top_rim,1,2) for i in range(10)]) | mat(\"stainless\",color=(0.82,0.84,0.86),metallic=0.92,roughness=0.18) | group(\"rotor/hardware\")",
   "parameters": [
     {
-      "name": "count",
-      "value": 20,
-      "unit": "count",
-      "min": 12,
-      "max": 32,
-      "step": 1,
-      "label": "Count",
-      "group": "Shape"
+      "name": "radius",
+      "value": 155,
+      "unit": "mm",
+      "min": 115,
+      "max": 200,
+      "step": 5,
+      "label": "Rotor radius",
+      "group": "Rotor"
     }
   ],
   "preview": "previews/brake-rotor.png",
   "stats": {
-    "faces": 5256,
-    "tris": 5384,
+    "faces": 9052,
+    "tris": 11140,
     "watertight": true,
     "size": [
-      132,
-      132,
-      14
+      312,
+      312,
+      32.00000000000001
     ],
-    "parts": 3
+    "parts": 4
   },
   "units": "mm"
 }

@@ -3,36 +3,36 @@
   "title": "Spur pinion",
   "prompt": "An involute spur gear with a hub and lightening holes.",
   "category": "gear-mechanism",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "gear",
     "pinion",
     "involute",
     "spur"
   ],
-  "notes": "Size the web perforations inside the tooth roots.",
-  "script": "teeth = 28  # @param teeth count 26..42 \"Teeth\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nwheel = gear(teeth,m=2,h=8,bore=6) | cut(bolt_circle(6,17,4,8) | move(0,0,-4))\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"spur-pinion/steel\")\nhub = standoff(11,6,7) | move(0,0,4)\n  | mat(\"brass\",color=(0.87,0.54,0.18),metallic=0.68,roughness=0.38) | group(\"spur-pinion/brass\")\n",
+  "notes": "Precision machined steel spur pinion gear with lightened bolted web, stepped phosphor-bronze hub collar, and broached shaft bore.",
+  "script": "teeth = 24 # @param teeth count 14..38 \"Tooth count\" step=2 group=\"Gear\"\nunits(\"mm\")\nwheel = gear(teeth,m=2.2,h=11,bore=8) | cut(bolt_circle(6,teeth*0.64,4.2,14)) | mat(\"machined_steel\",color=(0.64,0.68,0.72),metallic=0.9,roughness=0.22) | group(\"pinion/gear\")\nhub = pipe(15,8,20,z0=-3,segs=36) | bevel(all,1.4,2) | mat(\"phosphor_bronze\",color=(0.78,0.58,0.24),metallic=0.9,roughness=0.22) | group(\"pinion/hub\")",
   "parameters": [
     {
       "name": "teeth",
-      "value": 28,
+      "value": 24,
       "unit": "count",
-      "min": 26,
-      "max": 42,
-      "step": 1,
-      "label": "Teeth",
-      "group": "Shape"
+      "min": 14,
+      "max": 38,
+      "step": 2,
+      "label": "Tooth count",
+      "group": "Gear"
     }
   ],
   "preview": "previews/spur-pinion.png",
   "stats": {
-    "faces": 3263,
-    "tris": 3592,
+    "faces": 3530,
+    "tris": 4286,
     "watertight": true,
     "size": [
-      60,
-      60,
-      15
+      57.2,
+      57.2,
+      22.5
     ],
     "parts": 2
   },

@@ -3,38 +3,58 @@
   "title": "Instrument pod",
   "prompt": "Make a handheld instrument housing with a screen and three keys.",
   "category": "enclosure",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "panel",
     "screen",
     "case",
     "handheld"
   ],
-  "notes": "Layer a dark bezel and inset display on a rebated cover.",
-  "script": "height = 19  # @param height mm 12..32 \"Height\" step=1 group=\"Shape\"\nunits(\"mm\")\n\ncasebody = enclosure(70,116,height,3)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"instrument-pod/clay\")\nface = lid(70,116,3) | move(0,0,height-3)\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"instrument-pod/ivory\")\nbezel = box(54,48,2,at=(0,20,height+1)) | bevel(vertical,4,4)\n  | mat(\"rubber\",color=(0.055,0.064,0.07),metallic=0,roughness=0.38) | group(\"instrument-pod/rubber\")\nscreen = box(46,39,1,at=(0,20,height+2.5)) | bevel(vertical,2)\n  | mat(\"glass\",color=(0.32,0.68,0.76),metallic=0,roughness=0.38) | group(\"instrument-pod/glass\")\nkeys = cyl(6,3,at=[(i*18,-27,height+1.5) for i in [-1,0,1]]) | bevel(top_rim,1)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"instrument-pod/iron\")\n",
+  "notes": "Ruggedized handheld digital field multimeter pod with chamfered rubber bumper shell, recessed backlit LCD bezel, rotary mode selector, tactile keypad, and BNC probes.",
+  "script": "height = 148 # @param height mm 115..185 \"Pod height\" step=4 group=\"Form\"\nunits(\"mm\")\nW = 82\nD = 34\n# Rubberized slate outer bumper & brushed aluminum face bezel\nbumper = box(W,height,D,z0=0) | bevel(all,8,3) | mat(\"rubber_slate\",color=(0.18,0.2,0.23),metallic=0.08,roughness=0.68) | group(\"pod/case\")\nface = box(W-12,height-14,6,at=(0,0,D-1)) | bevel(all,2.5,2) | mat(\"alu_anodized\",color=(0.28,0.31,0.35),metallic=0.72,roughness=0.32) | group(\"pod/face\")\n# Recessed backlit LCD screen with dark frame\nlcd_frame = box(W-22,48,4,at=(0,height*0.24,D+2)) | bevel(all,2,2) | mat(\"bezel_dark\",color=(0.1,0.11,0.12),metallic=0.3,roughness=0.38) | group(\"pod/screen\")\nlcd = box(W-28,40,3,at=(0,height*0.24,D+3.2)) | mat(\"lcd_teal\",color=(0.22,0.52,0.54),metallic=0.1,roughness=0.12) | group(\"pod/screen\")\n# Central rotary range selector dial & tactile silicone buttons\ndial = cyl(16,8,at=(0,-6,D+4),segs=32) | bevel(top_rim,1.5,2) | mat(\"dial_dark\",color=(0.14,0.15,0.17),metallic=0.45,roughness=0.35) | group(\"pod/controls\")\ndial_bar = box(4.5,26,5,at=(0,-6,D+8)) | bevel(all,1,2) | mat(\"accent_amber\",color=(0.86,0.52,0.14),metallic=0.2,roughness=0.35) | group(\"pod/controls\")\nbtns = union([cyl(4.5,5,at=(x,-height*0.32,D+3),segs=18) | bevel(top_rim,1,2) for x in [-20,0,20]]) | mat(\"btn_amber\",color=(0.84,0.46,0.12),metallic=0.15,roughness=0.42) | group(\"pod/controls\")\n# Top stainless BNC sensor port\nbnc = cyl(6.5,14,axis=y,at=(0,height/2+5,D/2),segs=20) | mat(\"stainless\",color=(0.8,0.82,0.85),metallic=0.92,roughness=0.18) | group(\"pod/port\")",
   "parameters": [
     {
       "name": "height",
-      "value": 19,
+      "value": 148,
       "unit": "mm",
-      "min": 12,
-      "max": 32,
+      "min": 115,
+      "max": 185,
+      "step": 4,
+      "label": "Pod height",
+      "group": "Form"
+    },
+    {
+      "name": "W",
+      "value": 82,
+      "unit": "",
+      "min": 0,
+      "max": 164,
       "step": 1,
-      "label": "Height",
-      "group": "Shape"
+      "label": "W",
+      "group": "Parameters"
+    },
+    {
+      "name": "D",
+      "value": 34,
+      "unit": "",
+      "min": 0,
+      "max": 68,
+      "step": 1,
+      "label": "D",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/instrument-pod.png",
   "stats": {
-    "faces": 336,
-    "tris": 788,
+    "faces": 594,
+    "tris": 1192,
     "watertight": true,
     "size": [
-      70,
-      116,
-      22
+      82,
+      160,
+      44.5
     ],
-    "parts": 5
+    "parts": 8
   },
   "units": "mm"
 }

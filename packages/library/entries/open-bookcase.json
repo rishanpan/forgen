@@ -3,37 +3,57 @@
   "title": "Open bookcase",
   "prompt": "A tall open shelf with adjustable shelf count.",
   "category": "furniture",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "shelf",
     "storage",
     "bookcase"
   ],
-  "notes": "Compute shelf spacing from the number of bays.",
-  "script": "count = 5  # @param count count 3..8 \"Count\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nsides = box(32,300,1800,at=[(i*384,0,900) for i in [-1,1]]) | bevel(vertical,4)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"open-bookcase/oak\")\nshelves = box(736,295,28,at=[(0,0,64+i*1710/(count-1)) for i in range(count)])\n  | mat(\"ivory\",color=(0.91,0.87,0.75),metallic=0,roughness=0.38) | group(\"open-bookcase/ivory\")\nback = box(740,12,1730,at=(0,153,915))\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"open-bookcase/moss\")\n",
+  "notes": "Tall architectural walnut bookcase with crown and plinth molding, paneled sides, 5 dadoed shelves, and curated hardcover books and ceramic vessels.",
+  "script": "width = 960 # @param width mm 720..1280 \"Bookcase width\" step=20 group=\"Form\"\nunits(\"mm\")\nD = 340\nH = 1920\n# Architectural walnut carcass, paneled back, crown & plinth molding\nsides = union([box(32,D,H-60,at=(s*(width/2-16),0,H/2)) | bevel(vertical,4,2) for s in [-1,1]]) | mat(\"walnut\",color=(0.36,0.22,0.13),metallic=0.02,roughness=0.46) | group(\"bookcase/frame\")\nback = box(width-40,18,H-80,at=(0,D/2-14,H/2)) | mat(\"walnut_back\",color=(0.3,0.18,0.11),metallic=0.02,roughness=0.54) | group(\"bookcase/frame\")\ncrown = box(width+44,D+34,54,at=(0,-8,H-20)) | bevel(all,8,3) | mat(\"walnut\",color=(0.36,0.22,0.13),metallic=0.02,roughness=0.44) | group(\"bookcase/molding\")\nplinth = box(width+24,D+16,88,at=(0,-4,44)) | bevel(top_rim,5,2) | mat(\"walnut\",color=(0.33,0.2,0.12),metallic=0.02,roughness=0.48) | group(\"bookcase/molding\")\n# 5 dadoed walnut shelves\nszs = [105, 455, 805, 1155, 1505, 1855]\nshelves = union([box(width-56,D-28,28,at=(0,-6,z)) | bevel(all,3,2) for z in szs]) | mat(\"walnut_shelf\",color=(0.41,0.25,0.15),metallic=0.02,roughness=0.44) | group(\"bookcase/shelves\")\n# Populated hardcover books across shelves in rich muted tones\nbooks_navy = union([box(36,210,248,at=(-width/2+78+i*42,-15,455+138)) | bevel(all,3,2) for i in range(6)]) | mat(\"book_navy\",color=(0.14,0.22,0.34),metallic=0.02,roughness=0.72) | group(\"bookcase/books\")\nbooks_ox = union([box(34,200,232,at=(width/2-78-i*40,-15,805+130)) | bevel(all,3,2) for i in range(7)]) | mat(\"book_oxblood\",color=(0.46,0.15,0.13),metallic=0.02,roughness=0.7) | group(\"bookcase/books\")\nbooks_sage = union([box(38,205,240,at=(-width/2+86+i*44,-15,1155+134)) | bevel(all,3,2) for i in range(5)]) | mat(\"book_sage\",color=(0.24,0.36,0.28),metallic=0.02,roughness=0.72) | group(\"bookcase/books\")\nbooks_ochre = union([box(34,195,220,at=(-80+i*40,-15,1505+124)) | bevel(all,3,2) for i in range(6)]) | mat(\"book_ochre\",color=(0.68,0.52,0.24),metallic=0.02,roughness=0.68) | group(\"bookcase/books\")\n# Ceramic decorative vase & brass sphere bookend\nvase = revolve([(0,0),(42,0),(68,60),(58,145),(30,195),(36,218),(28,218),(0,190)],segs=32) | move(190,-10,1169) | mat(\"ceramic_cream\",color=(0.89,0.86,0.8),metallic=0.02,roughness=0.28) | group(\"bookcase/decor\")\nbowl = revolve([(0,0),(55,0),(95,48),(90,72),(82,72),(50,12),(0,12)],segs=32) | move(-180,-10,819) | mat(\"terracotta\",color=(0.66,0.36,0.24),metallic=0.02,roughness=0.62) | group(\"bookcase/decor\")",
   "parameters": [
     {
-      "name": "count",
-      "value": 5,
-      "unit": "count",
-      "min": 3,
-      "max": 8,
+      "name": "width",
+      "value": 960,
+      "unit": "mm",
+      "min": 720,
+      "max": 1280,
+      "step": 20,
+      "label": "Bookcase width",
+      "group": "Form"
+    },
+    {
+      "name": "D",
+      "value": 340,
+      "unit": "",
+      "min": 0,
+      "max": 680,
       "step": 1,
-      "label": "Count",
-      "group": "Shape"
+      "label": "D",
+      "group": "Parameters"
+    },
+    {
+      "name": "H",
+      "value": 1920,
+      "unit": "",
+      "min": 0,
+      "max": 3840,
+      "step": 1,
+      "label": "H",
+      "group": "Parameters"
     }
   ],
   "preview": "previews/open-bookcase.png",
   "stats": {
-    "faces": 56,
-    "tris": 128,
+    "faces": 2438,
+    "tris": 3748,
     "watertight": true,
     "size": [
-      800,
-      309,
-      1800
+      1004,
+      374,
+      1927
     ],
-    "parts": 3
+    "parts": 11
   },
   "units": "mm"
 }

@@ -3,37 +3,37 @@
   "title": "Reading chair",
   "prompt": "A wide chair with a moss cushion and oak backrest.",
   "category": "furniture",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "chair",
     "seat",
     "armchair"
   ],
-  "notes": "Drive the height of back supports from the seat datum.",
-  "script": "h = 380  # @param h mm 320..460 \"H\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nlegs = box(36,36,h,at=[(i*280,j*165,h/2) for i in [-1,1] for j in [-1,1]]) | bevel(vertical,4)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"reading-chair/iron\")\nseat = box(650,440,78,z0=h) | bevel(all,26,4)\n  | mat(\"moss\",color=(0.28,0.46,0.26),metallic=0,roughness=0.38) | group(\"reading-chair/moss\")\nposts = box(42,40,404,at=[(i*280,220,h+202) for i in [-1,1]])\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"reading-chair/oak\")\nback = box(630,36,210,at=(0,200,h+302)) | bevel(all,15,4)\n  | mat(\"oak\",color=(0.64,0.36,0.17),metallic=0,roughness=0.38) | group(\"reading-chair/oak\")\n",
+  "notes": "Mid-century modern sculpted walnut lounge reading chair with tapered angled frame, curved armrests, and plush olive-leather upholstered seat and backrest.",
+  "script": "width = 680 # @param width mm 560..800 \"Chair width\" step=20 group=\"Form\"\nunits(\"mm\")\n# Tapered walnut side frames, angled legs & sculpted armrests\nfront_legs = union([cone(24,16,580,at=(s*(width/2-28),-240,290),segs=16) | rot(-6,0,0) for s in [-1,1]]) | mat(\"walnut\",color=(0.38,0.23,0.13),metallic=0.02,roughness=0.42) | group(\"chair/frame\")\nrear_legs = union([cone(24,16,540,at=(s*(width/2-28),230,270),segs=16) | rot(12,0,0) for s in [-1,1]]) | mat(\"walnut\",color=(0.38,0.23,0.13),metallic=0.02,roughness=0.42) | group(\"chair/frame\")\narms = union([box(46,540,32,at=(s*(width/2-28),-10,575)) | bevel(all,12,3) for s in [-1,1]]) | mat(\"walnut\",color=(0.4,0.24,0.14),metallic=0.02,roughness=0.4) | group(\"chair/frame\")\nrails = union([box(width-60,36,40,at=(0,y,335)) | bevel(all,6,2) for y in [-210,195]]) | mat(\"walnut\",color=(0.36,0.21,0.12),metallic=0.02,roughness=0.44) | group(\"chair/frame\")\nside_rails = union([box(36,460,40,at=(s*(width/2-30),-5,335)) | bevel(all,6,2) for s in [-1,1]]) | mat(\"walnut\",color=(0.36,0.21,0.12),metallic=0.02,roughness=0.44) | group(\"chair/frame\")\n# Plush angled olive-leather seat & curved backrest cushions\nseat = box(width-92,500,110,at=(0,-15,405)) | rot(-6,0,0) | bevel(all,34,4) | mat(\"olive_leather\",color=(0.24,0.31,0.21),metallic=0.04,roughness=0.52) | group(\"chair/upholstery\")\nback = box(width-96,105,430,at=(0,205,635)) | rot(-16,0,0) | bevel(all,32,4) | mat(\"olive_leather\",color=(0.24,0.31,0.21),metallic=0.04,roughness=0.52) | group(\"chair/upholstery\")",
   "parameters": [
     {
-      "name": "h",
-      "value": 380,
+      "name": "width",
+      "value": 680,
       "unit": "mm",
-      "min": 320,
-      "max": 460,
-      "step": 1,
-      "label": "H",
-      "group": "Shape"
+      "min": 560,
+      "max": 800,
+      "step": 20,
+      "label": "Chair width",
+      "group": "Form"
     }
   ],
   "preview": "previews/reading-chair.png",
   "stats": {
-    "faces": 416,
-    "tris": 608,
+    "faces": 912,
+    "tris": 1392,
     "watertight": true,
     "size": [
-      650,
-      460,
-      787
+      672,
+      754.0832465028519,
+      744.7262040739512
     ],
-    "parts": 4
+    "parts": 7
   },
   "units": "mm"
 }

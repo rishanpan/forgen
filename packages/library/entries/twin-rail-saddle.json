@@ -3,36 +3,36 @@
   "title": "Twin rail saddle",
   "prompt": "Build a sliding saddle plate with parallel bearing sleeves.",
   "category": "mechanical",
-  "detail": "standard",
+  "detail": "high",
   "tags": [
     "linear",
     "rail",
     "block",
     "bearing"
   ],
-  "notes": "Place both shaft guides on a common datum.",
-  "script": "span = 46  # @param span mm 36..64 \"Span\" step=1 group=\"Shape\"\nunits(\"mm\")\n\nbase = mounting_plate(span+30,56,6,6,2.4)\n  | mat(\"clay\",color=(0.82,0.27,0.11),metallic=0,roughness=0.38) | group(\"twin-rail-saddle/clay\")\nguides = pipe(10,6,36) | rot(90,0,0) | move(-span/2,0,16)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"twin-rail-saddle/iron\")\nopposite = pipe(10,6,36) | rot(90,0,0) | move(span/2,0,16)\n  | mat(\"iron\",color=(0.15,0.19,0.22),metallic=0.68,roughness=0.38) | group(\"twin-rail-saddle/iron\")\nsill = box(span+16,33,5,z0=6) | bevel(vertical,2)\n  | mat(\"steel\",color=(0.47,0.55,0.59),metallic=0.68,roughness=0.38) | group(\"twin-rail-saddle/steel\")\n",
+  "notes": "CNC-machined anodized aluminum twin linear-rail pillow block carriage with split shaft clamps, hardened steel linear rails, and 4 socket cap bolts.",
+  "script": "span = 58 # @param span mm 40..90 \"Rail center span\" step=2 group=\"Carriage\"\nunits(\"mm\")\n# CNC-machined anodized carriage plate with chamfered edges & mounting bores\nbase = box(span+46,72,10,z0=0) | bevel(vertical,6,3) | bevel(top_rim,1.5,2) | cut(cyl(3.8,14,at=[(sx*(span/2+14),sy*24,5) for sx in [-1,1] for sy in [-1,1]],segs=16)) | mat(\"alu_anodized\",color=(0.24,0.28,0.34),metallic=0.82,roughness=0.28) | group(\"saddle/base\")\n# Twin split pillow-block aluminum clamps\nclamps = union([box(26,64,28,at=(s*span/2,0,24)) | bevel(all,3,2) | cut(cyl(10,70,axis=y,at=(s*span/2,0,25),segs=28)) for s in [-1,1]]) | mat(\"brushed_alu\",color=(0.74,0.77,0.8),metallic=0.9,roughness=0.22) | group(\"saddle/clamps\")\n# Hardened chrome linear rails passing through both pillow blocks\nrails = union([cyl(9.6,104,axis=y,at=(s*span/2,0,25),segs=28) | bevel(all,1,2) for s in [-1,1]]) | mat(\"chrome_rod\",color=(0.86,0.88,0.9),metallic=0.95,roughness=0.14) | group(\"saddle/rails\")\n# 4 black-oxide socket cap clamp bolts\nbolts = union([cyl(4.5,5,at=(s*span/2,sy*20,40),segs=16) for s in [-1,1] for sy in [-1,1]]) | mat(\"black_oxide\",color=(0.15,0.16,0.18),metallic=0.84,roughness=0.28) | group(\"saddle/bolts\")",
   "parameters": [
     {
       "name": "span",
-      "value": 46,
+      "value": 58,
       "unit": "mm",
-      "min": 36,
-      "max": 64,
-      "step": 1,
-      "label": "Span",
-      "group": "Shape"
+      "min": 40,
+      "max": 90,
+      "step": 2,
+      "label": "Rail center span",
+      "group": "Carriage"
     }
   ],
   "preview": "previews/twin-rail-saddle.png",
   "stats": {
-    "faces": 870,
-    "tris": 1144,
+    "faces": 1896,
+    "tris": 2388,
     "watertight": true,
     "size": [
-      76,
-      56,
-      26
+      103.99999999999999,
+      104,
+      42.5
     ],
     "parts": 4
   },
