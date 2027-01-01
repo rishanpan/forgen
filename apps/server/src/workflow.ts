@@ -537,7 +537,7 @@ export class Studio {
         ...work,
         topics: this.topics,
         ask: (text, image) => this.call(work, system, text, image),
-        evaluate: (script, mode, units) =>
+        evaluate: (script, mode, units, skipLint) =>
           this.models.evaluate(
             work,
             {
@@ -548,6 +548,7 @@ export class Studio {
               camera: work.camera ?? work.previous?.metadata.camera,
             },
             mode,
+            skipLint,
           ),
       });
     if (work.previous) return this.refineEdit(work, system, work.previous);
@@ -566,6 +567,7 @@ export class Studio {
             camera: work.camera,
           },
           "validate",
+          true,
         );
         baseline = {
           templateId: route.primary.template.id,

@@ -203,7 +203,7 @@ export function upgradeTerrain(
 
     const pos0 = readFloat(doc, bb.bin, prim.attributes.POSITION);
     const idx0 = readIdx(doc, bb.bin, prim.indices);
-    let pos = Array.from(pos0);
+    const pos = Array.from(pos0);
     let idx = Array.from(idx0);
     const isRoad = name === "scene_road";
 

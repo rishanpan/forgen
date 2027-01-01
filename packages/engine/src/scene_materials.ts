@@ -4,7 +4,6 @@
 // and embeds asset.extras.forgenScene for atmospheric preview rendering.
 
 import type { SceneMeta } from "./scene_pipeline";
-import jpeg from "jpeg-js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type GDoc = Record<string, any>;

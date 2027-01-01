@@ -115,7 +115,6 @@ function instanceSceneMeshes(doc: GDoc, binIn: Uint8Array): Uint8Array {
 }
 
 
-const COMP_BYTES: Record<number, number> = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 };
 const TYPE_COUNT: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 
 /**

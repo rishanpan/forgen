@@ -55,10 +55,12 @@ export type Draft = Pick<Model, "script"> & {
   kind?: Metadata["kind"];
   units?: Metadata["units"];
 };
+const lintCache = new Map<string, Awaited<ReturnType<typeof lint>>>();
 export async function evaluate(
   s: Session,
   draft: Draft,
   quad: boolean | "validate" | "close" = false,
+  skipLint = false,
 ): Promise<Model> {
   const script = scriptSchema.parse(draft.script);
   await tx(s, "reset");
@@ -94,7 +96,15 @@ export async function evaluate(
     detail,
     kind,
   };
-  const report = await lint(s);
+  // Dense staged landscapes (alpha grass cards overlapping) can take minutes to lint,
+  // and one generation lints the same script several times. Reuse the last report.
+  const lintKey = detail + "\u0000" + script;
+  let report = skipLint ? { findings: [], warnings: [] } as unknown as Awaited<ReturnType<typeof lint>> : lintCache.get(lintKey);
+  if (!report) {
+    report = await lint(s);
+    if (lintCache.size >= 6) lintCache.delete(lintCache.keys().next().value!);
+    lintCache.set(lintKey, report);
+  }
   metadata.inspection = {
     parts: Object.fromEntries(
       Object.entries(o.parts).map(
@@ -304,6 +314,7 @@ export class Models {
     ctx: Context & { signal?: AbortSignal },
     draft: Draft,
     quad: boolean | "validate" | "close" = false,
+    skipLint = false,
   ) {
     const detail = draft.detail ?? "standard";
     this.checkLevel(detail);
@@ -328,7 +339,7 @@ export class Models {
     const result = await this.worker(
       ctx.owner + "/" + ctx.projectId,
       detail,
-      (s) => evaluate(s, draft, quad),
+      (s) => evaluate(s, draft, quad, skipLint),
       ctx.signal,
     );
     if (

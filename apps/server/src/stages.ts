@@ -172,6 +172,7 @@ type Options = {
     code: string,
     mode: boolean | "validate" | "close",
     units?: Plan["units"],
+    skipLint?: boolean,
   ) => Promise<Model>;
 };
 export async function staged(o: Options) {
@@ -191,10 +192,12 @@ export async function staged(o: Options) {
   if (routedScaffold && routedScaffold.primary && routedScaffold.scaffold) {
     try {
       progress("checking", 0);
+      // The scaffold only supplies baseline triangle and part counts.
       scaffoldModel = await o.evaluate(
         routedScaffold.scaffold,
         "validate",
         routedScaffold.primary.template.unit,
+        true,
       );
       baseline = {
         templateId: routedScaffold.primary.template.id,

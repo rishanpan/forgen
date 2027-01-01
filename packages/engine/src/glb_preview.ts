@@ -797,9 +797,9 @@ function renderSingleView(
             const tx = (ns[0] * 2 - 1) * sc, ty = (ns[1] * 2 - 1) * sc, tz = ns[2] * 2 - 1;
             // Align the frame with the interpolated shading normal.
             const sgn = (tNx * nx + tNy * ny + tNz * nz) < 0 ? -1 : 1;
-            let px = tTx * tx + tBx * ty + nx * tz * sgn;
-            let py = tTy * tx + tBy * ty + ny * tz * sgn;
-            let pz = tTz * tx + tBz * ty + nz * tz * sgn;
+            const px = tTx * tx + tBx * ty + nx * tz * sgn;
+            const py = tTy * tx + tBy * ty + ny * tz * sgn;
+            const pz = tTz * tx + tBz * ty + nz * tz * sgn;
             const pl = Math.hypot(px, py, pz) || 1;
             nx = px / pl; ny = py / pl; nz = pz / pl;
           }
