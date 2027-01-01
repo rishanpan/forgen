@@ -35,7 +35,7 @@ Radix and Vite runtime helpers under MIT licenses. Lucide is ISC with MIT
 attribution for inherited artwork. Geist, Geist Mono and Instrument Serif
 are distributed under the SIL Open Font License.
 
-Clerk packages @clerk/backend, @clerk/clerk-react and @clerk/shared are MIT
+Clerk packages @clerk/backend, @clerk/react and @clerk/shared are MIT
 licensed, Copyright (c) 2022 Clerk, Inc. The MIT terms above apply.
 Additional dependencies include csstype, js-cookie, standardwebhooks, std-env
 and swr (MIT), glob-to-regexp (BSD-2-Clause) and tslib (0BSD).

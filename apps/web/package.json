@@ -1,6 +1,6 @@
 {
   "name": "@forgen/web",
-  "version": "0.2.7.1",
+  "version": "0.2.7.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
     "e2e": "vite build --mode e2e && playwright test"
   },
   "dependencies": {
-    "@clerk/clerk-react": "5.61.3",
+    "@clerk/react": "6.22.4",
     "@fontsource-variable/geist": "^5",
     "@fontsource-variable/geist-mono": "^5",
     "@fontsource/instrument-serif": "^5",

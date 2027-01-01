@@ -137,6 +137,32 @@ function redirects(text, api) {
   assert.ok(fallback > proxy, "SPA fallback must come after the API proxy");
 }
 
+const outdated =
+  /outdated version of Clerk|signing (?:up|in) isn.t available|upgrade your Clerk SDK/i;
+
+// Clerk only shows its "outdated version" notice once a sign-in is attempted,
+// so start the Google flow and require that it leaves for Google.
+async function googleStarts(page, path) {
+  const button = page.getByRole("button", { name: /Continue with Google/i });
+  assert.ok(await button.isEnabled(), "Continue with Google is disabled on " + path);
+  await button.click();
+  const deadline = Date.now() + 30000;
+  while (Date.now() < deadline) {
+    const host = new URL(page.url()).hostname;
+    if (host === "accounts.google.com") return;
+    const text = await page.locator("body").innerText().catch(() => "");
+    assert.doesNotMatch(text, outdated, "Clerk reports an outdated SDK on " + path);
+    await page.waitForTimeout(500);
+  }
+  assert.fail(
+    "Continue with Google on " +
+      path +
+      " did not reach Google (stopped at " +
+      new URL(page.url()).hostname +
+      ")",
+  );
+}
+
 async function main() {
   if (dir) {
     const base = resolve(dir);
@@ -246,6 +272,7 @@ async function main() {
     for (const [name, path, screenshot] of [
       ["sign-in page", "/signin", "sign-in"],
       ["sign-in alias", "/sign-in", null],
+      ["sign-up page", "/signup", "sign-up"],
       ["studio redirects signed-out visitors to sign-in", "/app", "studio"],
     ]) {
       await check(name, async () => {
@@ -259,11 +286,15 @@ async function main() {
           await page
             .getByRole("button", { name: /Continue with Google/i })
             .waitFor({ timeout: 30000 });
-          assert.equal(new URL(page.url()).pathname, "/signin");
+          assert.equal(
+            new URL(page.url()).pathname,
+            path === "/signup" ? "/signup" : "/signin",
+          );
           assert.doesNotMatch(
             await page.locator("body").innerText(),
             /Sign-in is unavailable|Could not load this view/i,
           );
+          if (path !== "/app") await googleStarts(page, path);
           assert.deepEqual(errors, [], "Browser errors on " + path);
           if (screenshots && screenshot)
             await page.screenshot({

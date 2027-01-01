@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7.2 — 2027-01-01
+- Upgraded the studio's Clerk integration from @clerk/clerk-react 5.61.3 to @clerk/react 6.22.4, so sign-in and sign-up no longer stop with Clerk's outdated-version notice. The API already used @clerk/backend 3.41.0.
+- Allowed Clerk's abuse and fraud protection hosts in the frontend Content-Security-Policy, which Google sign-up needs before it continues to Google.
+- The post-deploy smoke check now opens the sign-up page too, starts Continue with Google on the sign-in and sign-up pages, and fails if Clerk shows the outdated-version notice or the browser does not reach Google.
+
 ## 0.2.7.1 — 2027-01-01
 - Restored the published frontend's API address and Clerk sign-in configuration.
 - Added a same-site /api/* proxy to the configured frontend and an alias from /sign-in to /signin.

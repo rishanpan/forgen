@@ -34,11 +34,19 @@ export function webConfig(env, required = false) {
     validate(api, "VITE_API_URL");
   const clerk = key || required ? clerkOrigin(key) : "";
   const challenge = clerk ? "https://challenges.cloudflare.com" : "";
+  // Clerk's abuse and fraud protection, which Google sign-up checks before
+  // leaving for Google. Its hosts can answer on ports other than 443.
+  const protect = clerk ? "https://*.protect.clerk.com" : "";
   const directive = (...items) => items.filter(Boolean).join(" ");
   const csp = [
     "default-src 'self'",
     "media-src 'self' blob:",
-    directive("script-src 'self' 'wasm-unsafe-eval'", clerk, challenge),
+    directive(
+      "script-src 'self' 'wasm-unsafe-eval'",
+      clerk,
+      challenge,
+      protect,
+    ),
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
     directive(
@@ -50,9 +58,10 @@ export function webConfig(env, required = false) {
       "connect-src 'self' blob: data:",
       api,
       clerk,
+      protect && protect + ":*",
       "https://dl.polyhaven.org",
     ),
-    directive("frame-src", clerk || "'none'", challenge),
+    directive("frame-src", clerk || "'none'", challenge, protect),
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'none'",

@@ -6,7 +6,7 @@ import {
   useAuth,
   useClerk,
   useUser,
-} from "@clerk/clerk-react";
+} from "@clerk/react";
 import type { ReactNode } from "react";
 import { SessionProvider, type Mode } from "./session";
 const done = "/auth/complete";
