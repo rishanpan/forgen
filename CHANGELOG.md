@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.7 — 2027-01-01
+- Replaced the forest firs and pines with full-tree conifer cutouts baked from CC0 scanned trees, and placed extra tree layers in camera space so more full trees stand inside the view at several depths.
+- Softened distant fog and pushed its start farther out in every landscape biome, and reduced the fog tint on distant river water.
+- Widened the canyon river and varied its width along its length, with a slightly deeper blue water colour.
+- Added emissive glow discs and short flame cones inside both fighter-jet nozzles, attached to the engines.
+- Cut two shallow wheel ruts into dirt roads.
+- Lowered the pickup so its wheels rest on the road.
+
 ## 0.2.6 — 2026-12-31
 - Rebuilt the scanned fir, pine and broadleaf trees with alpha-tested, double-sided leaf and needle cards, and stopped mesh simplification from shredding them.
 - Replaced the faceted grass clumps with alpha-cutout grass blade cards, scattered densely across the foreground of meadows, mountain roads and forests.
