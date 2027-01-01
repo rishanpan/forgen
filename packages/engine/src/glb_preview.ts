@@ -23,6 +23,7 @@ interface ParsedMat {
   nscale?: number;
   mrtex?: DecodedTex | null;
   ground?: string | null;
+  water?: boolean;
 }
 
 interface PrimMesh {
@@ -379,6 +380,7 @@ function parseGlbScene(bytes: Uint8Array): PrimMesh[] {
     ntex: null,
     mrtex: null,
     ground: null,
+    water: false,
   };
 
   const mats: ParsedMat[] = (doc.materials ?? []).map((m: GDoc) => {
@@ -398,6 +400,7 @@ function parseGlbScene(bytes: Uint8Array): PrimMesh[] {
       nscale: m.normalTexture?.scale ?? 1,
       mrtex: getTex(pbr.metallicRoughnessTexture?.index),
       ground: typeof m.extras?.forgenGround === "string" ? m.extras.forgenGround : null,
+      water: typeof m.name === "string" && /water|river/i.test(m.name),
     };
   });
 
@@ -848,10 +851,16 @@ function renderSingleView(
           let cg = ag * lg + spec * sg * 1.42 + emg;
           let cb = ab * lb + spec * sb * 1.38 + emb;
           if (fog && z > fogStart) {
-            const fa = Math.min(0.88, 1 - Math.exp(-(z - fogStart) / fogRange));
-            cr = cr * (1 - fa) + fogColor[0] * fa;
-            cg = cg * (1 - fa) + fogColor[1] * fa;
-            cb = cb * (1 - fa) + fogColor[2] * fa;
+            let fa = Math.min(0.62, 1 - Math.exp(-(z - fogStart) / fogRange));
+            let fc: readonly number[] = fogColor;
+            if (mat.water) {
+              // Distant water keeps its own blue-green tone instead of taking the warm haze colour.
+              fa *= 0.45;
+              fc = [fogColor[0] * 0.55 + 0.10, fogColor[1] * 0.62 + 0.16, fogColor[2] * 0.7 + 0.2];
+            }
+            cr = cr * (1 - fa) + fc[0] * fa;
+            cg = cg * (1 - fa) + fc[1] * fa;
+            cb = cb * (1 - fa) + fc[2] * fa;
           }
 
           const pi = bi * 4;

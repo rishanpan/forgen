@@ -491,8 +491,8 @@ function runVegetationPass(
     };
 
     if (model.biome === "snowy_forest" || model.biome === "forest") {
-      scatter(firs, isDraft ? 9 : 20, 5.5, 46, 0.85, 1.6, 1.5, 0.55, 0.18, 11);
-      scatter(pines, isDraft ? 7 : 15, 6.5, 52, 0.85, 1.5, 1.5, 0.55, 0.16, 23);
+      scatter(firs, isDraft ? 6 : 12, 5.5, 46, 0.85, 1.6, 1.5, 0.55, 0.18, 11);
+      scatter(pines, isDraft ? 5 : 9, 6.5, 52, 0.85, 1.5, 1.5, 0.55, 0.16, 23);
       scatter(rocksA, isDraft ? 3 : 5, 4.2, 26, 0.65, 1.35, 1.0, 0.8, 0.22, 37);
       scatter(rocksB, isDraft ? 2 : 4, 5.0, 32, 0.6, 1.25, 1.0, 0.8, 0.18, 43);
       if (model.biome === "forest") scatter(shrubs, isDraft ? 4 : 7, 4.5, 24, 0.8, 1.3, 1.0, 0.6, 0.08, 59);
@@ -541,31 +541,52 @@ function runVegetationPass(
       }
     }
 
-    // Forest backdrop: extra firs and pines in the band behind the subject (seen from the
-    // preview camera) so snowy and temperate forests read as woodland rather than a clearing.
-    if (model.biome === "snowy_forest" || model.biome === "forest") {
+    // Forest layers: trees placed in camera space so they land inside the preview frame.
+    // Depth layers: flanking mid-ground beside the subject, a band behind the subject, and a
+    // far tree line, with larger trees further back so the forest reads as dense woodland.
+    if (model.biome === "snowy_forest" || model.biome === "forest" || model.biome === "mountain_road") {
       const fx = subjSculta[0] - camSculta[0], fy = subjSculta[1] - camSculta[1];
       const fl = Math.max(0.1, Math.hypot(fx, fy));
       const ux = fx / fl, uy = fy / fl;
       const px = -uy, py = ux;
-      const want = isDraft ? 4 : 9;
-      let placed = 0;
-      for (let i = 1; placed < want && i < want * 12; i++) {
-        const depth = 7 + 30 * Math.min(1, hash2(i, 23, seed + 307) * 2);
-        const lateral = (Math.min(1, hash2(i, 29, seed + 311) * 2) - 0.5) * 2 * (6 + depth * 0.75);
-        const gx = subjSculta[0] + ux * depth + px * lateral;
-        const gy = subjSculta[1] + uy * depth + py * lateral;
-        if (Math.hypot(gx - subjSculta[0], gy - subjSculta[1]) < clearRadius + 1.5) continue;
-        if (model.slopeAt(gx, gy) > 0.6) continue;
-        let tooClose = false;
-        for (const p of [...firs, ...pines]) {
-          if (Math.hypot(p.x - gx, p.y - gy) < 2.6) { tooClose = true; break; }
+      const forest = model.biome !== "mountain_road";
+      const layers: { d0: number; d1: number; lat: number; gap: number; want: number; s0: number; s1: number; clear: number }[] = forest
+        ? [
+            { d0: fl * 0.55, d1: fl + 4, lat: 0.62, gap: 2.2, want: isDraft ? 4 : 8, s0: 0.95, s1: 1.35, clear: 3.0 },
+            { d0: fl + 4, d1: fl + 18, lat: 0.7, gap: 2.3, want: isDraft ? 5 : 12, s0: 1.05, s1: 1.5, clear: clearRadius + 1.0 },
+            { d0: fl + 18, d1: fl + 42, lat: 0.8, gap: 2.4, want: isDraft ? 6 : 16, s0: 1.15, s1: 1.65, clear: 0 },
+            { d0: fl + 42, d1: fl + 75, lat: 0.9, gap: 2.6, want: isDraft ? 6 : 16, s0: 1.2, s1: 1.8, clear: 0 },
+          ]
+        : [
+            { d0: fl + 6, d1: fl + 30, lat: 0.75, gap: 3.4, want: isDraft ? 2 : 4, s0: 1.0, s1: 1.45, clear: clearRadius },
+            { d0: fl + 30, d1: fl + 65, lat: 0.9, gap: 3.6, want: isDraft ? 3 : 6, s0: 1.1, s1: 1.6, clear: 0 },
+          ];
+      let salt = 700;
+      for (const L of layers) {
+        let placed = 0;
+        for (let i = 1; placed < L.want && i < L.want * 14; i++) {
+          const depth = L.d0 + (L.d1 - L.d0) * Math.min(1, hash2(i, 23, seed + salt) * 2);
+          const halfW = 3.5 + depth * L.lat;
+          const lateral = (Math.min(1, hash2(i, 29, seed + salt + 1) * 2) - 0.5) * 2 * halfW;
+          const gx = camSculta[0] + ux * depth + px * lateral;
+          const gy = camSculta[1] + uy * depth + py * lateral;
+          if (L.clear > 0 && Math.hypot(gx - subjSculta[0], gy - subjSculta[1]) < L.clear) continue;
+          if (Math.hypot(gx - camSculta[0], gy - camSculta[1]) < 6) continue;
+          // keep the near sight line to the subject open
+          if (depth < fl + 2 && distToSegment2D(gx, gy, camSculta[0], camSculta[1], subjSculta[0], subjSculta[1]) < sightCorridor * 1.15) continue;
+          if (model.roadHalfWidth > 0 && Math.abs(gy - model.roadCenterY(gx)) < model.roadHalfWidth + 2.0) continue;
+          if (model.slopeAt(gx, gy) > 0.62) continue;
+          let tooClose = false;
+          for (const q of [...firs, ...pines]) {
+            if (Math.hypot(q.x - gx, q.y - gy) < L.gap) { tooClose = true; break; }
+          }
+          if (tooClose) continue;
+          const pine = hash2(i, 31, seed + salt + 2) * 2 > 1.15;
+          const sc = L.s0 + Math.min(1, hash2(i, 37, seed + salt + 3) * 2) * (L.s1 - L.s0);
+          (pine ? pines : firs).push({ x: gx, y: gy, z: model.heightAt(gx, gy) - 0.17, yaw: hash2(i, 41, seed + salt + 4) * 720, s: sc });
+          placed++;
         }
-        if (tooClose) continue;
-        const pine = hash2(i, 31, seed + 313) * 2 > 1.1;
-        const sc = 0.9 + Math.min(1, hash2(i, 37, seed + 317) * 2) * 0.6;
-        (pine ? pines : firs).push({ x: gx, y: gy, z: model.heightAt(gx, gy) - 0.17, yaw: hash2(i, 41, seed + 331) * 720, s: sc });
-        placed++;
+        salt += 11;
       }
     }
 
@@ -643,37 +664,37 @@ function biomeAtmosphere(biome: SceneBiome): {
     case "snowy_forest":
       return {
         sky: "winter",
-        fog: { color: [0.76, 0.83, 0.91], start: 30, end: 120 },
+        fog: { color: [0.74, 0.81, 0.90], start: 55, end: 260 },
         sun: { dir: [0.55, 0.62, 0.56], color: [1.05, 0.98, 0.90] },
       };
     case "canyon":
       return {
         sky: "canyon",
-        fog: { color: [0.85, 0.67, 0.52], start: 26, end: 115 },
+        fog: { color: [0.80, 0.68, 0.58], start: 60, end: 280 },
         sun: { dir: [0.64, 0.52, -0.56], color: [1.22, 0.94, 0.68] },
       };
     case "canyon_flight":
       return {
         sky: "sunset",
-        fog: { color: [0.86, 0.54, 0.34], start: 38, end: 175 },
+        fog: { color: [0.80, 0.62, 0.50], start: 90, end: 420 },
         sun: { dir: [0.42, 0.28, -0.86], color: [1.35, 0.76, 0.42] },
       };
     case "meadow_sunset":
       return {
         sky: "sunset",
-        fog: { color: [0.88, 0.64, 0.44], start: 22, end: 98 },
+        fog: { color: [0.86, 0.68, 0.52], start: 50, end: 240 },
         sun: { dir: [0.35, 0.26, -0.90], color: [1.32, 0.82, 0.48] },
       };
     case "mountain_road":
       return {
         sky: "mountain",
-        fog: { color: [0.70, 0.79, 0.89], start: 24, end: 105 },
+        fog: { color: [0.68, 0.77, 0.88], start: 55, end: 260 },
         sun: { dir: [0.62, 0.68, 0.39], color: [1.12, 1.04, 0.92] },
       };
     default:
       return {
         sky: "daylight",
-        fog: { color: [0.74, 0.83, 0.92], start: 24, end: 105 },
+        fog: { color: [0.72, 0.81, 0.91], start: 55, end: 260 },
         sun: { dir: [0.58, 0.72, 0.38], color: [1.10, 1.04, 0.96] },
       };
   }
